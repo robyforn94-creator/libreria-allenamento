@@ -1,0 +1,787 @@
+#!/usr/bin/env python3
+"""Crea i video di allenamento da 10 minuti (un omino animato + timer + voce).
+
+Uso:
+  python3 video.py sheet OUT.png            foglio di prova con tutte le pose
+  python3 video.py day N OUT.mp4 [SETT]     video del giorno N (1-7), settimana SETT (1-4)
+Serve: ffmpeg, Pillow, numpy, piper-tts con la voce it_IT-paola-medium (variabile VOICE).
+"""
+import sys, os, math, glob, hashlib, subprocess, wave
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+FPS = 24
+W, H = 1280, 720
+SW, SH, FLOOR, SS = 780, 650, 600, 2
+SR = 22050
+VOICE = os.environ.get('VOICE', 'it_IT-paola-medium.onnx')
+VCACHE = os.environ.get('VCACHE', 'voce-cache')
+C = dict(bg=(255, 255, 255), ink=(21, 23, 28), mut=(91, 96, 107), line=(227, 229, 234),
+         hot=(232, 64, 28), rest=(37, 87, 214), warm=(201, 138, 6),
+         a=(31, 41, 55), b=(128, 140, 160), mat=(219, 228, 252), wall=(240, 242, 246),
+         wall2=(205, 210, 220), bed=(150, 160, 180), bed2=(228, 232, 240), towel=(232, 64, 28),
+         shadow=(238, 240, 243), white=(255, 255, 255), chair=(176, 124, 74))
+
+
+def font(names, size):
+    for n in names:
+        for p in glob.glob('/usr/share/fonts/**/' + n, recursive=True):
+            return ImageFont.truetype(p, size)
+    return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', size)
+
+
+FB = lambda s: font(['Inter-Bold.otf', 'Inter-ExtraBold.otf'], s)
+FS = lambda s: font(['Inter-SemiBold.otf', 'Inter-Bold.otf'], s)
+FR = lambda s: font(['Inter-Regular.otf', 'Inter-Medium.otf'], s)
+
+# ---------------- scheletro ----------------
+L = dict(tl=0.27, tu=0.27, neck=0.07, head=0.115, ua=0.30, fa=0.28, th=0.44, sh=0.43, ft=0.17)
+SHW, HPW = 0.17, 0.09
+RAD = dict(head=.115, pel=.11, mid=.12, ch=.12, nk=.05, rsh=.06, lsh=.06, rel=.045, lel=.045, rwr=.05, lwr=.05,
+           rhip=.07, lhip=.07, rkn=.06, lkn=.06, ran=.05, lan=.05, rto=.035, lto=.035)
+ALLG = list(RAD)
+DEF = dict(tl=0, tu=0, hd=0, ra=(0, 8), rf=(8, 8), la=(0, 8), lf=(8, 8),
+           rt=(0, 3), rs=(0, 3), rft=90, lt=(0, 3), ls=(0, 3), lft=90, jy=0.0)
+
+
+def P(**kw):
+    p = dict(DEF)
+    for k in ('a', 'f', 't', 's', 'ft'):
+        if k in kw:
+            v = kw.pop(k); p['r' + k] = v; p['l' + k] = v
+    p.update(kw)
+    return p
+
+
+def M(p):
+    q = dict(p)
+    for k in ('a', 'f', 't', 's', 'ft'):
+        q['r' + k], q['l' + k] = p['l' + k], p['r' + k]
+    return q
+
+
+def up(a):
+    a = math.radians(a); return np.array([math.sin(a), math.cos(a), 0.0])
+
+
+def limb(w, b, side):
+    w, b = math.radians(w), math.radians(b)
+    d0 = np.array([math.sin(w), -math.cos(w), 0.0])
+    return d0 * math.cos(b) + np.array([0, 0, side * 1.0]) * math.sin(b)
+
+
+def fk(p):
+    J = {}
+    pel = np.zeros(3); J['pel'] = pel
+    mid = pel + up(p['tl']) * L['tl']; J['mid'] = mid
+    ch = mid + up(p['tu']) * L['tu']; J['ch'] = ch
+    J['nk'] = ch + up(p['hd']) * L['neck']
+    hc = ch + up(p['hd']) * (L['neck'] + L['head']); J['head'] = hc
+    nrm = up(p['hd'] + 90)
+    hu = up(p['hd'])
+    for sd, z in (('R', 1), ('L', -1)):
+        J['eye' + sd] = hc + nrm * 0.092 + hu * 0.02 + np.array([0, 0, z * 0.045])
+    for s, sd in (('r', 1), ('l', -1)):
+        sh = ch + np.array([0, 0, sd * SHW]); J[s + 'sh'] = sh
+        el = sh + limb(*p[s + 'a'], sd) * L['ua']; J[s + 'el'] = el
+        J[s + 'wr'] = el + limb(*p[s + 'f'], sd) * L['fa']
+        hp = pel + np.array([0, 0, sd * HPW]); J[s + 'hip'] = hp
+        kn = hp + limb(*p[s + 't'], sd) * L['th']; J[s + 'kn'] = kn
+        an = kn + limb(*p[s + 's'], sd) * L['sh']; J[s + 'an'] = an
+        J[s + 'to'] = an + limb(p[s + 'ft'], 0, sd) * L['ft']
+    return J
+
+
+def lerp(a, b, u):
+    o = {}
+    for k in a:
+        va, vb = a[k], b[k]
+        o[k] = tuple(x + (y - x) * u for x, y in zip(va, vb)) if isinstance(va, tuple) else va + (vb - va) * u
+    return o
+
+
+def pose_at(kf, t):
+    T = kf[-1][0]
+    t = t % T if T > 0 else 0
+    for (t0, p0), (t1, p1) in zip(kf, kf[1:]):
+        if t0 <= t <= t1:
+            u = 0 if t1 == t0 else (t - t0) / (t1 - t0)
+            return lerp(p0, p1, u * u * (3 - 2 * u))
+    return kf[-1][1]
+
+
+def low(J, tag):
+    if tag in J:
+        return J[tag][1] - RAD.get(tag, .05)
+    return min(J['r' + tag][1] - RAD['r' + tag], J['l' + tag][1] - RAD['l' + tag])
+
+
+def rot(J, ph):
+    c, s = math.cos(math.radians(ph)), math.sin(math.radians(ph))
+    return {k: np.array([v[0] * c + v[1] * s, -v[0] * s + v[1] * c, v[2]]) for k, v in J.items()}
+
+
+def level(J, a, b):
+    f = lambda ph: low(rot(J, ph), a) - low(rot(J, ph), b)
+    lo, hi = -45.0, 45.0
+    flo = f(lo)
+    if flo * f(hi) > 0:
+        return rot(J, min(np.linspace(-45, 45, 91), key=lambda ph: abs(f(ph))))
+    for _ in range(30):
+        m = (lo + hi) / 2; fm = f(m)
+        if fm * flo <= 0:
+            hi = m
+        else:
+            lo, flo = m, fm
+    return rot(J, (lo + hi) / 2)
+
+
+# ---------------- pose ----------------
+ST = P()
+SQU = P(a=(25, 10), f=(40, 10))
+SQD = P(tl=38, tu=42, hd=30, t=(88, 8), s=(-26, 8), a=(88, 10), f=(92, 10))
+SQH = P(tl=18, tu=20, hd=12, t=(50, 8), s=(-18, 8), a=(60, 10), f=(70, 10))
+WAL = P(t=(90, 8), s=(0, 8), a=(35, 14), f=(85, 14))
+WAL2 = P(tu=3, hd=2, t=(90, 8), s=(0, 8), a=(35, 14), f=(85, 14))
+TOE = P(ft=48, a=(0, 14), f=(10, 14))
+PLK = P(tl=90, tu=90, hd=92, t=(-90, 4), s=(-90, 4), ft=0, a=(0, 14), f=(0, 14))
+PLD = P(tl=90, tu=90, hd=93, t=(-90, 4), s=(-90, 4), ft=0, a=(-60, 32), f=(30, 22))
+PSU = P(tl=90, tu=82, hd=84, t=(-90, 4), s=(-90, 4), ft=0, a=(0, 14), f=(0, 14))
+PSD = P(tl=90, tu=98, hd=98, t=(-90, 4), s=(-90, 4), ft=0, a=(0, 14), f=(0, 14))
+MCA = P(tl=90, tu=90, hd=92, lt=(-90, 4), ls=(-90, 4), lft=0, rt=(20, 6), rs=(-75, 6), rft=-30, a=(0, 14), f=(0, 14))
+QD = P(tl=90, tu=90, hd=100, t=(0, 6), s=(-90, 6), ft=-90, a=(0, 10), f=(0, 10))
+CAT = P(tl=72, tu=112, hd=150, t=(0, 6), s=(-90, 6), ft=-90, a=(0, 10), f=(0, 10))
+COW = P(tl=104, tu=76, hd=60, t=(0, 6), s=(-90, 6), ft=-90, a=(0, 10), f=(0, 10))
+BDA = P(tl=90, tu=90, hd=95, t=(0, 6), s=(-90, 6), ft=-90, la=(0, 10), lf=(0, 10), ra=(95, 8), rf=(95, 8),
+        lt=(-88, 5), ls=(-88, 5), lft=0)
+PRN = dict(tl=90, tu=90, hd=100, t=(-90, 4), s=(-90, 4), ft=-90)
+TD = P(**PRN, a=(0, 86), f=(0, 86))
+TU = P(**{**PRN, 'hd': 90}, a=(180, 70), f=(180, 70))
+NKD = P(**{**PRN, 'hd': 168}, a=(-82, 12), f=(-86, 12))
+NKU = P(**{**PRN, 'hd': 92}, a=(-82, 12), f=(-86, 12))
+SUP = dict(tl=-90, tu=-90, hd=-90, a=(88, 12), f=(88, 12))
+GDR = P(**SUP, lt=(140, 4), ls=(35, 4), lft=90, rt=(88, 3), rs=(88, 3), rft=178)
+GDU = P(**SUP, lt=(140, 4), ls=(35, 4), lft=90, rt=(114, 3), rs=(114, 3), rft=200)
+AGD = P(**SUP, t=(88, 4), s=(88, 4), ft=178)
+AGU = P(**SUP, t=(176, 4), s=(176, 4), ft=230)
+HH1 = P(tl=-90, tu=-76, hd=-66, t=(103, 4), s=(103, 4), ft=150, a=(-106, 10), f=(-106, 10))
+HH2 = P(tl=-90, tu=-74, hd=-64, t=(105, 4), s=(105, 4), ft=150, a=(-104, 10), f=(-104, 10))
+GP1 = P(tl=-90, tu=-90, hd=-80, t=(200, 6), s=(100, 6), ft=170, a=(125, 14), f=(80, 14))
+GP2 = P(tl=-84, tu=-84, hd=-76, t=(204, 6), s=(104, 6), ft=170, a=(128, 14), f=(84, 14))
+F4 = P(tl=-90, tu=-90, hd=-85, lt=(140, 4), ls=(35, 4), lft=90, rt=(150, 40), rs=(92, -75), rft=160,
+       a=(120, 16), f=(110, 16))
+F42 = P(tl=-90, tu=-90, hd=-82, lt=(144, 4), ls=(38, 4), lft=90, rt=(154, 40), rs=(95, -75), rft=160,
+        a=(124, 16), f=(112, 16))
+QR = P(rt=(-8, 3), rs=(-165, 3), rft=-110, ra=(-30, 12), rf=(-15, 12), la=(70, 22), lf=(80, 22))
+QR2 = P(hd=4, rt=(-10, 3), rs=(-167, 3), rft=-110, ra=(-32, 12), rf=(-17, 12), la=(72, 22), lf=(82, 22))
+PER = P(ra=(-88, 28), rf=(178, 10))
+PER2 = P(tu=2, ra=(-92, 28), rf=(180, 10))
+PDR = P(tl=18, tu=20, hd=18, lt=(40, 3), ls=(-4, 3), lft=90, rt=(-30, 3), rs=(-30, 3), rft=90, a=(95, 10), f=(95, 10))
+PDR2 = P(tl=22, tu=24, hd=22, lt=(44, 3), ls=(-2, 3), lft=90, rt=(-31, 3), rs=(-31, 3), rft=90, a=(96, 10), f=(96, 10))
+BAM = P(tl=103, tu=105, hd=108, t=(60, 8), s=(-90, 8), ft=-90, a=(76, 12), f=(80, 12))
+BAM2 = P(tl=100, tu=102, hd=106, t=(60, 8), s=(-90, 8), ft=-90, a=(76, 12), f=(80, 12))
+RE1 = P(a=(0, 8), f=(4, 8))
+RE2 = P(tu=-2, hd=-4, a=(6, 40), f=(10, 44))
+AW = P(a=(0, 92), f=(0, 178))
+AT = P(a=(0, 155), f=(0, 165))
+AF = P(a=(18, 40), f=(18, 40))
+AU = P(a=(180, 34), f=(180, 34))
+AB = P(a=(335, 40), f=(335, 40))
+
+
+def run(knee, shin, arm, T, lean=6):
+    A = P(tl=lean, tu=lean, hd=4, rt=(knee, 4), rs=(shin, 4), rft=80, lt=(-6, 3), ls=(-10, 3), lft=90,
+          ra=(-arm, 10), rf=(-arm + 90, 10), la=(arm, 10), lf=(arm + 90, 10))
+    return [(0, A), (T / 2, M(A)), (T, A)]
+
+
+TORSO = ('pel', 'mid', 'ch', 'head')
+# chiave: nome, voce, spiegazione, dal profilo, animazione
+EX = {}
+
+
+def ex(k, name, tts, cue, prof, kf, view=25, anchor='pel', lev=None, props=(), lift=0.0, gj=None, mat=False, roll=0):
+    EX[k] = dict(k=k, name=name, tts=tts, cue=cue, prof=prof, kf=kf, T=kf[-1][0], view=view, anchor=anchor,
+                 lev=lev, props=props, lift=lift, gj=gj, mat=mat, roll=roll)
+
+
+def rollJ(J, r):
+    c, s = math.cos(math.radians(r)), math.sin(math.radians(r))
+    return {k: np.array([v[0], v[1] * c - v[2] * s, v[1] * s + v[2] * c]) for k, v in J.items()}
+
+
+ex('gm', 'Gatto-mucca', 'Il gatto e la mucca', 'A quattro zampe. Schiena in su come un gatto, poi in giù. Lento, col respiro.', 1,
+   [(0, QD), (1.5, CAT), (3, QD), (4.5, COW), (6, QD)], lev=('wr', 'kn'), anchor='rkn', mat=True)
+ex('cl', 'Flessioni del collo', 'Flessioni del collo',
+   'A pancia in giù sul letto, testa fuori dal bordo. Lascia scendere la testa, poi rialzala piano fino in linea con la schiena.', 1,
+   [(0, NKD), (1.2, NKU), (1.8, NKU), (3, NKD)], view=20, lift=0.45, props=(('bed',),),
+   gj=('pel', 'mid', 'ch', 'rkn', 'lkn', 'ran', 'lan'))
+ex('asc', "Rotazioni con l'asciugamano", "Rotazioni con l'asciugamano",
+   'Asciugamano teso, presa larga, braccia dritte. Da davanti alle gambe, sopra la testa, fino dietro la schiena. Se non passa, allarga la presa.', 1,
+   [(0, AF), (1.5, AU), (3, AB), (4.5, AU), (6, AF)], view=55, props=(('towel',),))
+ex('ang', 'Angeli al muro', 'Angeli al muro',
+   'Schiena al muro, braccia in alto. Falle scorrere su e giù tenendo polsi e gomiti appoggiati al muro.', 1,
+   [(0, AW), (1.8, AT), (2.2, AT), (4, AW)], view=90, anchor='ran', props=(('wallbg',),))
+ex('psc', 'Push-up scapolari', 'Spinte scapolari',
+   'Braccia tese come per una flessione. Fai scendere il petto tra le braccia, poi spingi via il pavimento. Gomiti sempre tesi.', 1,
+   [(0, PSU), (1, PSD), (2, PSU)], lev=('wr', 'to'), anchor='rto', mat=True)
+ex('at', 'Alzate a T', 'Alzate con le braccia aperte', 'A pancia in giù, braccia aperte a T. Alzale stringendo le scapole, poi scendi piano.', 1,
+   [(0, TD), (1, TU), (1.8, TU), (3, TD)], view=60, mat=True)
+ex('bd', 'Bird dog', 'Berd dog',
+   'A quattro zampe. Allunga braccio e gamba opposti, tieni 2 secondi, torna e cambia lato. Pancia stretta, schiena ferma.', 1,
+   [(0, QD), (1.2, BDA), (2.8, BDA), (4, QD), (5.2, M(BDA)), (6.8, M(BDA)), (8, QD)], lev=('wr', 'kn'), mat=True)
+ex('sq', 'Squat', 'Squat', 'Piedi larghi come le spalle. Scendi finché la coscia è parallela al pavimento, talloni sempre appoggiati.', 1,
+   [(0, SQU), (1.2, SQD), (1.6, SQD), (3, SQU)], anchor='ran')
+ex('sqh', 'Squat lento a metà', 'Squat lento a metà', 'Scendi solo a metà, piano. Serve a scaldare le ginocchia.', 1,
+   [(0, SQU), (1.2, SQH), (1.5, SQH), (3, SQU)], anchor='ran')
+ex('sqm', 'Squat al muro', 'Squat al muro', 'Schiena al muro, cosce parallele al pavimento, come seduto su una sedia. Resta fermo e respira.', 1,
+   [(0, WAL), (2, WAL2), (4, WAL)], anchor='ran', props=(('wall', 'pel', -0.13),))
+ex('tal', 'Alzate sui talloni', 'Alzate sui talloni', 'In piedi, sali sulle punte e scendi piano. Tieniti a una sedia se serve.', 1,
+   [(0, ST), (0.9, TOE), (1.4, TOE), (2.5, ST)], anchor='rto')
+ex('fl', 'Flessioni', 'Flessioni',
+   'Corpo dritto come una tavola, testa in linea, sguardo a terra. Troppo dure? Ginocchia a terra o mani su una sedia.', 1,
+   [(0, PLK), (1.1, PLD), (1.4, PLD), (2.6, PLK)], lev=('wr', 'to'), anchor='rto', mat=True)
+ex('mc', 'Mountain climber', 'Maunten claimer', 'In posizione di flessione, mani ferme a terra. Porta le ginocchia al petto, una alla volta, veloce.', 1,
+   [(0, MCA), (0.45, M(MCA)), (0.9, MCA)], lev=('wr', 'to'), anchor='rwr', mat=True)
+ex('ag', 'Alzate delle gambe', 'Alzate delle gambe',
+   'Sdraiato a pancia in su. Sali con le gambe tese senza staccare la schiena da terra, poi scendi piano. Più facile: ginocchia piegate.', 1,
+   [(0, AGD), (1.5, AGU), (2, AGU), (3.5, AGD)], mat=True, gj=TORSO)
+ex('hh', 'Hollow hold (barchetta)', 'Barchetta. Tieni duro.',
+   'Schiena incollata al pavimento, braccia e gambe tese sollevate. Tieni duro. Più facile: ginocchia piegate.', 1,
+   [(0, HH1), (1.5, HH2), (3, HH1)], mat=True, gj=('pel', 'mid'))
+ex('gdx', 'Gamba dritta, destra', 'Gamba dritta, destra',
+   "Sdraiato, gamba sinistra piegata. Stringi la coscia destra e alzala dritta fino all'altezza dell'altro ginocchio. Tieni 3 secondi, scendi piano.", 1,
+   [(0, GDR), (1, GDU), (4, GDU), (5.5, GDR)], mat=True, gj=TORSO)
+ex('gsx', 'Gamba dritta, sinistra', 'Gamba dritta, sinistra',
+   "Sdraiato, gamba destra piegata. Stringi la coscia sinistra e alzala dritta fino all'altezza dell'altro ginocchio. Tieni 3 secondi, scendi piano.", 1,
+   [(0, M(GDR)), (1, M(GDU)), (4, M(GDU)), (5.5, M(GDR))], view=-25, mat=True, gj=TORSO)
+ex('spr', 'Scatto sul posto', 'Scatto! Vai al massimo!', "Corri sul posto più veloce che puoi, ginocchia alte. Le prime volte all'80%.", 1,
+   run(85, -5, 45, 0.55, 10))
+ex('cam', 'Camminata svelta', 'Camminata svelta', 'Fuori o sulle scale: in salita è meglio. Passo svelto, ma riesci ancora a parlare.', 1,
+   run(32, -18, 25, 1.1, 3))
+ex('tfl', 'Test: flessioni', 'Test flessioni. Conta quante ne fai in un minuto.', 'Quante flessioni fai in 1 minuto? Scrivi il numero.', 1,
+   EX['fl']['kf'], lev=('wr', 'to'), anchor='rto', mat=True)
+ex('tsq', 'Test: squat', 'Test squat. Conta quanti ne fai in un minuto.', 'Quanti squat fai in 1 minuto? Scrivi il numero.', 1,
+   EX['sq']['kf'], anchor='ran')
+ex('cs', 'Corsa leggera sul posto', 'Corsa leggera sul posto', 'Ritmo tranquillo, per scaldare il fiato.', 0, run(40, -30, 25, 0.9))
+ex('sk', 'Skip basso', 'Skip basso', 'Corsa sul posto con passi piccoli e rapidi.', 0, run(22, -25, 18, 0.45))
+ex('cw', 'Camminata sul posto', 'Camminata sul posto', 'Passo tranquillo, respira con calma.', 0, run(30, -15, 15, 1.3, 2))
+ex('rec', 'Recupero camminando', 'Recupero. Cammina e respira.', 'Cammina sul posto e respira a fondo. Recupera bene prima del prossimo scatto.', 0,
+   run(30, -15, 15, 1.3, 2))
+ex('qdx', 'Allungamento coscia, destra', 'Allungamento coscia destra',
+   'In piedi, porta il tallone destro al sedere. Ginocchia vicine, tieniti a una sedia.', 0, [(0, QR), (2, QR2), (4, QR)], anchor='lan')
+ex('qsx', 'Allungamento coscia, sinistra', 'Allungamento coscia sinistra',
+   'In piedi, porta il tallone sinistro al sedere. Ginocchia vicine, tieniti a una sedia.', 0,
+   [(0, M(QR)), (2, M(QR2)), (4, M(QR))], view=-25, anchor='ran')
+ex('f4dx', 'Allungamento gluteo, destro', 'Allungamento gluteo destro',
+   'Sdraiato, caviglia destra sul ginocchio sinistro. Tira la gamba sinistra verso il petto.', 0,
+   [(0, F4), (3, F42), (6, F4)], view=50, mat=True, gj=TORSO)
+ex('f4sx', 'Allungamento gluteo, sinistro', 'Allungamento gluteo sinistro',
+   'Sdraiato, caviglia sinistra sul ginocchio destro. Tira la gamba destra verso il petto.', 0,
+   [(0, M(F4)), (3, M(F42)), (6, M(F4))], view=-50, mat=True, gj=TORSO)
+ex('pedx', 'Allungamento petto, destro', 'Allungamento petto destro',
+   "Avambraccio destro al muro, gomito all'altezza della spalla. Gira piano il busto dall'altra parte.", 0,
+   [(0, PER), (3, PER2), (6, PER)], props=(('wall', 'rel', -0.07),))
+ex('pesx', 'Allungamento petto, sinistro', 'Allungamento petto sinistro',
+   "Avambraccio sinistro al muro, gomito all'altezza della spalla. Gira piano il busto dall'altra parte.", 0,
+   [(0, M(PER)), (3, M(PER2)), (6, M(PER))], view=-25, props=(('wall', 'lel', -0.07),))
+ex('pdx', 'Allungamento polpaccio, destro', 'Allungamento polpaccio destro',
+   'Mani al muro, gamba destra dietro dritta, tallone a terra.', 0, [(0, PDR), (3, PDR2), (6, PDR)],
+   anchor='lan', props=(('wall', 'rwr', 0.06),))
+ex('psx', 'Allungamento polpaccio, sinistro', 'Allungamento polpaccio sinistro',
+   'Mani al muro, gamba sinistra dietro dritta, tallone a terra.', 0, [(0, M(PDR)), (3, M(PDR2)), (6, M(PDR))],
+   view=-25, anchor='ran', props=(('wall', 'lwr', 0.06),))
+ex('bam', 'Posizione del bambino', 'Posizione del bambino', 'In ginocchio, siediti sui talloni, braccia avanti a terra. Respira.', 0,
+   [(0, BAM), (3, BAM2), (6, BAM)], mat=True)
+ex('gp', 'Ginocchia al petto', 'Ginocchia al petto', 'Sdraiato, abbraccia le ginocchia e dondola piano.', 0,
+   [(0, GP1), (1.5, GP2), (3, GP1)], mat=True, gj=TORSO)
+ex('res', 'Respirazione lenta', 'Respirazione lenta. Inspira dal naso, espira dalla bocca.',
+   'Inspira dal naso per 4 secondi, espira dalla bocca per 6.', 0, [(0, RE1), (4, RE2), (10, RE1)], view=60)
+
+# ---------------- esercizi nuovi (dicembre 2026) ----------------
+# dal profilo (6-12 dicembre)
+EL1 = P(tl=100, tu=108, hd=135, rt=(-4, 4), rs=(-4, 4), rft=90, lt=(32, 4), ls=(-6, 4), lft=110, a=(48, 10), f=(48, 10))
+EL2 = M(EL1)
+BU_U = P(tl=8, tu=10, hd=8, rt=(36, 4), rs=(-12, 4), rft=90, lt=(-48, 4), ls=(-63, 4), lft=-150, a=(10, 14), f=(30, 14))
+BU_D = P(tl=14, tu=16, hd=12, rt=(78, 4), rs=(-14, 4), rft=90, lt=(-21, 4), ls=(-116, 4), lft=-150, a=(10, 14), f=(30, 14))
+SUPL = dict(tl=-90, tu=-90, hd=-88, a=(80, 10), f=(86, 10))
+QS1 = P(**SUPL, t=(90, 4), s=(90, 4), ft=175)
+QS2 = P(**SUPL, lt=(90, 4), ls=(90, 4), lft=175, rt=(89, 4), rs=(95, 4), rft=200)
+SED = dict(tl=-4, tu=-2, hd=0, a=(28, 10), f=(70, 10))
+LE1 = P(**SED, t=(90, 6), s=(0, 6), ft=90)
+LE2 = P(**SED, lt=(90, 6), ls=(0, 6), lft=90, rt=(92, 6), rs=(90, 6), rft=175)
+SJD = P(tl=36, tu=40, hd=28, t=(82, 8), s=(-24, 8), a=(-30, 10), f=(-10, 10))
+SJU = P(tl=-2, tu=-2, hd=0, t=(-2, 6), s=(-4, 6), ft=10, a=(170, 14), f=(175, 14), jy=0.28)
+PLA = P(tl=88, tu=88, hd=92, t=(-92, 4), s=(-92, 4), ft=0, a=(0, 14), f=(90, 10))
+PLA2 = P(tl=86, tu=88, hd=94, t=(-94, 4), s=(-94, 4), ft=0, a=(0, 14), f=(90, 10))
+BCR = P(tl=60, tu=70, hd=60, t=(120, 6), s=(-15, 6), ft=90, a=(0, 12), f=(0, 12))
+JJ1 = P(a=(0, 10), f=(0, 10), t=(0, 3), s=(0, 3))
+JJ2 = P(a=(0, 160), f=(0, 172), t=(0, 16), s=(0, 16), jy=0.05)
+PRF = dict(lt=(-90, 4), ls=(-90, 4), lft=-90, rt=(-90, 4), rs=(-90, 4), rft=-90)
+CB1 = P(tl=90, tu=88, hd=96, **PRF, a=(-110, 40), f=(50, 30))
+CB2 = P(tl=90, tu=40, hd=60, **PRF, a=(-40, 14), f=(70, 14))
+NG1 = P(**{k: v for k, v in SUPL.items() if k not in 'af'}, lt=(90, 4), ls=(90, 4), lft=175, rt=(178, 4), rs=(96, 4), rft=180, ra=(128, 12), rf=(135, 12), la=(128, 12), lf=(135, 12))
+NG2 = P(**{k: v for k, v in SUPL.items() if k not in 'af'}, lt=(90, 4), ls=(90, 4), lft=175, rt=(176, 4), rs=(168, 4), rft=255, ra=(128, 12), rf=(135, 12), la=(128, 12), lf=(135, 12))
+HE1 = P(tl=90, tu=90, hd=100, **PRF, a=(-92, 10), f=(-92, 10))
+HE2 = P(tl=90, tu=90, hd=100, **{**PRF, 'rt': (-112, 4), 'rs': (-112, 4), 'rft': -112}, a=(-92, 10), f=(-92, 10))
+# dal web
+PO1 = P(**SUPL, t=(138, 4), s=(32, 4), ft=90)
+PO2 = P(tl=-118, tu=-104, hd=-90, a=(76, 10), f=(84, 10), t=(102, 4), s=(14, 4), ft=90)
+SP1 = P(ra=(0, 90), rf=(90, 4), la=(0, 8), lf=(0, 8))
+SP2 = P(ra=(0, 90), rf=(90, 4), la=(0, 176), lf=(0, 178))
+SPR1 = P(tl=90, tu=90, hd=96, **PRF, a=(92, 10), f=(92, 10))
+SPR2 = P(tl=90, tu=78, hd=82, **{**PRF, 'rt': (-104, 4), 'rs': (-104, 4), 'lt': (-104, 4), 'ls': (-104, 4)}, a=(106, 10), f=(106, 10))
+DB1 = P(**{**SUPL, 'a': (180, 12), 'f': (180, 12)}, t=(178, 4), s=(92, 4), ft=180)
+DB2 = P(**{**SUPL, 'a': (180, 12), 'f': (180, 12)}, rt=(178, 4), rs=(92, 4), rft=180, lt=(100, 4), ls=(100, 4), lft=180,
+        ra=(255, 12), rf=(255, 12))
+CL1 = P(tl=0, tu=0, hd=0, t=(60, 3), s=(-60, 3), ft=30, ra=(178, 12), rf=(178, 12), la=(0, 14), lf=(0, 14))
+CL2 = P(tl=0, tu=0, hd=0, rt=(60, 3), rs=(-60, 3), rft=30, lt=(58, 42), ls=(-60, 12), lft=30, ra=(178, 12), rf=(178, 12), la=(0, 14), lf=(0, 14))
+WP1 = P(tl=24, tu=24, hd=22, t=(-24, 4), s=(-24, 4), ft=80, a=(90, 12), f=(90, 12))
+WP2 = P(tl=30, tu=30, hd=28, t=(-30, 4), s=(-30, 4), ft=80, a=(70, 44), f=(110, 22))
+LU = P(tl=4, tu=6, hd=4, lt=(82, 4), ls=(-8, 4), lft=90, rt=(-24, 4), rs=(-98, 4), rft=8, a=(4, 12), f=(10, 12))
+CH1 = P(tl=22, tu=26, hd=14, t=(90, 6), s=(-6, 6), ft=90, a=(40, 12), f=(70, 12))
+CH2 = P(tl=0, tu=0, hd=0, t=(0, 4), s=(0, 4), ft=90, a=(6, 12), f=(10, 12))
+
+LG = ('rto', 'lto', 'ran', 'lan')
+ex('cel', "Camminata dell'elefante", "Camminata dell'elefante",
+   'Piegati in avanti con le mani su una sedia. Piega un ginocchio e stendi l’altra gamba, poi cambia. Lento, senti dietro le cosce.', 1,
+   [(0, EL1), (1.5, EL2), (3, EL1)], gj=LG, props=(('chair', 'rwr', 0.0, 0),))
+ex('bdx', 'Squat bulgaro, destra', 'Squat bulgaro, gamba destra',
+   'Piede sinistro dietro su una sedia. Scendi piano finché il ginocchio dietro quasi tocca terra, poi risali.', 1,
+   [(0, BU_U), (1.5, BU_D), (1.8, BU_D), (3, BU_U)], anchor='ran', gj=('rto', 'ran'), props=(('chair', 'lto', -0.05, -1),))
+ex('bsx', 'Squat bulgaro, sinistra', 'Squat bulgaro, gamba sinistra',
+   'Piede destro dietro su una sedia. Scendi piano finché il ginocchio dietro quasi tocca terra, poi risali.', 1,
+   [(0, M(BU_U)), (1.5, M(BU_D)), (1.8, M(BU_D)), (3, M(BU_U))], view=-25, anchor='lan', gj=('lto', 'lan'), props=(('chair', 'rto', -0.05, -1),))
+ex('adx', 'Schiaccia l’asciugamano, destra', 'Schiaccia l’asciugamano, gamba destra',
+   'Sdraiato, asciugamano arrotolato sotto il ginocchio destro. Punta del piede verso di te e schiaccia: il tallone si alza. Tieni 5 secondi.', 1,
+   [(0, QS1), (1, QS2), (6, QS2), (7, QS1)], mat=True, gj=TORSO, props=(('roll', 'rkn'),))
+ex('asx', 'Schiaccia l’asciugamano, sinistra', 'Schiaccia l’asciugamano, gamba sinistra',
+   'Sdraiato, asciugamano arrotolato sotto il ginocchio sinistro. Punta del piede verso di te e schiaccia: il tallone si alza. Tieni 5 secondi.', 1,
+   [(0, M(QS1)), (1, M(QS2)), (6, M(QS2)), (7, M(QS1))], view=-25, mat=True, gj=TORSO, props=(('roll', 'lkn'),))
+ex('edx', 'Gamba tesa da seduto, destra', 'Gamba tesa da seduto, destra',
+   'Seduto su una sedia. Distendi la gamba destra, punta del piede verso di te, stringi la coscia. Scendi contando fino a tre.', 1,
+   [(0, LE1), (1.2, LE2), (2.5, LE2), (4.5, LE1)], gj=('lto', 'lan'), props=(('chair', 'pel', -0.04, -1),))
+ex('esx', 'Gamba tesa da seduto, sinistra', 'Gamba tesa da seduto, sinistra',
+   'Seduto su una sedia. Distendi la gamba sinistra, punta del piede verso di te, stringi la coscia. Scendi contando fino a tre.', 1,
+   [(0, LE1), (1.2, M(LE2)), (2.5, M(LE2)), (4.5, LE1)], view=-25, gj=('rto', 'ran'), props=(('chair', 'pel', -0.04, -1),))
+ex('sj', 'Squat con salto', 'Squat con salto',
+   'Scendi in squat, salta più in alto che puoi e atterra morbido sulle punte, ginocchia piegate, senza rumore.', 1,
+   [(0, SJD), (0.5, SJU), (0.75, SJU), (1.2, SJD), (1.8, SJD)], anchor='ran', gj=LG)
+ex('plk', 'Plank', 'Plank', 'Sugli avambracci, gomiti sotto le spalle. Corpo dritto come una tavola, pancia stretta. Più facile: ginocchia a terra.', 1,
+   [(0, PLA), (2, PLA2), (4, PLA)], lev=('el', 'to'), anchor='rel', mat=True)
+ex('bur', 'Burpee', 'Burpi',
+   'Accovacciati, mani a terra, porta i piedi indietro. Riportali sotto e salta con le braccia al cielo. Più facile: un piede alla volta, senza salto.', 1,
+   [(0, CH2), (0.6, BCR), (1.2, PLK), (1.8, BCR), (2.3, SJU), (2.6, CH2), (3.2, CH2)], gj=LG + ('rwr', 'lwr'), mat=True)
+ex('jj', 'Jumping jack', 'Giamping giac', 'Salta aprendo gambe e braccia insieme, poi richiudi. Ritmo continuo.', 1,
+   [(0, JJ1), (0.35, JJ2), (0.7, JJ1)], view=90, gj=LG)
+ex('cob', 'Spinta in su a pancia in giù', 'Spinta in su a pancia in giù',
+   'A pancia in giù, mani sotto le spalle. Spingi su il petto, il bacino resta a terra. Sali solo fin dove non fa male.', 1,
+   [(0, CB1), (1.5, CB2), (2.5, CB2), (4, CB1)], mat=True, gj=('pel', 'rkn', 'lkn', 'rto', 'lto'))
+ex('ndx', 'Scorrimento del nervo, destra', 'Scorrimento del nervo, gamba destra',
+   'Sdraiato, tieni la coscia destra in verticale con le mani. Distendi il ginocchio e porta la punta verso di te, poi ripiega. Solo fino alla tensione.', 1,
+   [(0, NG1), (1.5, NG2), (3, NG1)], mat=True, gj=TORSO)
+ex('nsx', 'Scorrimento del nervo, sinistra', 'Scorrimento del nervo, gamba sinistra',
+   'Sdraiato, tieni la coscia sinistra in verticale con le mani. Distendi il ginocchio e porta la punta verso di te, poi ripiega. Solo fino alla tensione.', 1,
+   [(0, M(NG1)), (1.5, M(NG2)), (3, M(NG1))], view=-25, mat=True, gj=TORSO)
+ex('hdx', 'Gamba in su da prono, destra', 'Gamba in su a pancia in giù, destra',
+   'A pancia in giù. Alza la gamba destra tesa più in alto che puoi, senza girare il bacino. Scendi piano.', 1,
+   [(0, HE1), (1, HE2), (2, HE2), (3, HE1)], mat=True, gj=('pel', 'mid', 'ch'))
+ex('hsx', 'Gamba in su da prono, sinistra', 'Gamba in su a pancia in giù, sinistra',
+   'A pancia in giù. Alza la gamba sinistra tesa più in alto che puoi, senza girare il bacino. Scendi piano.', 1,
+   [(0, M(HE1)), (1, M(HE2)), (2, M(HE2)), (3, M(HE1))], view=-25, mat=True, gj=('pel', 'mid', 'ch'))
+# dal web
+ex('pon', 'Ponte per i glutei', 'Ponte per i glutei',
+   'Sdraiato, ginocchia piegate, piedi a terra. Stringi i glutei e alza il bacino fino a fare una linea spalle-ginocchia. Tieni 3 secondi, scendi piano.', 2,
+   [(0, PO1), (1.2, PO2), (2.5, PO2), (3.8, PO1)], mat=True, lev=('ch', 'an'))
+ex('pldx', 'Plank laterale, destra', 'Plank laterale, lato destro',
+   'Sul fianco destro, appoggiato all’avambraccio. Alza il bacino: corpo dritto. Più facile: ginocchia piegate a terra.', 2,
+   [(0, SP1), (1.5, SP2), (3.5, SP2), (5, SP1)], view=90, roll=75, mat=True)
+ex('plsx', 'Plank laterale, sinistra', 'Plank laterale, lato sinistro',
+   'Sul fianco sinistro, appoggiato all’avambraccio. Alza il bacino: corpo dritto. Più facile: ginocchia piegate a terra.', 2,
+   [(0, M(SP1)), (1.5, M(SP2)), (3.5, M(SP2)), (5, M(SP1))], view=-90, roll=-75, mat=True)
+ex('sup', 'Superman', 'Superman',
+   'A pancia in giù, braccia avanti. Alza insieme braccia, petto e gambe di poco. Tieni 2 secondi e scendi.', 2,
+   [(0, SPR1), (1, SPR2), (2.5, SPR2), (3.5, SPR1)], mat=True, gj=('pel', 'mid'))
+ex('db', 'Dead bug (scarafaggio)', 'Scarafaggio',
+   'Sdraiato, braccia al soffitto, ginocchia piegate in alto. Allunga braccio e gamba opposti senza staccare la schiena. Torna e cambia.', 2,
+   [(0, DB1), (1.2, DB2), (2.4, DB1), (3.6, M(DB2)), (4.8, DB1)], mat=True, gj=TORSO)
+ex('cldx', 'Conchiglia, destra', 'Conchiglia, gamba destra',
+   'Sdraiato sul fianco sinistro, ginocchia piegate, piedi uniti. Apri il ginocchio destro come una conchiglia, tieni 2 secondi, chiudi.', 2,
+   [(0, M(CL1)), (1, M(CL2)), (2.5, M(CL2)), (3.5, M(CL1))], view=-60, roll=-90, mat=True)
+ex('clsx', 'Conchiglia, sinistra', 'Conchiglia, gamba sinistra',
+   'Sdraiato sul fianco destro, ginocchia piegate, piedi uniti. Apri il ginocchio sinistro come una conchiglia, tieni 2 secondi, chiudi.', 2,
+   [(0, CL1), (1, CL2), (2.5, CL2), (3.5, CL1)], view=60, roll=90, mat=True)
+ex('fm', 'Flessioni al muro', 'Flessioni al muro',
+   'Mani al muro all’altezza delle spalle, corpo dritto. Piega i gomiti e avvicina il petto al muro, poi spingi via.', 2,
+   [(0, WP1), (1.2, WP2), (1.5, WP2), (2.7, WP1)], anchor='ran', props=(('wall', 'rwr', 0.06),))
+ex('aff', 'Affondi indietro', 'Affondi indietro',
+   'Fai un passo indietro e scendi finché il ginocchio dietro quasi tocca terra. Torna su e cambia gamba.', 2,
+   [(0, CH2), (1.2, LU), (1.6, LU), (2.8, CH2), (4, M(LU)), (4.4, M(LU)), (5.6, CH2)], gj=LG)
+ex('sed', 'Alzati dalla sedia', 'Alzati dalla sedia',
+   'Seduto sul bordo della sedia, piedi a terra. Alzati senza usare le mani, poi risiediti piano.', 2,
+   [(0, CH1), (1.2, CH2), (1.6, CH2), (2.8, CH1), (3.2, CH1)], anchor='ran', gj=LG, props=(('chair', 'pel', -0.06, -1),))
+ex('ga', 'Ginocchia alte', 'Ginocchia alte', 'Corsa sul posto portando le ginocchia all’altezza dei fianchi. Braccia attive.', 2,
+   run(80, -10, 35, 0.7, 4))
+
+DAYS = [
+    dict(t='Gambe e glutei', k='c', w=['gm', 'sqh', 'gdx', 'gsx'], m=['sq', 'sqm', 'tal'], c=['qdx', 'qsx', 'f4dx', 'f4sx']),
+    dict(t='Parte alta e postura', k='c', w=['cw', 'asc', 'gm', 'psc'], m=['fl', 'at', 'ang'], c=['pedx', 'pesx', 'bam', 'res']),
+    dict(t='Mobilità e postura', k='f', l=['gm', 'cl', 'asc', 'ang', 'psc', 'at', 'bd', 'gdx', 'gsx', 'res']),
+    dict(t='Tutto il corpo', k='c', w=['cs', 'asc', 'sqh', 'gm'], m=['fl', 'sq', 'mc'], c=['cw', 'f4dx', 'f4sx', 'res']),
+    dict(t='Addome e schiena', k='c', w=['gm', 'bd', 'asc', 'at'], m=['ag', 'hh', 'bd'], c=['bam', 'gm', 'gp', 'res']),
+    dict(t='Cardio a scatti', k='s', w=['cw', 'cs', 'sk', 'sqh'], c=['cw', 'pdx', 'psx', 'res']),
+    dict(t='Test e camminata', k='t'),
+]
+WK = {1: (30, 30), 2: (40, 20), 3: (45, 15), 4: (50, 10)}
+SPR = {1: 20, 2: 25, 3: 30, 4: 30}
+
+
+def build_day(di, week=1):
+    d = DAYS[di]; q = []; on, off = WK[week]
+    add = lambda ks, ty, s: q.extend(dict(k=k, s=s, ty=ty) for k in ks)
+    if d['k'] == 'c':
+        add(d['w'], 'warm', 30)
+        for _ in range(2):
+            for k in d['m']:
+                q.append(dict(k=k, s=on, ty='work')); q.append(dict(k='rest', s=off, ty='rest'))
+        add(d['c'], 'cool', 30)
+    elif d['k'] == 'f':
+        add(d['l'], 'flow', 60)
+    elif d['k'] == 's':
+        add(d['w'], 'warm', 30); x = SPR[week]
+        for _ in range(2):
+            q.append(dict(k='spr', s=x, ty='work')); q.append(dict(k='rec', s=180 - x, ty='rest'))
+        add(d['c'], 'cool', 30)
+    else:
+        q += [dict(k='tfl', s=60, ty='work'), dict(k='rest', s=30, ty='rest'), dict(k='tsq', s=60, ty='work'),
+              dict(k='cam', s=450, ty='flow')]
+    assert sum(x['s'] for x in q) == 600, sum(x['s'] for x in q)
+    return q
+
+
+# ---------------- disegno ----------------
+def loop_poses(e):
+    n = max(1, min(96, round(e['T'] * FPS)))
+    Js, ax0 = [], None
+    for i in range(n):
+        p = pose_at(e['kf'], e['T'] * i / n)
+        J = fk(p)
+        if e.get('roll'):
+            J = rollJ(J, e['roll'])
+        if e['lev']:
+            J = level(J, *e['lev'])
+        if e['anchor'] != 'pel':
+            ax = J[e['anchor']][0]
+            ax0 = ax if ax0 is None else ax0
+            J = {k: v - np.array([ax - ax0, 0, 0]) for k, v in J.items()}
+        g = min(J[k][1] - RAD[k] for k in (e['gj'] or ALLG))
+        J = {k: v - np.array([0, g - e['lift'] - p.get('jy', 0), 0]) for k, v in J.items()}
+        Js.append(J)
+    return Js
+
+
+def rect(d, xy, **kw):
+    x0, y0, x1, y1 = xy
+    d.rectangle([min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)], **kw)
+
+
+def render_loop(e, size=(SW, SH), floor=FLOOR, base=290):
+    Js = loop_poses(e)
+    th = math.radians(e['view']); ct, st = math.cos(th), math.sin(th)
+    xs, ys = [], [e['lift'] + 0.1]
+    for J in Js:
+        for k, v in J.items():
+            if k in RAD:
+                r = RAD[k]; xp = v[0] * ct - v[2] * st
+                xs += [xp - r, xp + r]; ys.append(v[1] + r)
+    J0 = Js[0]
+    bed = None
+    for pr in e['props']:
+        if pr[0] == 'bed':
+            bed = (min(J0['rto'][0], J0['lto'][0]) - 0.12, J0['ch'][0] + 0.02)
+            xs += [bed[0] * ct, bed[1] * ct]
+        if pr[0] == 'wall':
+            xs.append(J0[pr[1]][0] * ct + pr[2])
+        if pr[0] == 'chair':
+            cx_ = J0[pr[1]][0] * ct + pr[2]
+            xs += [cx_ - 0.24, cx_ + 0.24]; ys.append(J0[pr[1]][1] + 0.5)
+    minx, maxx, maxy = min(xs), max(xs), max(ys)
+    sw, sh = size
+    s = min(base, (sw - 80) / (maxx - minx), (floor - 50) / maxy)
+    ox = sw / 2 - (minx + maxx) / 2 * s
+    frames = []
+    for J in Js:
+        im = Image.new('RGB', (sw * SS, sh * SS), C['bg']); d = ImageDraw.Draw(im)
+        X = lambda x: (ox + x * s) * SS
+        Y = lambda y: (floor - y * s) * SS
+        for pr in e['props']:
+            if pr[0] == 'wallbg':
+                d.rectangle([X(minx) - 120 * SS, 40 * SS, X(maxx) + 120 * SS, Y(0)], fill=C['wall'])
+                d.rectangle([X(minx) - 120 * SS, Y(0) - 12 * SS, X(maxx) + 120 * SS, Y(0)], fill=C['wall2'])
+            if pr[0] == 'wall':
+                wx = X(J0[pr[1]][0] * ct + pr[2] * ct)
+                d.rectangle([wx - 9 * SS, 40 * SS, wx + 9 * SS, Y(0)], fill=C['wall2'])
+        d.line([0, Y(0), sw * SS, Y(0)], fill=C['line'], width=3 * SS)
+        if e['mat']:
+            d.rounded_rectangle([X(minx) - 30 * SS, Y(0) - 3 * SS, X(maxx) + 30 * SS, Y(0) + 9 * SS], radius=6 * SS, fill=C['mat'])
+        else:
+            cx = X((minx + maxx) / 2); hw = (maxx - minx) * s * 0.45 * SS
+            d.ellipse([cx - hw, Y(0) - 6 * SS, cx + hw, Y(0) + 10 * SS], fill=C['shadow'])
+        for pr in e['props']:
+            if pr[0] == 'chair':
+                cx_ = J0[pr[1]][0] * ct + pr[2]; top = J0[pr[1]][1] - RAD.get(pr[1], .05)
+                hw = 0.2; bk = pr[3] if len(pr) > 3 else 0
+                rect(d, [X(cx_ - hw), Y(top), X(cx_ + hw), Y(top - 0.045)], fill=C['chair'])
+                for lx in (cx_ - hw + 0.02, cx_ + hw - 0.04):
+                    rect(d, [X(lx), Y(top - 0.045), X(lx + 0.025), Y(0)], fill=C['chair'])
+                if bk:
+                    bx = cx_ + bk * (hw - 0.01)
+                    rect(d, [X(bx - 0.0125), Y(top + 0.45), X(bx + 0.0125), Y(top)], fill=C['chair'])
+                    rect(d, [X(min(bx, bx - bk * 0.06)), Y(top + 0.45), X(max(bx, bx - bk * 0.06)), Y(top + 0.3)], fill=C['chair'])
+            if pr[0] == 'roll':
+                rx = X(J0[pr[1]][0] * ct); rr = 0.045 * s * SS
+                d.ellipse([rx - rr * 1.6, Y(0) - 2 * rr, rx + rr * 1.6, Y(0)], fill=C['towel'])
+        if bed:
+            x0, x1 = X(bed[0] * ct), X(bed[1] * ct)
+            d.rectangle([x0, Y(e['lift'] - 0.14), x1, Y(0.06)], fill=C['bed'])
+            d.rounded_rectangle([x0, Y(e['lift']), x1, Y(e['lift'] - 0.14)], radius=8 * SS, fill=C['bed2'], outline=C['bed'], width=2 * SS)
+            for lx in (x0 + 10 * SS, x1 - 22 * SS):
+                d.rectangle([lx, Y(0.06), lx + 12 * SS, Y(0)], fill=C['bed'])
+        draw_fig(d, J, ct, st, s, ox, floor, e)
+        frames.append(im.resize((sw, sh), Image.LANCZOS))
+    return frames
+
+
+def draw_fig(d, J, ct, st, s, ox, floor, e):
+    def pr(v):
+        return ((ox + (v[0] * ct - v[2] * st) * s) * SS, (floor - v[1] * s) * SS), v[0] * st + v[2] * ct
+    items = []
+
+    def seg(a, b, w, col, bias=0.0):
+        (pa, da), (pb, db) = pr(J[a]), pr(J[b])
+        items.append(((da + db) / 2 + bias, 's', pa, pb, w * s * SS, col))
+
+    def circ(a, r, col, bias=0.0):
+        pa, da = pr(J[a]); items.append((da + bias, 'c', pa, None, r * s * SS, col))
+    near = 'l' if e['view'] < 0 else 'r'
+    for sd in ('r', 'l'):
+        col = C['a'] if sd == near else C['b']
+        seg('ch', sd + 'sh', .12, C['a'])
+        seg(sd + 'sh', sd + 'el', .10, col); seg(sd + 'el', sd + 'wr', .085, col); circ(sd + 'wr', .055, col, .001)
+        seg('pel', sd + 'hip', .16, C['a'])
+        seg(sd + 'hip', sd + 'kn', .14, col); seg(sd + 'kn', sd + 'an', .11, col); seg(sd + 'an', sd + 'to', .075, col)
+    seg('pel', 'mid', .24, C['a']); seg('mid', 'ch', .26, C['a']); seg('ch', 'nk', .09, C['a'])
+    seg('rhip', 'lhip', .17, C['hot'], .01)
+    hp, hd = pr(J['head'])
+    items.append((hd + 0.002, 'h', hp, None, .115 * s * SS, C['a']))
+    if any(p[0] == 'towel' for p in e['props']):
+        seg('rwr', 'lwr', .05, C['towel'], .02)
+    for it in sorted(items, key=lambda x: x[0]):
+        _, kind, pa, pb, w, col = it
+        if kind == 's':
+            d.line([pa, pb], fill=col, width=max(1, int(w)))
+            for p in (pa, pb):
+                d.ellipse([p[0] - w / 2, p[1] - w / 2, p[0] + w / 2, p[1] + w / 2], fill=col)
+        else:
+            d.ellipse([pa[0] - w, pa[1] - w, pa[0] + w, pa[1] + w], fill=col)
+            if kind == 'h':
+                for eye in ('eyeR', 'eyeL'):
+                    ep, ed = pr(J[eye])
+                    if ed >= hd - 0.03:
+                        r = 0.022 * s * SS
+                        d.ellipse([ep[0] - r, ep[1] - r, ep[0] + r, ep[1] + r], fill=C['white'])
+
+
+# ---------------- foglio di prova ----------------
+def sheet(out, keys=None, tw=300, th_=250, base=110):
+    keys = keys or list(EX)
+    cols = 8; rows = math.ceil(len(keys) * 2 / cols)
+    img = Image.new('RGB', (cols * tw, rows * th_), C['bg']); d = ImageDraw.Draw(img); f = FS(18)
+    for i, k in enumerate(keys):
+        e = EX[k]
+        fr = render_loop(e, size=(tw, th_), floor=th_ - 30, base=base)
+        for j, idx in enumerate((0, len(fr) * 2 // 5 if len(fr) > 1 else 0)):
+            n = i * 2 + j; x, y = (n % cols) * tw, (n // cols) * th_
+            img.paste(fr[idx], (x, y)); d.text((x + 8, y + 6), k, font=f, fill=C['hot'])
+            d.rectangle([x, y, x + tw - 1, y + th_ - 1], outline=C['line'])
+    img.save(out)
+
+
+# ---------------- audio ----------------
+def tts(text):
+    os.makedirs(VCACHE, exist_ok=True)
+    p = os.path.join(VCACHE, hashlib.md5(text.encode()).hexdigest()[:14] + '.wav')
+    if not os.path.exists(p):
+        tmp = p + '.%d.tmp.wav' % os.getpid()
+        subprocess.run([sys.executable, '-m', 'piper', '-m', VOICE, '-f', tmp], input=text.encode(), check=True,
+                       capture_output=True)
+        os.replace(tmp, p)
+    with wave.open(p) as w:
+        a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+        assert w.getframerate() == SR
+    return a * 0.95
+
+
+def tone(f, dur, vol=0.3):
+    t = np.arange(int(SR * dur)) / SR
+    env = np.minimum(1, np.minimum(t / 0.01, (dur - t) / 0.06))
+    return (vol * np.sin(2 * np.pi * f * t) * env).astype(np.float32)
+
+
+# ---------------- video del giorno ----------------
+PH = dict(warm=('Riscaldamento', 'warm'), work=('Lavoro', 'hot'), rest=('Pausa', 'rest'),
+          cool=('Defaticamento', 'warm'), flow=('Movimento continuo', 'warm'))
+
+
+def wrap(d, text, f, width):
+    words, lines, cur = text.split(), [], ''
+    for w_ in words:
+        t = (cur + ' ' + w_).strip()
+        if d.textlength(t, font=f) <= width:
+            cur = t
+        else:
+            lines.append(cur); cur = w_
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def fmt(s):
+    s = max(0, int(math.ceil(s - 1e-6))); return '%d:%02d' % (s // 60, s % 60)
+
+
+def day(di, out, week=1):
+    q = build_day(di, week); D = DAYS[di]; dl = ('Settimana %d · ' % week if week > 1 else '') + 'Giorno %d · %s' % (di + 1, D['t'])
+    INTRO, OUTRO = 8, 5
+    tl, t = [], INTRO
+    for i, x in enumerate(q):
+        nxt = q[i + 1] if i + 1 < len(q) else None
+        x = dict(x, t0=t, t1=t + x['s'], i=i, nxt=nxt)
+        x['anim'] = (nxt['k'] if nxt else 'res') if x['k'] == 'rest' else x['k']
+        tl.append(x); t += x['s']
+    total = INTRO + 600 + OUTRO
+    cache = {}
+
+    def frames_of(k):
+        if k not in cache:
+            cache[k] = render_loop(EX[k])
+        return cache[k]
+
+    fT, fN, fS, fB, fR = FB(50), FB(150), FS(22), FS(24), FR(24)
+
+    def base(pill, pcol, title, cue, nxt_txt, cur):
+        im = Image.new('RGB', (W, H), C['bg']); d = ImageDraw.Draw(im)
+        x0 = 810
+        d.text((x0, 34), dl, font=fS, fill=C['mut'])
+        pw = d.textlength(pill, font=fB) + 36
+        d.rounded_rectangle([x0, 76, x0 + pw, 118], radius=21, fill=C[pcol])
+        d.text((x0 + 18, 84), pill, font=fB, fill=C['white'])
+        y = 140
+        for ln in wrap(d, title, fT, 440)[:2]:
+            d.text((x0, y), ln, font=fT, fill=C['ink']); y += 60
+        y += 10
+        for ln in wrap(d, cue, fR, 440)[:6]:
+            if y > 420:
+                break
+            d.text((x0, y), ln, font=fR, fill=C['ink']); y += 33
+        if nxt_txt:
+            d.text((x0, 612), nxt_txt, font=fS, fill=C['mut'])
+        xs, wd = 40, 1020
+        for x in tl:
+            a = xs + x['t0'] - INTRO
+            a, b = xs + (x['t0'] - INTRO) / 600 * wd, xs + (x['t1'] - INTRO) / 600 * wd
+            col = C[PH[x['ty']][1]]
+            if cur is not None and x['i'] < cur:
+                col = tuple(int(c + (255 - c) * 0.7) for c in col)
+            d.rounded_rectangle([a + 1, 668, b - 1, 682], radius=4, fill=col)
+        return im
+
+    bases = {}
+
+    def base_for(seg):
+        key = seg['i'] if seg else ('intro' if seg is None else 'outro')
+        return key
+
+    first = tl[0]
+    intro_img = base('Preparati', 'ink', D['t'], 'Primo esercizio: %s. %s' % (EX[first['k']]['name'], EX[first['k']]['cue']),
+                     'Si parte tra poco', 0)
+    outro_img = base('Fatto!', 'hot', 'Ottimo lavoro!', "10 minuti completati. Bevi un bicchiere d'acqua.", '', len(tl))
+    for x in tl:
+        e = EX.get(x['k'])
+        if x['k'] == 'rest':
+            n = EX[x['nxt']['k']] if x['nxt'] else EX['res']
+            pill, title, cue = 'Pausa', 'Prossimo: ' + n['name'], n['cue']
+        else:
+            pill = PH[x['ty']][0]
+            if di == 6 and x['ty'] == 'work': pill = 'Test'
+            if di == 6 and x['ty'] == 'flow': pill = 'Camminata'
+            if x['k'] == 'spr': pill = 'Scatto'
+            if x['k'] == 'rec': pill = 'Recupero'
+            title, cue = e['name'], e['cue']
+        nx = x['nxt']
+        nt = ('Poi: %s · %d″' % (EX[nx['k']]['name'] if nx['k'] != 'rest' else 'Pausa', nx['s'])) if nx else 'Ultimo esercizio'
+        bases[x['i']] = base(pill, PH[x['ty']][1], title, cue, nt, x['i'])
+    # audio
+    aud = np.zeros(int(SR * (total + 1)), dtype=np.float32)
+
+    def put(ts, a):
+        i0 = int(ts * SR); i1 = min(len(aud), i0 + len(a)); aud[i0:i1] += a[:i1 - i0]
+    put(0.3, tts('Giorno %d: %s. Si parte tra pochi secondi. Primo esercizio: %s.' % (di + 1, D['t'], EX[first['k']]['tts'])))
+    for k in (3, 2, 1):
+        put(INTRO - k, tone(880, 0.12))
+    for x in tl:
+        put(x['t0'], tone(990, 0.35, 0.35) if x['ty'] == 'work' else tone(660, 0.25))
+        if x['k'] == 'rest':
+            n = EX[x['nxt']['k']] if x['nxt'] else EX['res']
+            txt = 'Pausa. Prossimo: %s.' % n['tts']
+        elif x['ty'] in ('work', 'flow') and x['s'] >= 60 and x['k'] not in ('spr',):
+            txt = '%s. %s.' % (EX[x['k']]['tts'], 'Un minuto' if x['s'] == 60 else '%d secondi' % x['s'])
+        else:
+            txt = EX[x['k']]['tts'] + '.'
+        put(x['t0'] + 0.45, tts(txt))
+        if x['s'] >= 10:
+            for k in (3, 2, 1):
+                put(x['t1'] - k, tone(880, 0.12))
+        if x['k'] == 'cam':
+            put(x['t0'] + x['s'] / 2, tts('Metà camminata. Continua così.'))
+    put(INTRO + 600, tone(1046, 0.7, 0.35))
+    put(INTRO + 600.8, tts('Fatto! Dieci minuti completati. Ottimo lavoro.'))
+    aud = np.clip(aud, -1, 1)
+    wav = out + '.wav'
+    with wave.open(wav, 'w') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((aud * 32767).astype(np.int16).tobytes())
+    cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS),
+           '-i', '-', '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'animation', '-crf', '27',
+           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-shortest', '-movflags', '+faststart', out]
+    pp = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    seg_i = 0
+    for fi in range(int(total * FPS)):
+        t = fi / FPS
+        if t < INTRO:
+            img = intro_img.copy(); fr = frames_of(first['k']); rel = t; left = INTRO - t; colr = C['ink']; tt = 0
+        elif t >= INTRO + 600:
+            img = outro_img.copy(); fr = frames_of('res'); rel = t; left = 0; colr = C['ink']; tt = 600
+        else:
+            while tl[seg_i]['t1'] <= t:
+                seg_i += 1
+            x = tl[seg_i]; img = bases[x['i']].copy(); fr = frames_of(x['anim']); rel = t - x['t0']
+            left = x['t1'] - t; colr = C[PH[x['ty']][1]]; tt = t - INTRO
+        e = EX[x['anim']] if INTRO <= t < INTRO + 600 else (EX[first['k']] if t < INTRO else EX['res'])
+        img.paste(fr[int((rel % e['T']) / e['T'] * len(fr)) % len(fr)], (0, 0))
+        d = ImageDraw.Draw(img)
+        d.text((805, 425), fmt(left) if t < INTRO + 600 else '10:00', font=fN, fill=colr)
+        mx = 40 + tt / 600 * 1020
+        d.rectangle([mx - 2, 662, mx + 2, 688], fill=C['ink'])
+        d.text((1080, 664), '%s / 10:00' % fmt(tt), font=fS, fill=C['mut'])
+        pp.stdin.write(img.tobytes())
+    pp.stdin.close(); pp.wait()
+    os.remove(wav)
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'sheet':
+        sheet(sys.argv[2], sys.argv[3].split(',') if len(sys.argv) > 3 else None,
+              *(int(v) for v in sys.argv[4:7]))
+    else:
+        day(int(sys.argv[2]) - 1, sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 1)

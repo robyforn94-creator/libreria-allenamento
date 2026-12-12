@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Crea library.json e le clip animate (clip/ID.mp4 + clip/ID.jpg) dagli esercizi di video.py.
+
+Uso:  python3 libreria.py CARTELLA_LIBRERIA [solo_nuove]
+Con "solo_nuove" rifà solo le clip che mancano.
+"""
+import sys, os, json, subprocess, datetime, hashlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import video as V
+
+IG = 'https://www.instagram.com/capitanforma/'
+R = lambda c: 'https://www.instagram.com/reel/%s/' % c
+WEB = dict(
+    harvard=('Harvard Health', 'https://www.health.harvard.edu/exercise-and-fitness/effective-exercises-for-building-a-strong-back'),
+    mayo=('Mayo Clinic', 'https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851'),
+    cleveland=('Cleveland Clinic', 'https://health.clevelandclinic.org/best-core-exercises'),
+    ace=('ACE Fitness', 'https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge'),
+    cuny=('CUNY, guida al fitness a casa', 'https://pressbooks.cuny.edu/homefitness/chapter/bodyweight-exercise-for-beginners'),
+    kaiser=('Kaiser Permanente', 'https://healthy.kaiserpermanente.org/health-wellness/healtharticle.7-simple-exercises-you-can-do-at-home'),
+    gundersen=('Gundersen Health', 'https://www.gundersenhealth.org/health-wellness/move/bodyweight-exercises-to-try-at-home'),
+)
+# id: (zone, tipo, fonte, data di aggiunta)
+META = {
+    'gm': (['schiena', 'mobilità'], 'mobilità', IG, '2026-12-05'),
+    'cl': (['collo', 'postura'], 'forza', IG, '2026-12-05'),
+    'asc': (['spalle', 'mobilità'], 'mobilità', IG, '2026-12-05'),
+    'ang': (['spalle', 'postura'], 'mobilità', IG, '2026-12-05'),
+    'psc': (['spalle', 'parte alta'], 'forza', IG, '2026-12-05'),
+    'at': (['schiena', 'postura'], 'forza', IG, '2026-12-05'),
+    'bd': (['addome', 'schiena'], 'forza', IG, '2026-12-05'),
+    'sq': (['gambe', 'glutei'], 'forza', IG, '2026-12-05'),
+    'sqh': (['gambe'], 'riscaldamento', IG, '2026-12-05'),
+    'sqm': (['gambe'], 'forza', IG, '2026-12-05'),
+    'tal': (['polpacci'], 'forza', R('DgnHmCdOf7c'), '2026-12-05'),
+    'fl': (['petto', 'braccia', 'parte alta'], 'forza', R('DgxB3ByIfjF'), '2026-12-05'),
+    'mc': (['addome', 'cardio'], 'cardio', IG, '2026-12-05'),
+    'ag': (['addome'], 'forza', IG, '2026-12-05'),
+    'hh': (['addome'], 'forza', IG, '2026-12-05'),
+    'gdx': (['ginocchia', 'gambe'], 'forza', R('DgpQO2-O7KB'), '2026-12-05'),
+    'gsx': (['ginocchia', 'gambe'], 'forza', R('DgpQO2-O7KB'), '2026-12-05'),
+    'spr': (['cardio'], 'cardio', IG, '2026-12-05'),
+    'cam': (['cardio'], 'cardio', IG, '2026-12-05'),
+    'tfl': (['parte alta'], 'test', IG, '2026-12-05'),
+    'tsq': (['gambe'], 'test', IG, '2026-12-05'),
+    'cs': (['cardio'], 'riscaldamento', None, '2026-12-05'),
+    'sk': (['cardio'], 'riscaldamento', None, '2026-12-05'),
+    'cw': (['cardio'], 'riscaldamento', None, '2026-12-05'),
+    'rec': (['cardio'], 'recupero', None, '2026-12-05'),
+    'qdx': (['gambe'], 'allungamento', None, '2026-12-05'),
+    'qsx': (['gambe'], 'allungamento', None, '2026-12-05'),
+    'f4dx': (['glutei'], 'allungamento', None, '2026-12-05'),
+    'f4sx': (['glutei'], 'allungamento', None, '2026-12-05'),
+    'pedx': (['petto'], 'allungamento', None, '2026-12-05'),
+    'pesx': (['petto'], 'allungamento', None, '2026-12-05'),
+    'pdx': (['polpacci'], 'allungamento', None, '2026-12-05'),
+    'psx': (['polpacci'], 'allungamento', None, '2026-12-05'),
+    'bam': (['schiena'], 'allungamento', None, '2026-12-05'),
+    'gp': (['schiena'], 'allungamento', None, '2026-12-05'),
+    'res': (['respiro'], 'recupero', None, '2026-12-05'),
+    # nuovi dal profilo
+    'cel': (['schiena', 'gambe', 'mobilità'], 'mobilità', R('Dg2IawdoQxs'), '2026-12-12'),
+    'bdx': (['gambe', 'glutei'], 'forza', R('Dg2tp7bI4eX'), '2026-12-12'),
+    'bsx': (['gambe', 'glutei'], 'forza', R('Dg2tp7bI4eX'), '2026-12-12'),
+    'adx': (['ginocchia'], 'forza', R('DgmzxqJO6ph'), '2026-12-12'),
+    'asx': (['ginocchia'], 'forza', R('DgmzxqJO6ph'), '2026-12-12'),
+    'edx': (['ginocchia', 'gambe'], 'forza', R('Dgu4prZoi4T'), '2026-12-12'),
+    'esx': (['ginocchia', 'gambe'], 'forza', R('Dgu4prZoi4T'), '2026-12-12'),
+    'sj': (['gambe', 'cardio'], 'cardio', R('Dgualw0OohV'), '2026-12-12'),
+    'plk': (['addome'], 'forza', R('Dgr6N8yuGAm'), '2026-12-12'),
+    'bur': (['tutto il corpo', 'cardio'], 'cardio', R('DgzmMMJI5Yj'), '2026-12-12'),
+    'jj': (['cardio'], 'cardio', R('DgzmMMJI5Yj'), '2026-12-12'),
+    'cob': (['schiena', 'mobilità'], 'mobilità', R('Dgp2RTcul2D'), '2026-12-12'),
+    'ndx': (['schiena', 'gambe'], 'mobilità', R('Dgp2RTcul2D'), '2026-12-12'),
+    'nsx': (['schiena', 'gambe'], 'mobilità', R('Dgp2RTcul2D'), '2026-12-12'),
+    'hdx': (['glutei', 'schiena'], 'forza', R('Dgp2RTcul2D'), '2026-12-12'),
+    'hsx': (['glutei', 'schiena'], 'forza', R('Dgp2RTcul2D'), '2026-12-12'),
+    # nuovi dal web
+    'pon': (['glutei', 'schiena'], 'forza', 'ace', '2026-12-12'),
+    'pldx': (['addome'], 'forza', 'harvard', '2026-12-12'),
+    'plsx': (['addome'], 'forza', 'harvard', '2026-12-12'),
+    'sup': (['schiena'], 'forza', 'mayo', '2026-12-12'),
+    'db': (['addome'], 'forza', 'cleveland', '2026-12-12'),
+    'cldx': (['glutei', 'ginocchia'], 'forza', 'cleveland', '2026-12-12'),
+    'clsx': (['glutei', 'ginocchia'], 'forza', 'cleveland', '2026-12-12'),
+    'fm': (['petto', 'braccia', 'parte alta'], 'forza', 'cuny', '2026-12-12'),
+    'aff': (['gambe', 'glutei'], 'forza', 'kaiser', '2026-12-12'),
+    'sed': (['gambe', 'ginocchia'], 'forza', 'cuny', '2026-12-12'),
+    'ga': (['cardio'], 'cardio', 'gundersen', '2026-12-12'),
+}
+COPPIE = [('gdx', 'gsx'), ('qdx', 'qsx'), ('f4dx', 'f4sx'), ('pedx', 'pesx'), ('pdx', 'psx'), ('bdx', 'bsx'), ('adx', 'asx'),
+          ('edx', 'esx'), ('ndx', 'nsx'), ('hdx', 'hsx'), ('pldx', 'plsx'), ('cldx', 'clsx')]
+
+# Programmi "a tema" da 10 minuti: l'app sceglie a caso dai gruppi (un gruppo dx+sx occupa 2 posti).
+# Tempo: riscaldamento n×30" + giri × principali × (lavoro+pausa = 60") + defaticamento n×30" = 600".
+FOCUS = [
+    dict(id='gambe', nome='Gambe e glutei', risc=[['gm'], ['sqh'], ['cw'], ['tal'], ['cel'], ['sed']],
+         princ=[['sq'], ['sj'], ['bdx', 'bsx'], ['aff'], ['sqm'], ['pon'], ['tal'], ['edx', 'esx']],
+         def_=[['qdx', 'qsx'], ['f4dx', 'f4sx'], ['pdx', 'psx'], ['cel'], ['res']]),
+    dict(id='alto', nome='Parte alta e postura', risc=[['cw'], ['asc'], ['gm'], ['psc'], ['ang']],
+         princ=[['fl'], ['fm'], ['at'], ['psc'], ['plk'], ['sup']], def_=[['pedx', 'pesx'], ['bam'], ['res'], ['asc']]),
+    dict(id='addome', nome='Addome', risc=[['gm'], ['bd'], ['asc'], ['db']],
+         princ=[['ag'], ['hh'], ['plk'], ['pldx', 'plsx'], ['db'], ['mc'], ['sup']], def_=[['bam'], ['gp'], ['cob'], ['res']]),
+    dict(id='cardio', nome='Cardio', risc=[['cw'], ['cs'], ['sk'], ['jj'], ['sqh']],
+         princ=[['jj'], ['mc'], ['sj'], ['bur'], ['ga'], ['sk']], def_=[['cw'], ['pdx', 'psx'], ['qdx', 'qsx'], ['res']]),
+    dict(id='ginocchia', nome='Ginocchia forti (dolce)', risc=[['cw'], ['adx', 'asx'], ['sqh']],
+         princ=[['gdx', 'gsx'], ['edx', 'esx'], ['adx', 'asx'], ['sqm'], ['sed'], ['tal'], ['cldx', 'clsx']],
+         def_=[['qdx', 'qsx'], ['pdx', 'psx'], ['res']]),
+    dict(id='schiena', nome='Schiena e postura', risc=[['gm'], ['cel'], ['asc'], ['cob']],
+         princ=[['bd'], ['sup'], ['pon'], ['hdx', 'hsx'], ['at'], ['ang']], def_=[['ndx', 'nsx'], ['bam'], ['gp'], ['res']]),
+    dict(id='tutto', nome='Tutto il corpo', risc=[['cs'], ['gm'], ['asc'], ['sqh']],
+         princ=[['bur'], ['fl'], ['sq'], ['mc'], ['aff'], ['plk'], ['pon']], def_=[['cw'], ['f4dx', 'f4sx'], ['bam'], ['res']]),
+    dict(id='circuito', nome='Circuito di Capitan Forma', risc=[['cw'], ['cs'], ['sqh'], ['asc']],
+         princ=[['bur'], ['mc'], ['sj'], ['jj']], def_=[], n_princ=4, fisso=True,
+         nota='Dal video «circuito di 10 minuti»: burpee, mountain climber, squat con salto, jumping jack, 2 giri.'),
+]
+
+
+def fonte(f):
+    if f is None:
+        return dict(tipo='base', nome='Esercizio di base', url='')
+    if f in WEB:
+        return dict(tipo='web', nome=WEB[f][0], url=WEB[f][1])
+    return dict(tipo='instagram', nome='Capitan Forma', url=f)
+
+
+def clip(e, out, force):
+    mp4, jpg = out + '.mp4', out + '.jpg'
+    if not force and os.path.exists(mp4) and os.path.exists(jpg):
+        return
+    fr = V.render_loop(e, size=(640, 480), floor=440, base=230)
+    fr[len(fr) * 2 // 5 if len(fr) > 1 else 0].convert('RGB').save(jpg, quality=82)
+    reps = max(1, -(-6 * V.FPS // len(fr)))
+    cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '640x480', '-r', str(V.FPS), '-i', '-',
+           '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '28', '-pix_fmt', 'yuv420p',
+           '-movflags', '+faststart', mp4]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for _ in range(reps):
+        for f in fr:
+            p.stdin.write(f.tobytes())
+    p.stdin.close(); p.wait()
+
+
+def main(lib, only_new=False):
+    os.makedirs(os.path.join(lib, 'clip'), exist_ok=True)
+    old = {}
+    pj = os.path.join(lib, 'library.json')
+    if os.path.exists(pj):
+        old = json.load(open(pj))
+    es = []
+    pair = {a: b for a, b in COPPIE} | {b: a for a, b in COPPIE}
+    for k, e in V.EX.items():
+        z, t, f, dt = META[k]
+        clip(e, os.path.join(lib, 'clip', k), not only_new)
+        es.append(dict(id=k, nome=e['name'], voce=e['tts'], spiegazione=e['cue'], zone=z, tipo=t, fonte=fonte(f),
+                       clip='clip/%s.mp4' % k, anteprima='clip/%s.jpg' % k, ciclo=round(e['T'], 2),
+                       altro_lato=pair.get(k, ''), aggiunto=dt,
+                       hash=hashlib.md5(open(os.path.join(lib, 'clip', k + '.mp4'), 'rb').read()).hexdigest()))
+        print(k, flush=True)
+    piano = dict(
+        settimane={str(w): dict(lavoro=a, pausa=b) for w, (a, b) in V.WK.items()},
+        scatto={str(w): v for w, v in V.SPR.items()},
+        giorni=[{kk: vv for kk, vv in d.items()} for d in V.DAYS])
+    focus = []
+    for f in FOCUS:
+        g = dict(id=f['id'], nome=f['nome'], riscaldamento=f['risc'], principali=f['princ'], defaticamento=f['def_'],
+                 n_principali=f.get('n_princ', 3), giri=2, fisso=f.get('fisso', False), nota=f.get('nota', ''))
+        n_r = 4; n_d = (600 - n_r * 30 - g['giri'] * g['n_principali'] * 60) // 30
+        g['n_riscaldamento'], g['n_defaticamento'] = n_r, n_d
+        focus.append(g)
+    ids = sorted(e['id'] for e in es)
+    ver = old.get('versione', 0)
+    if [(x['id'], x.get('hash'), x.get('spiegazione')) for x in old.get('esercizi', [])] != [(x['id'], x['hash'], x['spiegazione']) for x in es] or old.get('focus') != focus or old.get('piano') != piano:
+        ver += 1
+    lib_json = dict(versione=ver, aggiornata=datetime.date.today().isoformat(), esercizi=es, piano=piano, focus=focus,
+                    url_base='https://raw.githubusercontent.com/robyforn94-creator/libreria-allenamento/main/')
+    if old and ver == old.get('versione'):
+        lib_json['aggiornata'] = old.get('aggiornata')
+        lib_json['esercizi'] = es
+    json.dump(lib_json, open(pj, 'w'), ensure_ascii=False, indent=1)
+    print('versione', ver, 'esercizi', len(es))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], len(sys.argv) > 2)
