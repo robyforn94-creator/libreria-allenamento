@@ -31,7 +31,9 @@ L'app li scarica da sola.
    - aggiungi la posa in `strumenti/video.py`, sezione «esercizi nuovi», con `ex(...)`: nome, voce, spiegazione semplice, animazione.
      Esercizi con un lato solo: crea la versione destra e sinistra (`M(...)` e `view` negativa).
    - aggiungi i dati in `strumenti/libreria.py` → `META` (zone, tipo, link al reel, data di oggi) e, se a due lati, in `COPPIE`.
-   - se ha senso, aggiungilo a uno o più gruppi di `FOCUS`.
+   - se ha senso, aggiungilo a uno o più gruppi di `FOCUS` e alle varianti del piano annuale in `strumenti/piano.py` (dizionari `M` e `R`).
+     Non cambiare le settimane già passate senza motivo; aggiungi varianti nuove in fondo alle liste.
+     Controlla con `python3 strumenti/piano.py`: deve stampare «ok 52 settimane».
    - controlla il disegno: `python3 strumenti/video.py sheet PROVA.png id1,id2 300 250 110` e guarda l'immagine. Correggi finché è chiaro.
 5. **Cerca 1-2 esercizi simili online** (fonti sanitarie affidabili) e aggiungili allo stesso modo, con la fonte in `WEB`.
 6. **Crea clip e libreria:** `python3 strumenti/libreria.py . solo_nuove` (serve `ffmpeg`, `pillow`, `numpy`).

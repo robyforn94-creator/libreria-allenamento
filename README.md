@@ -10,12 +10,13 @@ Non contiene dati personali: solo esercizi, animazioni e strumenti.
 
 | File | A cosa serve |
 |---|---|
-| `library.json` | Elenco degli esercizi, piano di 4 settimane e allenamenti a tema |
+| `library.json` | Elenco degli esercizi, piano di 52 settimane e allenamenti a tema |
 | `clip/ID.mp4` | Animazione dell'esercizio (6-8 secondi, in loop) |
 | `clip/ID.jpg` | Anteprima fissa |
 | `stato.json` | Post di Instagram già controllati |
 | `strumenti/video.py` | Disegna l'omino e crea i video |
 | `strumenti/libreria.py` | Crea `library.json` e le clip |
+| `strumenti/piano.py` | Crea il piano di un anno (52 settimane) |
 | `strumenti/trascrivi.py` | Trascrive la voce dei video |
 | `AGGIORNAMENTO.md` | Procedura dell'aggiornamento settimanale |
 
@@ -27,7 +28,22 @@ Ogni allenamento dura **esattamente 600 secondi**:
 - parte centrale: 3 esercizi × 2 giri × (lavoro + pausa = 60″)
 - defaticamento: 4 esercizi × 30″
 
-Lavoro e pausa cambiano con la settimana: 30/30, 40/20, 45/15, 50/10.
+Lavoro e pausa cambiano con la settimana (vedi sotto).
+
+## Piano di un anno (52 settimane)
+
+13 blocchi da 4 settimane. Gli esercizi restano uguali per tutto il blocco, così migliori; cambiano al blocco dopo.
+
+| Settimane | Fase | Cosa si allena |
+|---|---|---|
+| 1-4 | Base | Gli esercizi dei video, per imparare i movimenti |
+| 5-16 | Costruzione | Squat, affondi, ponte, flessioni al muro, plank, dead bug |
+| 17-32 | Forza | Squat bulgaro, flessioni, plank laterale, superman, burpee |
+| 33-52 | Potenza | Squat con salto, burpee, circuiti, mountain climber |
+
+Tempi: blocco 1 → 30/30, 40/20, 45/15, 50/10. Dal blocco 2: 40/20, 45/15, 50/10 e la 4ª settimana è **leggera** (30/30) con il **test** (flessioni e squat in 1 minuto).
+
+Ogni settimana: gambe e glutei · parte alta e postura · mobilità · tutto il corpo · addome e schiena · cardio (scatti o circuito) · camminata e mobilità (o test).
 
 ## Fonti
 

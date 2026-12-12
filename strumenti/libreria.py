@@ -7,6 +7,7 @@ Con "solo_nuove" rifà solo le clip che mancano.
 import sys, os, json, subprocess, datetime, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import video as V
+import piano as PI
 
 IG = 'https://www.instagram.com/capitanforma/'
 R = lambda c: 'https://www.instagram.com/reel/%s/' % c
@@ -156,10 +157,8 @@ def main(lib, only_new=False):
                        altro_lato=pair.get(k, ''), aggiunto=dt,
                        hash=hashlib.md5(open(os.path.join(lib, 'clip', k + '.mp4'), 'rb').read()).hexdigest()))
         print(k, flush=True)
-    piano = dict(
-        settimane={str(w): dict(lavoro=a, pausa=b) for w, (a, b) in V.WK.items()},
-        scatto={str(w): v for w, v in V.SPR.items()},
-        giorni=[{kk: vv for kk, vv in d.items()} for d in V.DAYS])
+    piano = dict(formato=2, settimane=PI.anno(),
+                 fasi=[dict(nome=n, da=(a - 1) * 4 + 1, a=z * 4) for a, z, n in PI.FASI])
     focus = []
     for f in FOCUS:
         g = dict(id=f['id'], nome=f['nome'], riscaldamento=f['risc'], principali=f['princ'], defaticamento=f['def_'],
@@ -176,7 +175,7 @@ def main(lib, only_new=False):
     if old and ver == old.get('versione'):
         lib_json['aggiornata'] = old.get('aggiornata')
         lib_json['esercizi'] = es
-    json.dump(lib_json, open(pj, 'w'), ensure_ascii=False, indent=1)
+    json.dump(lib_json, open(pj, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('versione', ver, 'esercizi', len(es))
 
 
