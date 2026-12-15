@@ -87,6 +87,14 @@ META = {
     'aff': (['gambe', 'glutei'], 'forza', 'kaiser', '2026-12-12'),
     'sed': (['gambe', 'ginocchia'], 'forza', 'cuny', '2026-12-12'),
     'ga': (['cardio'], 'cardio', 'gundersen', '2026-12-12'),
+    # nuovi da altri profili Instagram (15 dicembre 2026)
+    'gg': (['addome', 'cardio'], 'cardio', ('Dr. Godric', R('Dg2sVGetzug')), '2026-12-15'),
+    'scm': (['addome', 'cardio'], 'cardio', ('Dr. Godric', R('Dg6hTxksoYU')), '2026-12-15'),
+    'gsd': (['addome'], 'forza', ('Dr. Godric', R('Dg4OV_Btryc')), '2026-12-15'),
+    'cal': (['glutei', 'gambe'], 'forza', ('Dr. Godric', R('Dg6hTxksoYU')), '2026-12-15'),
+    'gad': (['addome'], 'forza', ('Corpo Sostenibile', R('DgM84aqsVGM')), '2026-12-15'),
+    'fg': (['petto', 'braccia', 'parte alta'], 'forza', ('Lok Ram', R('Dg6cT-RI68b')), '2026-12-15'),
+    'fp': (['spalle', 'braccia', 'parte alta'], 'forza', ('Lok Ram', R('DgytIcWIj-W')), '2026-12-15'),
 }
 COPPIE = [('gdx', 'gsx'), ('qdx', 'qsx'), ('f4dx', 'f4sx'), ('pedx', 'pesx'), ('pdx', 'psx'), ('bdx', 'bsx'), ('adx', 'asx'),
           ('edx', 'esx'), ('ndx', 'nsx'), ('hdx', 'hsx'), ('pldx', 'plsx'), ('cldx', 'clsx')]
@@ -98,9 +106,9 @@ FOCUS = [
          princ=[['sq'], ['sj'], ['bdx', 'bsx'], ['aff'], ['sqm'], ['pon'], ['tal'], ['edx', 'esx']],
          def_=[['qdx', 'qsx'], ['f4dx', 'f4sx'], ['pdx', 'psx'], ['cel'], ['res']]),
     dict(id='alto', nome='Parte alta e postura', risc=[['cw'], ['asc'], ['gm'], ['psc'], ['ang']],
-         princ=[['fl'], ['fm'], ['at'], ['psc'], ['plk'], ['sup']], def_=[['pedx', 'pesx'], ['bam'], ['res'], ['asc']]),
+         princ=[['fl'], ['fm'], ['fg'], ['fp'], ['at'], ['psc'], ['plk'], ['sup']], def_=[['pedx', 'pesx'], ['bam'], ['res'], ['asc']]),
     dict(id='addome', nome='Addome', risc=[['gm'], ['bd'], ['asc'], ['db']],
-         princ=[['ag'], ['hh'], ['plk'], ['pldx', 'plsx'], ['db'], ['mc'], ['sup']], def_=[['bam'], ['gp'], ['cob'], ['res']]),
+         princ=[['ag'], ['hh'], ['plk'], ['pldx', 'plsx'], ['db'], ['mc'], ['sup'], ['gsd'], ['gad']], def_=[['bam'], ['gp'], ['cob'], ['res']]),
     dict(id='cardio', nome='Cardio', risc=[['cw'], ['cs'], ['sk'], ['jj'], ['sqh']],
          princ=[['jj'], ['mc'], ['sj'], ['bur'], ['ga'], ['sk']], def_=[['cw'], ['pdx', 'psx'], ['qdx', 'qsx'], ['res']]),
     dict(id='ginocchia', nome='Ginocchia forti (dolce)', risc=[['cw'], ['adx', 'asx'], ['sqh']],
@@ -110,6 +118,9 @@ FOCUS = [
          princ=[['bd'], ['sup'], ['pon'], ['hdx', 'hsx'], ['at'], ['ang']], def_=[['ndx', 'nsx'], ['bam'], ['gp'], ['res']]),
     dict(id='tutto', nome='Tutto il corpo', risc=[['cs'], ['gm'], ['asc'], ['sqh']],
          princ=[['bur'], ['fl'], ['sq'], ['mc'], ['aff'], ['plk'], ['pon']], def_=[['cw'], ['f4dx', 'f4sx'], ['bam'], ['res']]),
+    dict(id='bruciagrassi', nome='Brucia grassi in piedi', risc=[['cw'], ['cs'], ['sqh'], ['cal']],
+         princ=[['gg'], ['scm'], ['ga'], ['jj'], ['sq'], ['aff'], ['cal']], def_=[['cw'], ['qdx', 'qsx'], ['pdx', 'psx'], ['res']],
+         nota='Tutto in piedi, ritmo svelto e continuo: tiene alto il battito. Il grasso cala su tutto il corpo, non solo dove alleni.'),
     dict(id='circuito', nome='Circuito di Capitan Forma', risc=[['cw'], ['cs'], ['sqh'], ['asc']],
          princ=[['bur'], ['mc'], ['sj'], ['jj']], def_=[], n_princ=4, fisso=True,
          nota='Dal video «circuito di 10 minuti»: burpee, mountain climber, squat con salto, jumping jack, 2 giri.'),
@@ -119,6 +130,8 @@ FOCUS = [
 def fonte(f):
     if f is None:
         return dict(tipo='base', nome='Esercizio di base', url='')
+    if isinstance(f, tuple):
+        return dict(tipo='instagram', nome=f[0], url=f[1])
     if f in WEB:
         return dict(tipo='web', nome=WEB[f][0], url=WEB[f][1])
     return dict(tipo='instagram', nome='Capitan Forma', url=f)

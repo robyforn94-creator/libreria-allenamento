@@ -32,10 +32,52 @@
   "Dgxd9UGI85V",
   "DgxuLhAorx-",
   "DgzmMMJI5Yj"
-],
+ ],
  "esclusi": {
   "Dgxd9UGI85V": "Ginocchia al petto appeso alla sbarra: serve una sbarra per trazioni, non adatto a casa senza attrezzi.",
   "DgsaavEIbdc": "Sfida «fisico da soldato» (300 ripetizioni): troppo lunga per 10 minuti. Esercizi già presenti (burpee, flessioni, squat, mountain climber, plank)."
  },
- "post_di_cibo": ["Dg25D15ItWc", "Dg0XsMDoH8M", "DgxuLhAorx-", "DgvQkyCISGq", "Dgsr1cwotmB", "DgqDlnPOU1f", "Dgnd9sAuKdw", "Dgk6xrfu4xc"]
+ "post_di_cibo": [
+  "Dg25D15ItWc",
+  "Dg0XsMDoH8M",
+  "DgxuLhAorx-",
+  "DgvQkyCISGq",
+  "Dgsr1cwotmB",
+  "DgqDlnPOU1f",
+  "Dgnd9sAuKdw",
+  "Dgk6xrfu4xc"
+ ],
+ "altri_profili": {
+  "corposostenibile": {
+   "controllato": "2026-12-15",
+   "video_usati": [
+    "DgM84aqsVGM",
+    "DgRx-w4Ba1J",
+    "DgUWz42BK0O",
+    "DgzQOuugoSN"
+   ],
+   "nota": "Profilo soprattutto di alimentazione. Usati: esercizio addome, consigli su flessioni e squat."
+  },
+  "dr.godric": {
+   "controllato": "2026-12-15",
+   "video_usati": [
+    "Dg2sVGetzug",
+    "Dg6hTxksoYU",
+    "Dg4OV_Btryc",
+    "Dg72qC6NxFC",
+    "Dg9L01_sHxn"
+   ],
+   "nota": "Promesse non realistiche (pancia piatta in 14 giorni). Presi solo i movimenti."
+  },
+  "lokramfitness": {
+   "controllato": "2026-12-15",
+   "video_usati": [
+    "Dg6cT-RI68b",
+    "DgytIcWIj-W",
+    "Dg7T-79o5hE",
+    "Dg30pXooXNj"
+   ],
+   "nota": "Quasi solo varianti di flessioni."
+  }
+ }
 }

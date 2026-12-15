@@ -230,7 +230,7 @@ ex('at', 'Alzate a T', 'Alzate con le braccia aperte', 'A pancia in giù, bracci
 ex('bd', 'Bird dog', 'Berd dog',
    'A quattro zampe. Allunga braccio e gamba opposti, tieni 2 secondi, torna e cambia lato. Pancia stretta, schiena ferma.', 1,
    [(0, QD), (1.2, BDA), (2.8, BDA), (4, QD), (5.2, M(BDA)), (6.8, M(BDA)), (8, QD)], lev=('wr', 'kn'), mat=True)
-ex('sq', 'Squat', 'Squat', 'Piedi larghi come le spalle. Scendi finché la coscia è parallela al pavimento, talloni sempre appoggiati.', 1,
+ex('sq', 'Squat', 'Squat', 'Piedi larghi come le spalle. Scendi piano finché la coscia è parallela al pavimento, talloni appoggiati. Fallo completo e controllato: mezzi squat veloci servono poco.', 1,
    [(0, SQU), (1.2, SQD), (1.6, SQD), (3, SQU)], anchor='ran')
 ex('sqh', 'Squat lento a metà', 'Squat lento a metà', 'Scendi solo a metà, piano. Serve a scaldare le ginocchia.', 1,
    [(0, SQU), (1.2, SQH), (1.5, SQH), (3, SQU)], anchor='ran')
@@ -239,7 +239,7 @@ ex('sqm', 'Squat al muro', 'Squat al muro', 'Schiena al muro, cosce parallele al
 ex('tal', 'Alzate sui talloni', 'Alzate sui talloni', 'In piedi, sali sulle punte e scendi piano. Tieniti a una sedia se serve.', 1,
    [(0, ST), (0.9, TOE), (1.4, TOE), (2.5, ST)], anchor='rto')
 ex('fl', 'Flessioni', 'Flessioni',
-   'Corpo dritto come una tavola, testa in linea, sguardo a terra. Troppo dure? Ginocchia a terra o mani su una sedia.', 1,
+   'Mani sotto le spalle, poco più larghe. Gomiti a 45° dal corpo, spalle lontane dalle orecchie. Corpo dritto dalla testa ai talloni: scendi piano, risali spingendo il pavimento. Troppo dure? Ginocchia a terra.', 1,
    [(0, PLK), (1.1, PLD), (1.4, PLD), (2.6, PLK)], lev=('wr', 'to'), anchor='rto', mat=True)
 ex('mc', 'Mountain climber', 'Maunten claimer', 'In posizione di flessione, mani ferme a terra. Porta le ginocchia al petto, una alla volta, veloce.', 1,
    [(0, MCA), (0.45, M(MCA)), (0.9, MCA)], lev=('wr', 'to'), anchor='rwr', mat=True)
@@ -422,6 +422,43 @@ ex('sed', 'Alzati dalla sedia', 'Alzati dalla sedia',
    [(0, CH1), (1.2, CH2), (1.6, CH2), (2.8, CH1), (3.2, CH1)], anchor='ran', gj=LG, props=(('chair', 'pel', -0.06, -1),))
 ex('ga', 'Ginocchia alte', 'Ginocchia alte', 'Corsa sul posto portando le ginocchia all’altezza dei fianchi. Braccia attive.', 2,
    run(80, -10, 35, 0.7, 4))
+
+# dai profili corposostenibile e dr.godric (15 dicembre 2026)
+GG1 = P(a=(0, 100), f=(180, -40))
+GG2 = P(tl=8, tu=24, hd=16, rt=(100, -12), rs=(-10, -6), rft=90, ra=(0, 100), rf=(180, -40), la=(70, -35), lf=(150, -55))
+SC1 = P(tl=24, tu=24, hd=22, lt=(-24, 4), ls=(-24, 4), lft=80, rt=(62, 4), rs=(-40, 4), rft=60, a=(90, 12), f=(90, 12))
+KT1 = P(tl=-30, tu=-26, hd=-12, a=(-24, 16), f=(-24, 16), t=(72, 4), s=(58, 4), ft=150)
+KT2 = P(tl=-14, tu=-6, hd=0, a=(-24, 16), f=(-24, 16), t=(128, 4), s=(22, 4), ft=100)
+CK = P(rt=(0, 55), rs=(0, 55), rft=90, la=(0, 55), lf=(0, 60), ra=(0, 25), rf=(0, 25))
+VO1 = P(tl=-42, tu=-38, hd=-22, a=(-38, 22), f=(-38, 22), t=(108, 5), s=(108, 5), ft=190)
+VO2 = P(tl=-42, tu=-38, hd=-22, a=(-38, 22), f=(-38, 22), t=(108, 36), s=(108, 36), ft=190)
+CS_ = lambda c: ('corposostenibile', c)
+ex('gg', 'Gomito al ginocchio in piedi', 'Gomito al ginocchio',
+   'In piedi, mani dietro la testa. Alza un ginocchio e portaci incontro il gomito opposto, stringendo la pancia. Torna e cambia lato. Ritmo svelto.', 3,
+   [(0, GG1), (0.5, GG2), (1.0, GG1), (1.5, M(GG2)), (2.0, GG1)], view=35, gj=LG)
+ex('scm', 'Scalatore al muro', 'Scalatore al muro',
+   'Mani al muro, corpo inclinato e dritto. Porta le ginocchia verso il petto una alla volta, veloce, come se corressi. Più facile: più lento.', 3,
+   [(0, SC1), (0.5, M(SC1)), (1.0, SC1)], gj=LG, props=(('wall', 'rwr', 0.06),))
+ex('gsd', 'Ginocchia al petto da seduto', 'Ginocchia al petto da seduto',
+   'Seduto sul bordo della sedia, mani ai lati. Busto un po’ indietro: distendi le gambe in avanti, poi riporta le ginocchia al petto.', 3,
+   [(0, KT1), (1.0, KT2), (1.3, KT2), (2.3, KT1)], gj=('pel',), lift=0.32, props=(('chair', 'pel', -0.04, -1),))
+ex('cal', 'Calcio laterale in piedi', 'Calcio laterale',
+   'In piedi, pancia stretta. Alza la gamba tesa di lato, poi riportala giù. Cambia lato. Se serve, tieniti al muro.', 3,
+   [(0, ST), (0.6, CK), (1.2, ST), (1.8, M(CK)), (2.4, ST)], view=90, gj=LG)
+ex('gad', 'Apri e chiudi le gambe da seduto', 'Apri e chiudi le gambe',
+   'Seduto a terra, mani dietro, busto indietro. Gambe sollevate: aprile e chiudile senza toccare terra. Più facile: ginocchia piegate.', 4,
+   [(0, VO1), (0.7, VO2), (1.0, VO2), (1.7, VO1), (2.0, VO1)], view=55, lev=('wr', 'pel'), mat=True, gj=('pel', 'rwr', 'lwr'))
+# dal profilo lokramfitness (15 dicembre 2026)
+KP1 = P(tl=70, tu=70, hd=74, t=(-70, 4), s=(-100, 4), ft=-160, a=(0, 14), f=(0, 14))
+KP2 = P(tl=72, tu=72, hd=76, t=(-72, 4), s=(-100, 4), ft=-160, a=(-60, 32), f=(30, 22))
+PK1 = P(tl=135, tu=135, hd=140, t=(-30, 4), s=(-30, 4), ft=60, a=(45, 10), f=(45, 10))
+PK2 = P(tl=150, tu=150, hd=160, t=(-25, 4), s=(-25, 4), ft=60, a=(-5, 35), f=(45, 15))
+ex('fg', 'Flessioni sulle ginocchia', 'Flessioni sulle ginocchia',
+   'Ginocchia a terra, mani poco più larghe delle spalle. Corpo dritto dalle ginocchia alla testa: scendi col petto, poi spingi su.', 5,
+   [(0, KP1), (1.1, KP2), (1.4, KP2), (2.6, KP1)], lev=('wr', 'kn'), anchor='rkn', mat=True)
+ex('fp', 'Flessioni a piramide', 'Flessioni a piramide',
+   'Mani e piedi a terra, bacino in alto: il corpo fa una V rovesciata. Piega i gomiti e porta la testa verso terra, poi spingi su.', 5,
+   [(0, PK1), (1.2, PK2), (1.5, PK2), (2.7, PK1)], lev=('wr', 'to'), anchor='rto', mat=True)
 
 DAYS = [
     dict(t='Gambe e glutei', k='c', w=['gm', 'sqh', 'gdx', 'gsx'], m=['sq', 'sqm', 'tal'], c=['qdx', 'qsx', 'f4dx', 'f4sx']),
