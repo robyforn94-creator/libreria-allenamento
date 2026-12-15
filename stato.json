@@ -98,5 +98,17 @@
    "post_fino_al": "2025-05-05",
    "video_con_esercizi": 594
   }
+ },
+ "controllo_scartati": {
+  "data": "2026-12-15",
+  "controllati": 10,
+  "aggiunti": [
+   "gbg",
+   "cqz",
+   "bfe",
+   "aig"
+  ],
+  "libreria_versione": 6,
+  "esercizi": 82
  }
 }

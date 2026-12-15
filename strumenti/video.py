@@ -507,6 +507,27 @@ ex('gtp', 'Granchio con tocco del piede', 'Granchio con tocco del piede',
    'Seduto, mani a terra dietro, piedi a terra, bacino su. Calcia in alto una gamba e toccane il piede con la mano opposta. Torna e cambia.', 6,
    [(0, GTP1), (0.7, GTP2), (1.4, GTP1), (2.1, M(GTP2)), (2.8, GTP1)], mat=True, lev=('wr', 'an'))
 
+# controllo dei 10 movimenti scartati (15 dicembre 2026)
+GB1 = P(a=(172, 14), f=(176, 12))
+GB2 = P(tl=12, tu=28, hd=20, rt=(100, 4), rs=(-5, 4), rft=90, a=(12, 16), f=(88, 8))
+DK = P(tl=90, tu=90, hd=100, lt=(0, 6), ls=(-90, 6), lft=-90, rt=(-95, 6), rs=(180, 6), rft=-90, a=(0, 10), f=(0, 10))
+HAP1 = P(tl=-90, tu=-90, hd=-80, t=(215, 32), s=(180, 30), ft=270, a=(158, 22), f=(165, 26))
+HAP2 = P(tl=-90, tu=-90, hd=-80, t=(222, 34), s=(184, 32), ft=270, a=(162, 22), f=(170, 26))
+AK1 = P(tl=-8, tu=-14, hd=-10, t=(-8, 6), s=(-90, 6), ft=-90, a=(-30, 14), f=(20, 10))
+AK2 = P(tl=-22, tu=-40, hd=-55, t=(-18, 6), s=(-90, 6), ft=-90, a=(-28, 14), f=(-24, 14))
+ex('gbg', 'Ginocchio su con braccia giù', 'Ginocchio su con braccia giù',
+   'In piedi, braccia tese sopra la testa. Alza un ginocchio e tira giù le braccia verso di lui, stringendo la pancia. Torna su e cambia gamba. Ritmo svelto.', 3,
+   [(0, GB1), (0.5, GB2), (1.0, GB1), (1.5, M(GB2)), (2.0, GB1)], view=35, gj=LG)
+ex('cqz', 'Calcio indietro a quattro zampe', 'Calcio indietro a quattro zampe',
+   'A quattro zampe, mani sotto le spalle. Spingi un piede verso il soffitto, ginocchio piegato, stringendo il gluteo. Schiena ferma. Torna e cambia gamba.', 1,
+   [(0, QD), (0.7, DK), (1.1, DK), (1.8, QD), (2.5, M(DK)), (2.9, M(DK)), (3.6, QD)], lev=('wr', 'kn'), mat=True)
+ex('bfe', 'Bambino felice', 'Bambino felice',
+   'Sdraiato sulla schiena. Ginocchia larghe verso le ascelle, piedi verso il soffitto. Prendi i piedi con le mani e dondola piano.', 0,
+   [(0, HAP1), (3, HAP2), (6, HAP1)], mat=True, gj=TORSO)
+ex('aig', 'Allungamento in ginocchio all’indietro', 'Allungamento in ginocchio all’indietro',
+   'In ginocchio, busto dritto. Spingi il bacino in avanti e porta piano le mani verso i talloni. Solo fin dove è comodo, respira.', 0,
+   [(0, AK1), (2.5, AK2), (5.5, AK2), (8, AK1)], mat=True, gj=('rkn', 'lkn', 'rto', 'lto'))
+
 DAYS = [
     dict(t='Gambe e glutei', k='c', w=['gm', 'sqh', 'gdx', 'gsx'], m=['sq', 'sqm', 'tal'], c=['qdx', 'qsx', 'f4dx', 'f4sx']),
     dict(t='Parte alta e postura', k='c', w=['cw', 'asc', 'gm', 'psc'], m=['fl', 'at', 'ang'], c=['pedx', 'pesx', 'bam', 'res']),

@@ -111,3 +111,47 @@ Le voci di dr.godric non sono ancora tutte trascritte: i suoi video hanno quasi 
 - Ogni giorno del piano: sempre **10 minuti esatti** (controllato su tutte le 52 settimane).
 - Esercizi nuovi usati nel piano: **8 su 8**.
 - Versione libreria: **5**. L'app la scarica da sola.
+
+---
+
+# Controllo dei 10 movimenti scartati (15 dicembre 2026, terza parte)
+
+Ho ricontrollato da vicino i 10 movimenti che avevo scartato o non guardato bene.
+Metodo: ricerca nelle voci e nelle scritte, più una ricerca per immagini su tutti i 18940 fotogrammi. Poi ho guardato secondo per secondo i video trovati.
+
+## Aggiunti (4)
+
+| Esercizio | Video | Tipo | Dove nel piano |
+|---|---|---|---|
+| Ginocchio su con braccia giù | lokramfitness DXM3oaJE4Hx | cardio, addome | Cardio, Brucia grassi in piedi, riscaldamento cardio |
+| Calcio indietro a quattro zampe | lokramfitness DV46bIukc6Z | forza, glutei | Gambe (Costruzione, Forza, Potenza), Schiena |
+| Bambino felice | lokramfitness DWiioSQkcQA | allungamento | Defaticamento gambe e addome, giorno di mobilità |
+| Allungamento in ginocchio all'indietro | lokramfitness DWiioSQkcQA | allungamento | Defaticamento gambe e addome, giorno di mobilità |
+
+I due allungamenti servono per l'elasticità, uno dei tuoi obiettivi.
+
+## Non aggiunti
+
+| Movimento | Perché |
+|---|---|
+| Piegamento laterale in ginocchio | visto (lokramfitness Deb2ZIozOa-), ma l'animazione non sa piegare il busto di lato: verrebbe sbagliata |
+| Gomito al ginocchio da seduto | visto (lokramfitness DWNeTSikyA_): uguale alla versione in piedi, che è più utile |
+| Plank con tocco della spalla | non trovato in nessun video dei 3 profili |
+| Bruco | solo citato in una scritta di dr.godric, mai mostrato |
+| Pattinatore | non trovato |
+| Squat laterale a passi | non trovato (solo citato a voce in un video) |
+| V-up | difficile; restano barchetta e ginocchia al petto |
+| Salto raccolto | troppo impatto su ginocchia e schiena |
+
+## Numeri
+
+- Esercizi in libreria: da 78 a **82**. Versione libreria: **6**.
+- Ogni giorno del piano: sempre **10 minuti esatti** (controllato su 52 settimane).
+- I 4 nuovi sono tutti usati nel piano.
+
+## Nota onesta sul grasso della pancia
+
+Non si può far dimagrire solo la pancia con gli esercizi per l'addome.
+Il grasso cala su tutto il corpo, quando bruci più di quanto mangi.
+Gli esercizi per l'addome rinforzano i muscoli sotto il grasso.
+Per far calare la pancia contano di più: alimentazione, allenamento di tutto il corpo, camminare ogni giorno, dormire bene.
