@@ -460,6 +460,53 @@ ex('fp', 'Flessioni a piramide', 'Flessioni a piramide',
    'Mani e piedi a terra, bacino in alto: il corpo fa una V rovesciata. Piega i gomiti e porta la testa verso terra, poi spingi su.', 5,
    [(0, PK1), (1.2, PK2), (1.5, PK2), (2.7, PK1)], lev=('wr', 'to'), anchor='rto', mat=True)
 
+# lettura completa dei 3 profili (15 dicembre 2026, 4153 post)
+HB = dict(a=(0, 100), f=(180, -40))                       # mani dietro la testa
+CLS1 = P(**HB)
+CLS2 = P(tl=4, tu=8, hd=4, rt=(120, 52), rs=(-6, 14), rft=90, ra=(0, 28), rf=(150, -58), la=(0, 100), lf=(180, -40))
+BSG1 = P(a=(180, 30), f=(180, 30))
+BSG2 = P(tl=8, tu=16, hd=12, rt=(104, 4), rs=(8, 4), rft=90, a=(22, 14), f=(50, 4))
+KNE = dict(t=(0, 6), s=(-90, 6), ft=-90)                  # in ginocchio, busto dritto
+TTG1 = P(**KNE, **HB)
+TTG2 = P(**KNE, tl=-10, tu=-16, hd=-8, ra=(-28, 22), rf=(-30, 14), la=(0, 100), lf=(180, -40))
+SUC = dict(tl=-90, tu=-62, hd=-48, a=(-120, 62), f=(-60, -70))   # supino, spalle staccate, mani dietro la testa
+CBI1 = P(**SUC, rt=(205, 4), rs=(70, 4), rft=150, lt=(118, 4), ls=(118, 4), lft=205)
+TRS = dict(tl=-42, tu=-36, hd=-20, t=(132, 6), s=(22, 6), ft=90)
+TRU1 = P(**TRS, ra=(112, 34), rf=(96, 34), la=(112, -30), lf=(96, -30))
+SSD1 = P(rt=(84, 4), rs=(-4, 4), rft=90, lt=(0, 3), ls=(0, 3), lft=90, a=(20, 14), f=(60, 14))
+SSD2 = P(rt=(0, 3), rs=(0, 3), rft=90, lt=(92, 4), ls=(-2, 4), lft=90, a=(178, 26), f=(178, 26))
+GRC = dict(tl=-64, tu=-60, hd=-40, a=(-14, 14), f=(-14, 14), t=(96, 6), s=(4, 6), ft=90)
+GTP1 = P(**GRC)
+GTP2 = P(**{**GRC, 'tl': -52, 'tu': -46, 'hd': -30}, rt=(150, 4), rs=(150, 4), rft=176, lt=(98, 6), ls=(4, 6), lft=90,
+         ra=(-16, 14), rf=(-16, 14), la=(128, -26), lf=(140, -30))
+SF1 = P(tl=-90, tu=-74, hd=-60, a=(96, 10), f=(96, 10), rt=(128, 4), rs=(128, 4), rft=205, lt=(104, 4), ls=(104, 4), lft=190)
+ex('sfb', 'Sforbiciate', 'Sforbiciate',
+   'Sdraiato, mani sotto i glutei, spalle un po’ staccate. Gambe tese sollevate: alzale e abbassale alternate, piccole e veloci. Schiena bassa a terra.', 6,
+   [(0, SF1), (0.45, M(SF1)), (0.9, SF1)], mat=True, gj=('pel', 'mid'))
+ex('cls', 'Crunch laterale in piedi', 'Crunch laterale in piedi',
+   'In piedi, mani dietro la testa. Alza il ginocchio di lato e portaci incontro il gomito dello stesso lato, piegando il fianco. Torna e cambia lato.', 6,
+   [(0, CLS1), (0.6, CLS2), (1.2, CLS1), (1.8, M(CLS2)), (2.4, CLS1)], view=90, gj=LG)
+ex('bsg', 'Battito sotto la gamba', 'Battito sotto la gamba',
+   'In piedi, braccia in alto. Alza un ginocchio e batti le mani sotto la coscia, poi torna con le braccia in alto. Cambia gamba. Ritmo svelto.', 6,
+   [(0, BSG1), (0.6, BSG2), (1.2, BSG1), (1.8, M(BSG2)), (2.4, BSG1)], view=35, gj=LG)
+ex('ttg', 'Torsione in ginocchio', 'Torsione in ginocchio',
+   'In ginocchio, busto dritto, mani dietro la testa. Ruota il busto e tocca il tallone con la mano dello stesso lato. Torna su e cambia lato.', 6,
+   [(0, TTG1), (0.8, TTG2), (1.6, TTG1), (2.4, M(TTG2)), (3.2, TTG1)], view=40, anchor='rkn', mat=True,
+   gj=('rkn', 'lkn', 'rto', 'lto'))
+ex('cbi', 'Crunch bicicletta', 'Crunch bicicletta',
+   'Sdraiato, mani dietro la testa, spalle staccate. Porta un ginocchio al petto e il gomito opposto incontro, l’altra gamba si allunga. Cambia, come pedalare.', 6,
+   [(0, CBI1), (0.7, M(CBI1)), (1.4, CBI1)], mat=True, gj=('pel', 'mid'))
+ex('tru', 'Torsione russa', 'Torsione russa',
+   'Seduto, busto indietro, piedi a terra. Mani unite: portale a destra e a sinistra ruotando il busto. Più difficile: piedi sollevati.', 6,
+   [(0, TRU1), (0.7, M(TRU1)), (1.4, TRU1)], view=60, mat=True, gj=('pel', 'rto', 'lto'))
+ex('ssd', 'Salita sulla sedia', 'Salita sulla sedia',
+   'Un piede sulla sedia, ben ferma contro il muro. Sali spingendo col tallone e porta su l’altro ginocchio, braccia in alto. Scendi piano. Cambia gamba a metà.', 6,
+   [(0, SSD1), (0.8, SSD2), (1.1, SSD2), (1.9, SSD1)], anchor='ran', gj=('rto', 'ran'), lift=0.45,
+   props=(('chair', 'ran', 0.02, 1),))
+ex('gtp', 'Granchio con tocco del piede', 'Granchio con tocco del piede',
+   'Seduto, mani a terra dietro, piedi a terra, bacino su. Calcia in alto una gamba e toccane il piede con la mano opposta. Torna e cambia.', 6,
+   [(0, GTP1), (0.7, GTP2), (1.4, GTP1), (2.1, M(GTP2)), (2.8, GTP1)], mat=True, lev=('wr', 'an'))
+
 DAYS = [
     dict(t='Gambe e glutei', k='c', w=['gm', 'sqh', 'gdx', 'gsx'], m=['sq', 'sqm', 'tal'], c=['qdx', 'qsx', 'f4dx', 'f4sx']),
     dict(t='Parte alta e postura', k='c', w=['cw', 'asc', 'gm', 'psc'], m=['fl', 'at', 'ang'], c=['pedx', 'pesx', 'bam', 'res']),

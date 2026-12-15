@@ -22,37 +22,37 @@ R = dict(
     tutto_c=[['cw', 'f4dx', 'f4sx', 'res'], ['cw', 'qdx', 'qsx', 'res']],
     addome_w=[['gm', 'bd', 'asc', 'db'], ['gm', 'cob', 'asc', 'at']],
     addome_c=[['bam', 'gm', 'gp', 'res'], ['cob', 'bam', 'gp', 'res']],
-    cardio_w=[['cw', 'cs', 'sk', 'sqh'], ['cw', 'cs', 'jj', 'sqh'], ['cw', 'gg', 'scm', 'sqh']],
+    cardio_w=[['cw', 'cs', 'sk', 'sqh'], ['cw', 'cs', 'jj', 'sqh'], ['cw', 'gg', 'scm', 'sqh'], ['cw', 'bsg', 'cls', 'sqh']],
     cardio_c=[['cw', 'pdx', 'psx', 'res'], ['cw', 'qdx', 'qsx', 'res']],
 )
 M = {
     'Costruzione': dict(
-        gambe=[['sq', 'aff', 'pon'], ['sq', 'pon', 'sqm'], ['aff', 'sqm', 'tal']],
+        gambe=[['sq', 'aff', 'pon'], ['sq', 'pon', 'sqm'], ['aff', 'ssd', 'tal']],
         alto=[['fm', 'at', 'psc'], ['fl', 'at', 'ang'], ['fg', 'sup', 'psc']],
         mob=[['gm', 'cel', 'asc', 'ang', 'cob', 'bd', 'ndx', 'nsx', 'bam', 'res'],
              ['gm', 'cl', 'asc', 'ang', 'psc', 'at', 'cel', 'gdx', 'gsx', 'res']],
         tutto=[['sq', 'fm', 'plk'], ['aff', 'fl', 'mc'], ['gg', 'fl', 'sq']],
-        addome=[['plk', 'bd', 'db'], ['db', 'sup', 'ag'], ['gsd', 'hh', 'bd']],
-        cardio=[None, ['jj', 'ga', 'mc'], ['scm', 'gg', 'ga']],           # None = giorno degli scatti
+        addome=[['plk', 'bd', 'db'], ['db', 'sup', 'sfb'], ['gsd', 'cbi', 'ttg']],
+        cardio=[None, ['jj', 'ga', 'mc'], ['scm', 'cls', 'bsg']],         # None = giorno degli scatti
     ),
     'Forza': dict(
         gambe=[['bdx', 'bsx', 'sq'], ['aff', 'pon', 'sqm'], ['bdx', 'bsx', 'pon'], ['sq', 'aff', 'tal']],
         alto=[['fl', 'sup', 'at'], ['fl', 'plk', 'ang'], ['fl', 'fp', 'sup'], ['fl', 'at', 'plk']],
         mob=[['gm', 'cl', 'asc', 'ang', 'psc', 'at', 'cel', 'hdx', 'hsx', 'res'],
              ['gm', 'cel', 'cob', 'asc', 'ang', 'db', 'ndx', 'nsx', 'gp', 'res']],
-        tutto=[['bur', 'fl', 'sq'], ['gg', 'fl', 'mc'], ['sq', 'plk', 'bur'], ['pon', 'fl', 'aff']],
-        addome=[['plk', 'pldx', 'plsx'], ['hh', 'db', 'sup'], ['ag', 'pldx', 'plsx'], ['gad', 'hh', 'plk']],
-        cardio=[None, ['jj', 'mc', 'sj'], ['scm', 'gg', 'jj'], ['ga', 'jj', 'mc']],
+        tutto=[['bur', 'fl', 'sq'], ['gtp', 'fl', 'mc'], ['sq', 'plk', 'bur'], ['pon', 'fl', 'aff']],
+        addome=[['plk', 'pldx', 'plsx'], ['hh', 'db', 'sup'], ['ag', 'pldx', 'plsx'], ['gad', 'cbi', 'tru']],
+        cardio=[None, ['jj', 'mc', 'sj'], ['cls', 'bsg', 'gg'], ['ga', 'jj', 'mc']],
     ),
     'Potenza': dict(
-        gambe=[['sj', 'bdx', 'bsx'], ['sj', 'aff', 'pon'], ['bdx', 'bsx', 'sj'], ['sq', 'sj', 'aff'], ['sj', 'bdx', 'bsx']],
+        gambe=[['sj', 'bdx', 'bsx'], ['sj', 'aff', 'pon'], ['bdx', 'bsx', 'sj'], ['ssd', 'sj', 'aff'], ['sj', 'bdx', 'bsx']],
         alto=[['fl', 'plk', 'sup'], ['fl', 'mc', 'at'], ['fl', 'sup', 'psc'], ['fl', 'fp', 'plk'], ['fl', 'sup', 'plk']],
         mob=[['gm', 'cel', 'cob', 'asc', 'ang', 'db', 'ndx', 'nsx', 'gp', 'res'],
              ['gm', 'cl', 'asc', 'ang', 'psc', 'at', 'cel', 'hdx', 'hsx', 'res']],
         tutto=[['bur', 'mc', 'sj', 'jj'], ['bur', 'fl', 'sq', 'mc'], ['bur', 'mc', 'sj', 'jj'], ['bur', 'fl', 'aff', 'mc'],
                ['bur', 'mc', 'sj', 'jj']],                  # 4 esercizi = circuito senza defaticamento
-        addome=[['plk', 'pldx', 'plsx'], ['hh', 'mc', 'sup'], ['ag', 'hh', 'plk'], ['plk', 'pldx', 'plsx'], ['gad', 'gsd', 'mc']],
-        cardio=[None, ['bur', 'mc', 'sj', 'jj'], ['bur', 'scm', 'sj', 'gg'], ['bur', 'mc', 'sj', 'jj'], None],
+        addome=[['plk', 'pldx', 'plsx'], ['hh', 'mc', 'sup'], ['sfb', 'hh', 'plk'], ['tru', 'gtp', 'cbi'], ['gad', 'gsd', 'mc']],
+        cardio=[None, ['bur', 'mc', 'sj', 'jj'], ['bur', 'scm', 'sj', 'gg'], ['bur', 'cls', 'sj', 'bsg'], None],
     ),
 }
 SCATTO_BASE = {1: 20, 2: 25, 3: 30, 4: 30}

@@ -57,3 +57,57 @@ Nuovo programma a tema: **«Brucia grassi in piedi»** (10 minuti, tutto in pied
 - Esercizi usati nel piano: **67 su 70** (restano fuori Schiaccia l'asciugamano dx/sx e Alzati dalla sedia).
 - Ogni giorno del piano: sempre **10 minuti esatti** (controllato su tutte le 52 settimane).
 - Versione libreria: **3**. L'app la scarica da sola.
+
+---
+
+# Lettura completa dei 3 profili (15 dicembre 2026, seconda parte)
+
+Prima avevo letto solo i post più recenti. Ora ho letto **tutti i post** dei 3 profili.
+
+## Quanto ho letto
+
+| Profilo | Post letti | Dal | Video con esercizi |
+|---|---|---|---|
+| corposostenibile | 910 (tutti) | 8 marzo 2024 | 343 |
+| dr.godric | 2258 (tutti) | 25 dicembre 2020 | 806 |
+| lokramfitness | 985 (tutti) | 5 maggio 2025 | 594 |
+| **Totale** | **4153** | | **1743** |
+
+## Come ho guardato i 1743 video
+
+1. Da ogni video ho preso un'immagine al secondo e la voce (quella in hindi tradotta in inglese).
+2. Il computer ha messo insieme le immagini simili: 280 gruppi.
+3. Ho guardato tutti i 280 gruppi (fino a 4 video per gruppo).
+4. Ho guardato 117 video interi a strisce di immagini, con testo e voce.
+5. Ho controllato secondo per secondo gli 11 video dei movimenti candidati.
+
+Le voci di dr.godric non sono ancora tutte trascritte: i suoi video hanno quasi solo musica e scritte (le scritte le ho lette tutte).
+
+## Esercizi nuovi (8)
+
+| Esercizio | Da | Dove nel piano |
+|---|---|---|
+| Crunch laterale in piedi | lokramfitness (anche dr.godric) | Cardio, Brucia grassi in piedi |
+| Battito sotto la gamba | lokramfitness | Cardio, riscaldamento cardio |
+| Torsione in ginocchio | corposostenibile (anche dr.godric, lokramfitness) | Addome |
+| Crunch bicicletta | lokramfitness (anche dr.godric) | Addome |
+| Torsione russa | lokramfitness (anche dr.godric) | Addome |
+| Salita sulla sedia | lokramfitness | Gambe, Cardio, Brucia grassi in piedi |
+| Granchio con tocco del piede | dr.godric | Tutto il corpo, Addome |
+| Sforbiciate | lokramfitness (senza il peso) | Addome |
+
+## Cosa NON ho preso, e perché
+
+- Esercizi con manubri, kettlebell, bilanciere, macchine, sbarra e scaletta: servono attrezzi.
+- Salto raccolto (tuck jump): molto impatto su ginocchia e schiena. Hai già lo squat con salto.
+- V-up completo: difficile e simile a esercizi che hai già (barchetta, ginocchia al petto da seduto).
+- Movimenti già in libreria: squat, affondi, plank, flessioni, mountain climber, jumping jack, burpee, ginocchia alte, gomito al ginocchio, alzate delle gambe, ponte, squat al muro.
+- Esercizi «per l'altezza», per il viso, per il petto con le mani giunte, per gli avambracci: fuori tema o fanno lavorare poco.
+- Post di cibo, mente, integratori e malattie.
+
+## Numeri
+
+- Esercizi in libreria: da 70 a **78**.
+- Ogni giorno del piano: sempre **10 minuti esatti** (controllato su tutte le 52 settimane).
+- Esercizi nuovi usati nel piano: **8 su 8**.
+- Versione libreria: **5**. L'app la scarica da sola.
