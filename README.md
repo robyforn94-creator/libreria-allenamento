@@ -18,7 +18,7 @@ Non contiene dati personali: solo esercizi, animazioni e strumenti.
 | `strumenti/libreria.py` | Crea `library.json` e le clip |
 | `strumenti/piano.py` | Crea il piano di un anno (52 settimane) |
 | `strumenti/trascrivi.py` | Trascrive la voce dei video |
-| `AGGIORNAMENTO.md` | Procedura dell'aggiornamento settimanale |
+| `AGGIORNAMENTO.md` | Procedura dell'aggiornamento mensile |
 
 ## Regola dei 10 minuti
 

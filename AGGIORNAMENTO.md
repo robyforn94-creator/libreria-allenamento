@@ -1,6 +1,6 @@
-# Aggiornamento settimanale della libreria
+# Aggiornamento mensile della libreria
 
-Procedura che Claude segue ogni settimana (attività programmata).
+Procedura che Claude segue una volta al mese, il 1° alle 0:30 (attività programmata).
 Scopo: trovare esercizi nuovi nel profilo Instagram `capitanforma`, crearne l'animazione e pubblicarli.
 L'app li scarica da sola.
 
