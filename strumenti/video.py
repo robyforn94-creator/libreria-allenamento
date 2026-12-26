@@ -810,7 +810,7 @@ def render_loop(e, size=(SW, SH), floor=FLOOR, base=290):
             d.rounded_rectangle([x0, Y(e['lift']), x1, Y(e['lift'] - 0.14)], radius=8 * SS, fill=C['bed2'], outline=C['bed'], width=2 * SS)
             for lx in (x0 + 10 * SS, x1 - 22 * SS):
                 d.rectangle([lx, Y(0.06), lx + 12 * SS, Y(0)], fill=C['bed'])
-        draw_fig(d, J, ct, st, s, ox, floor, e)
+        (draw_fig2 if STILE == 'persona' else draw_fig)(d, J, ct, st, s, ox, floor, e)
         frames.append(im.resize((sw, sh), Image.LANCZOS))
     return frames
 
@@ -853,6 +853,104 @@ def draw_fig(d, J, ct, st, s, ox, floor, e):
                     if ed >= hd - 0.03:
                         r = 0.022 * s * SS
                         d.ellipse([ep[0] - r, ep[1] - r, ep[0] + r, ep[1] + r], fill=C['white'])
+
+
+
+# ---------------- persona disegnata (stile più realistico) ----------------
+STILE = os.environ.get('STILE', 'omino')
+PC = dict(skin=(236, 188, 156), skin2=(206, 156, 124), hair=(58, 42, 34),
+          shirt=(0, 137, 123), shirt2=(0, 104, 94), shorts=(38, 50, 78), shorts2=(28, 36, 58),
+          shoe=(245, 246, 248), shoe2=(205, 208, 214), sole=(90, 96, 108), eye=(40, 30, 28), lip=(196, 120, 110))
+
+
+def draw_fig2(d, J, ct, st, s, ox, floor, e):
+    def pr(v):
+        return np.array([(ox + (v[0] * ct - v[2] * st) * s) * SS, (floor - v[1] * s) * SS]), v[0] * st + v[2] * ct
+    K = s * SS
+    items = []
+    G = [0.0]   # profondità del gruppo (una parte del corpo si disegna tutta insieme)
+    n_ = [0]
+
+    def dep(*ks):
+        return sum(pr(J[k])[1] for k in ks) / len(ks)
+
+    def pt(a, b, u):
+        return J[a] + (J[b] - J[a]) * u
+
+    def cap(pa, pb, r0, r1, col):
+        n_[0] += 1
+        items.append((G[0], n_[0], pr(pa)[0], pr(pb)[0], r0 * K, r1 * K, col))
+
+    def seg(a, b, r0, r1, col, u0=0.0, u1=1.0):
+        cap(pt(a, b, u0), pt(a, b, u1), r0, r1, col)
+    near = 'l' if e['view'] < 0 else 'r'
+    for sd in ('r', 'l'):
+        n = sd == near
+        sk, sh_, so = (PC['skin'], PC['shirt'], PC['shorts']) if n else (PC['skin2'], PC['shirt2'], PC['shorts2'])
+        sw_ = PC['shoe'] if n else PC['shoe2']
+        G[0] = dep(sd + 'hip', sd + 'kn', sd + 'an')
+        seg(sd + 'kn', sd + 'an', .052, .062, sk, 0, .3)
+        seg(sd + 'kn', sd + 'an', .062, .036, sk, .3, 1)
+        seg(sd + 'hip', sd + 'kn', .080, .054, sk)
+        seg(sd + 'hip', sd + 'kn', .084, .066, so, 0, .45)
+        an, to = J[sd + 'an'], J[sd + 'to']
+        heel = an - (to - an) * 0.22; dn = np.array([0, -0.028, 0])
+        cap(heel + dn, to + dn, .022, .02, PC['sole'])
+        cap(heel, to, .046, .036, sw_)
+        G[0] = dep(sd + 'sh', sd + 'el', sd + 'wr') + (0.002 if n else -0.002)
+        seg(sd + 'el', sd + 'wr', .040, .030, sk)
+        w = J[sd + 'wr']; u = w - J[sd + 'el']; hand = w + u / max(1e-6, np.linalg.norm(u)) * 0.05
+        cap(w, hand, .034, .03, sk)
+        seg(sd + 'sh', sd + 'el', .053, .040, sk)
+        seg(sd + 'sh', sd + 'el', .066, .056, sh_, 0, .42)
+    G[0] = dep('pel', 'mid', 'ch')
+    seg('rhip', 'lhip', .095, .095, PC['shorts'])
+    cap(J['pel'] + (J['mid'] - J['pel']) * -0.1, J['mid'], .108, .1, PC['shorts'])
+    for sd in ('r', 'l'):
+        if sd != near:
+            seg('ch', sd + 'sh', .07, .06, PC['shirt2'])
+    seg('pel', 'mid', .104, .102, PC['shirt'], .35, 1)
+    seg('mid', 'ch', .102, .125, PC['shirt'])
+    seg('ch', near + 'sh', .07, .06, PC['shirt'])
+    seg('ch', 'nk', .045, .042, PC['skin'], .4, 1.25)
+    G[0] = pr(J['head'])[1] + 0.003
+    items.append((G[0], 10 ** 6, None, None, .108 * K, 0, 'head'))
+    hd_ = pr(J['head'])[1]
+    for it in sorted(items, key=lambda x: (x[0], x[1])):
+        _, _, a2, b2, r0, r1, col = it
+        if col == 'head':
+            hc = J['head']
+            upv = hc - J['nk']; upv /= np.linalg.norm(upv)
+            fv = (J['eyeR'] + J['eyeL']) / 2 - hc; fv -= upv * fv.dot(upv); fv /= max(1e-6, np.linalg.norm(fv))
+            side = np.cross(upv, fv)
+            P2 = lambda v: pr(v)[0]
+            r = r0
+            hh = P2(hc - fv * 0.014 + upv * 0.012)
+            d.ellipse([hh[0] - r * 1.04, hh[1] - r * 1.04, hh[0] + r * 1.04, hh[1] + r * 1.04], fill=PC['hair'])
+            f = P2(hc + fv * 0.01 - upv * 0.008)
+            d.ellipse([f[0] - r * .93, f[1] - r * .93, f[0] + r * .93, f[1] + r * .93], fill=PC['skin'])
+            fr = P2(hc + upv * 0.07 + fv * 0.025)
+            d.ellipse([fr[0] - r * .55, fr[1] - r * .3, fr[0] + r * .55, fr[1] + r * .3], fill=PC['hair'])
+            zs = 1 if pr(hc + side * 0.1)[1] > pr(hc - side * 0.1)[1] else -1
+            ear = P2(hc - fv * 0.012 + side * zs * 0.09)
+            d.ellipse([ear[0] - r * .17, ear[1] - r * .25, ear[0] + r * .17, ear[1] + r * .25], fill=PC['skin2'])
+            nose = P2(hc + fv * 0.1 - upv * 0.012)
+            d.ellipse([nose[0] - r * .15, nose[1] - r * .15, nose[0] + r * .15, nose[1] + r * .15], fill=PC['skin'])
+            for z in (1, -1):
+                ev = hc + fv * 0.07 + upv * 0.015 + side * z * 0.038
+                ep, ed = pr(ev)
+                if ed >= hd_ - 0.01:
+                    rr = 0.011 * K
+                    d.ellipse([ep[0] - rr, ep[1] - rr * 1.3, ep[0] + rr, ep[1] + rr * 1.3], fill=PC['eye'])
+            m = P2(hc + fv * 0.078 - upv * 0.05)
+            d.ellipse([m[0] - r * .14, m[1] - r * .05, m[0] + r * .14, m[1] + r * .05], fill=PC['lip'])
+            continue
+        v = b2 - a2; L_ = np.linalg.norm(v)
+        if L_ > 1e-6:
+            nrm = np.array([-v[1], v[0]]) / L_
+            d.polygon([tuple(a2 + nrm * r0), tuple(b2 + nrm * r1), tuple(b2 - nrm * r1), tuple(a2 - nrm * r0)], fill=col)
+        d.ellipse([a2[0] - r0, a2[1] - r0, a2[0] + r0, a2[1] + r0], fill=col)
+        d.ellipse([b2[0] - r1, b2[1] - r1, b2[0] + r1, b2[1] + r1], fill=col)
 
 
 # ---------------- foglio di prova ----------------
