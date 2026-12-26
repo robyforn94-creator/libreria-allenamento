@@ -609,6 +609,83 @@ ex('ago', 'Rotazione a quattro zampe', 'Rotazione a quattro zampe',
    'A quattro zampe. Passa un braccio sotto il corpo, poi aprilo verso il soffitto guardando la mano. Lento. Poi cambia lato.', 1,
    [(0, QD), (1, AG0), (2.4, AG2), (3.6, AG0), (4.6, QD), (5.6, M(AG0)), (7, M(AG2)), (8.2, M(AG0)), (9.2, QD)], lev=('wr', 'kn'), mat=True)
 
+# lettura completa di _markour_ (1573 video) e mentafitcoach (24 video), 26 dicembre 2026
+MN1 = P(hd=16, a=(0, 8), f=(4, 8))
+MN2 = P(tu=-2, hd=-5, a=(0, 8), f=(4, 8))
+ex('mnt', 'Mento indietro al muro', 'Mento indietro al muro',
+   'In piedi, schiena al muro. Porta il mento indietro, come per fare il doppio mento, finché la nuca tocca il muro. Sguardo dritto. Tieni 3 secondi e molla.', 0,
+   [(0, MN1), (1.2, MN2), (4.2, MN2), (5.4, MN1)], anchor='ran', props=(('wall', 'pel', -0.13),))
+RB1 = P(**SUPL, t=(138, 4), s=(32, 4), ft=90)
+RB2 = P(tl=-98, tu=-90, hd=-88, a=(80, 10), f=(86, 10), t=(133, 4), s=(30, 4), ft=90)
+ex('rbt', 'Schiena incollata a terra', 'Schiena incollata a terra',
+   'Sdraiato, ginocchia piegate. Butta fuori l’aria e schiaccia la parte bassa della schiena a terra, stringendo la pancia. Petto aperto. Tieni e respira.', 0,
+   [(0, RB1), (1.5, RB2), (4.5, RB2), (6, RB1)], mat=True, gj=TORSO)
+SMA = dict(a=(4, 10), f=(12, 10))
+SM1 = P(tl=4, tu=-1, hd=4, t=(10, 4), s=(-6, 4), **SMA)
+SM2 = P(tl=-5, tu=4, hd=2, t=(14, 4), s=(-8, 4), **SMA)
+ex('smr', 'Schiena al muro in piedi', 'Schiena al muro in piedi',
+   'In piedi contro il muro, ginocchia un po’ piegate, braccia incrociate. Butta fuori l’aria e porta la parte bassa della schiena a toccare il muro. Petto aperto. Tieni e respira.', 0,
+   [(0, SM1), (1.5, SM2), (4.5, SM2), (6, SM1)], anchor='ran', props=(('wall', 'pel', -0.14),))
+RR1 = P(**SUC, t=(205, 6), s=(118, 6), ft=180)
+RR2 = P(**{**SUC, 'tu': -54, 'hd': -40}, t=(212, 6), s=(124, 6), ft=186)
+ex('rra', 'Ginocchia al petto col respiro', 'Ginocchia al petto col respiro',
+   'Sdraiato, schiena bassa a terra, mani dietro la testa. Ginocchia al petto e spalle staccate. Butta fuori tutta l’aria con forza, stringendo la pancia. Respira e ripeti.', 0,
+   [(0, RR1), (2, RR2), (4, RR1)], mat=True, gj=('pel', 'mid'))
+BA1 = P(tl=-46, tu=-40, hd=-24, t=(134, 6), s=(68, 6), ft=110, a=(80, 10), f=(82, 10))
+BA2 = P(tl=-50, tu=-44, hd=-27, t=(138, 6), s=(72, 6), ft=112, a=(82, 10), f=(84, 10))
+ex('bar', 'Barca', 'Barca',
+   'Seduto, busto indietro e schiena dritta. Alza i piedi da terra a ginocchia piegate, braccia avanti. Tieni la posizione respirando. Più facile: punte dei piedi a terra.', 0,
+   [(0, BA1), (2, BA2), (4, BA1)], mat=True, gj=('pel',))
+CI1 = P(**SUPL, t=(178, 4), s=(95, 4), ft=175)
+CI2 = P(tl=-122, tu=-93, hd=-88, a=(80, 10), f=(86, 10), t=(210, 4), s=(124, 4), ft=200)
+ex('cri', 'Crunch inverso', 'Crunch inverso',
+   'Sdraiato, braccia lungo i fianchi, ginocchia piegate in alto. Butta fuori l’aria e porta le ginocchia verso il petto staccando il sedere da terra. Scendi piano.', 0,
+   [(0, CI1), (1.2, CI2), (1.6, CI2), (3, CI1)], mat=True)
+CU1 = P(tl=-90, tu=-88, hd=-80, a=(-120, 62), f=(-60, -70), t=(138, 4), s=(32, 4), ft=90)
+CU2 = P(tl=-90, tu=-58, hd=-46, a=(-120, 62), f=(-60, -70), t=(138, 4), s=(32, 4), ft=90)
+ex('cru', 'Crunch', 'Crunch',
+   'Sdraiato, ginocchia piegate, mani dietro la testa. Schiena bassa a terra. Butta fuori l’aria e stacca le spalle, senza tirare il collo. Scendi piano.', 0,
+   [(0, CU1), (1, CU2), (1.4, CU2), (2.6, CU1)], mat=True, gj=('pel', 'mid'))
+SG0 = P(a=(0, 8), f=(4, 8))
+SG1 = P(tl=72, tu=74, hd=62, rt=(10, 4), rs=(-6, 4), rft=90, lt=(-102, 4), ls=(-104, 4), lft=-14, a=(12, 8), f=(14, 8))
+ex('sgdx', 'Stacco su una gamba, destra', 'Stacco su una gamba, gamba destra',
+   'In piedi sulla gamba destra, ginocchio un po’ piegato. Piegati in avanti con la schiena dritta e allunga l’altra gamba indietro. Prova a toccare terra, poi risali stringendo il gluteo.', 0,
+   [(0, SG0), (1.4, SG1), (2, SG1), (3.4, SG0)], anchor='ran')
+ex('sgsx', 'Stacco su una gamba, sinistra', 'Stacco su una gamba, gamba sinistra',
+   'In piedi sulla gamba sinistra, ginocchio un po’ piegato. Piegati in avanti con la schiena dritta e allunga l’altra gamba indietro. Prova a toccare terra, poi risali stringendo il gluteo.', 0,
+   [(0, SG0), (1.4, M(SG1)), (2, M(SG1)), (3.4, SG0)], view=-25, anchor='lan')
+ID1 = P(tl=90, tu=90, hd=100, lt=(0, 6), ls=(-90, 6), lft=-90, rt=(14, 72), rs=(-90, 20), rft=-90, a=(0, 10), f=(0, 10))
+ex('idr', 'Idrante', 'Idrante',
+   'A quattro zampe. Alza un ginocchio di lato, piegato, come un cane all’idrante. Schiena ferma, stringi il gluteo. Torna giù e cambia gamba.', 0,
+   [(0, QD), (0.8, ID1), (1.4, ID1), (2.2, QD), (3, M(ID1)), (3.6, M(ID1)), (4.4, QD)], view=78, lev=('wr', 'kn'), mat=True)
+P1A = P(**SUPL, rt=(138, 4), rs=(32, 4), rft=90, lt=(140, 4), ls=(140, 4), lft=170)
+P1B = P(tl=-118, tu=-104, hd=-90, a=(76, 10), f=(84, 10), rt=(102, 4), rs=(14, 4), rft=90, lt=(104, 4), ls=(104, 4), lft=150)
+ex('p1g', 'Ponte su una gamba', 'Ponte su una gamba',
+   'Sdraiato, un piede a terra e l’altra gamba tesa in alto. Spingi sul tallone e alza il bacino stringendo il gluteo. Scendi piano. Metà ripetizioni per lato.', 0,
+   [(0, P1A), (1.2, P1B), (2, P1B), (3.2, P1A), (3.6, M(P1A)), (4.8, M(P1B)), (5.6, M(P1B)), (6.8, M(P1A)), (7.2, P1A)], mat=True, lev=('ch', 'an'))
+S90 = dict(rt=(88, 52), rs=(88, -78), rft=90, lt=(84, 80), ls=(-92, 12), lft=-90)
+S9A = P(tl=-4, tu=-2, hd=0, a=(18, 22), f=(30, 22), **S90)
+S9B = P(tl=34, tu=44, hd=34, a=(50, 14), f=(50, 14), **S90)
+ex('s90', 'Seduto a 90-90', 'Seduto a novanta novanta',
+   'Seduto a terra: gamba davanti piegata, l’altra piegata di lato dietro. Glutei a terra. Porta il busto dritto verso la gamba davanti e respira. Poi cambia lato.', 0,
+   [(0, S9A), (2, S9B), (6, S9B), (8, S9A)], view=70, mat=True, gj=('pel', 'rkn', 'ran', 'lkn', 'lan'))
+PG1 = P(tl=70, tu=72, hd=82, **{**KNE, 't': (-68, 4), 's': (-90, 4)}, a=(62, 12), f=(62, 12))
+PG2 = P(tl=70, tu=73, hd=84, **{**KNE, 't': (-68, 4), 's': (-90, 4)}, a=(66, 12), f=(66, 12))
+ex('pgi', 'Plank in ginocchio a braccia lunghe', 'Plank in ginocchio a braccia lunghe',
+   'Sulle ginocchia, mani a terra molto avanti, braccia tese. Corpo dritto dalle ginocchia alla testa. Stringi glutei e pancia, tieni. Più facile: mani più vicine.', 0,
+   [(0, PG1), (2, PG2), (4, PG1)], lev=('wr', 'kn'), mat=True)
+CUC = P(tl=112, tu=118, hd=124, **KNE, a=(90, 12), f=(90, 12))
+CUC2 = P(tl=116, tu=124, hd=128, **KNE, a=(92, 12), f=(92, 12))
+ex('cuc', 'Cucciolo', 'Il cucciolo',
+   'A quattro zampe. Cammina con le mani in avanti e abbassa il petto verso terra. Bacino sopra le ginocchia, braccia tese. Respira e lascia andare le spalle.', 0,
+   [(0, QD), (2, CUC), (4, CUC2), (7, CUC2), (9, QD)], lev=('wr', 'kn'), mat=True)
+CN1 = P(rt=(92, 8), rs=(2, 8), rft=90, a=(0, 32), f=(0, 32))
+CN2 = P(rt=(88, 72), rs=(0, 14), rft=90, a=(0, 32), f=(0, 32))
+CN0 = P(a=(0, 32), f=(0, 32))
+ex('cnc', 'Apri il cancello', 'Apri il cancello',
+   'In piedi. Alza un ginocchio davanti, poi aprilo di lato e riportalo giù, come aprire un cancello. Lento. Poi l’altra gamba. Tieniti a un muro se serve.', 0,
+   [(0, CN0), (0.9, CN1), (1.8, CN2), (2.6, CN0), (3.5, M(CN1)), (4.4, M(CN2)), (5.2, CN0)], view=50)
+
 DAYS = [
     dict(t='Gambe e glutei', k='c', w=['gm', 'sqh', 'gdx', 'gsx'], m=['sq', 'sqm', 'tal'], c=['qdx', 'qsx', 'f4dx', 'f4sx']),
     dict(t='Parte alta e postura', k='c', w=['cw', 'asc', 'gm', 'psc'], m=['fl', 'at', 'ang'], c=['pedx', 'pesx', 'bam', 'res']),

@@ -118,20 +118,39 @@
   },
   "_markour_": {
    "controllato": "2026-12-26",
-   "lettura_completa": false,
-   "post_letti": 396,
-   "post_fino_al": "2025-04-03",
+   "lettura_completa": true,
+   "post_letti": 1573,
+   "post_fino_al": "2021-09-11",
    "video_usati": [
     "DcZD2D-MFTH",
-    "DfhVc6yIT6q"
+    "DfhVc6yIT6q",
+    "DQ6scFwDN2-",
+    "DBBghtuoc2s",
+    "DGf9KNdITVm",
+    "DHlVFYAIImn",
+    "DG597a-I0gg",
+    "DHdG4McMVmc",
+    "DOQpwK1DC8k",
+    "DN5etCajCC0",
+    "C3Kyl_jolz8"
    ],
-   "nota": "Chinesiologo. Letti gli ultimi 396 video su circa 1.400 (stima). Presi 5 esercizi di postura. Lettura in pausa: chiedere prima di continuare."
+   "nota": "Chinesiologo. Letti tutti i 1.573 video (reel). Dei 1.177 più vecchi ne ho guardati 26. Presi in tutto 20 esercizi (5 il 25/12, 15 voci il 26/12)."
   },
   "sciaudone.matteo": {
    "controllato": "2026-12-26",
    "lettura_completa": false,
    "post_letti": 35,
-   "nota": "Circa 4.900 post, quasi tutti su alimentazione e mente. Lettura in pausa: chiedere prima di continuare."
+   "nota": "Circa 4.900 post, quasi tutti su alimentazione e mente. Letti 35. Per scelta di Roberto (26/12) non va letto tutto."
+  },
+  "mentafitcoach": {
+   "controllato": "2026-12-26",
+   "lettura_completa": true,
+   "post_letti": 24,
+   "post_fino_al": "2026-12-14",
+   "video_usati": [
+    "Dg74KrGIDds"
+   ],
+   "nota": "Profilo nuovo (dicembre 2026): video animati che pubblicizzano un'app, molti esercizi da palestra. Preso solo il mento indietro (collo)."
   }
  },
  "controllo_scartati": {

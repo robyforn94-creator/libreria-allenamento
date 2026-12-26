@@ -167,8 +167,9 @@ Profili nuovi: **kivenro.flexibility** (Kevin, allungamenti), **_markour_** (Mar
 | Profilo | Video letti | Fino al | Stato |
 |---|---|---|---|
 | kivenro.flexibility | **574 su 574** (tutti) | ottobre 2022 | finito |
-| _markour_ | 396 su ~1.400 (stima) | aprile 2025 | in pausa |
-| sciaudone.matteo | 35 su ~4.900 (stima) | — | in pausa |
+| _markour_ | **1.573 su 1.573** (tutti, letti il 26 dicembre) | settembre 2021 | finito |
+| sciaudone.matteo | 35 su ~4.900 (stima) | — | fermo: deciso di non leggerlo tutto |
+| mentafitcoach | **24 su 24** (tutti) | dicembre 2026 | finito |
 
 - Kivenro: ho letto tutte le descrizioni. Ho guardato da vicino circa 50 video con esercizi utili. Gli altri sono pose da manga, sfide e calisthenics avanzato: non adatti.
 - Markour: letti gli ultimi 396 video. Guardati 20 su postura e pancia, con la voce trascritta.
@@ -215,3 +216,57 @@ Profili nuovi: **kivenro.flexibility** (Kevin, allungamenti), **_markour_** (Mar
 
 - Gli allungamenti migliorano postura ed elasticità. **Non bruciano il grasso della pancia.** Per quello servono i giorni più intensi e l'alimentazione.
 - Nelle animazioni l'«Apertura al muro» è semplificata: il muro è disegnato dietro il gomito. Guarda anche il video originale.
+
+# Lettura completa di _markour_ e mentafitcoach (26 dicembre 2026)
+
+## Quanto ho letto
+
+| Profilo | Video letti | Periodo | Crediti Firecrawl |
+|---|---|---|---|
+| _markour_ (Marco Sergi) | **1.573 su 1.573** | set 2021 → dic 2026 | circa 131 (1 ogni 12 video) |
+| mentafitcoach | **24 su 24** | 14 → 26 dic 2026 (profilo nuovo) | circa 3 |
+| sciaudone.matteo | 35 su ~4.900 (stima) | — | fermo, come deciso |
+
+- HypeAuditor stimava circa 1.474 post per markour: erano **1.573 video**. Ho letto solo la scheda dei reel: se ci sono foto senza video, non sono contate.
+- Markour: ho letto le descrizioni di tutti i 1.177 video più vecchi. Ne ho scelti **26** (a corpo libero, utili per pancia, glutei, postura ed elasticità). Li ho guardati (1 immagine al secondo) e ho trascritto la voce.
+- Mentafitcoach: quasi tutti i video sono pubblicità di un'app, con animazioni e molti esercizi da palestra. Ne ho guardati 7. Utile solo il «mento indietro» (collo).
+
+## Esercizi nuovi (14 movimenti, 15 voci)
+
+| Esercizio | A cosa serve | Video di Marco Sergi |
+|---|---|---|
+| Mento indietro al muro | collo in avanti, postura | gobba (anche mentafitcoach) |
+| Schiena incollata a terra | pancia gonfia, schiena bassa | pancia gonfia |
+| Schiena al muro in piedi | pancia gonfia, postura | pancia gonfia |
+| Ginocchia al petto col respiro | trasverso (pancia piatta) | pancia gonfia |
+| Barca | addome | addome piatto |
+| Crunch inverso | addome basso | trasverso |
+| Crunch | addome | trasverso |
+| Stacco su una gamba (destra e sinistra) | glutei, equilibrio | glutei e postura |
+| Idrante | gluteo medio, anche | glutei e postura |
+| Ponte su una gamba | glutei, schiena | glutei e postura |
+| Seduto a 90-90 | elasticità di anche e glutei | glutei rigidi |
+| Plank in ginocchio a braccia lunghe | addome, spalle | plank migliore |
+| Cucciolo | spalle e schiena alta | flessibilità |
+| Apri il cancello | mobilità delle anche | mobilità in piedi |
+
+## Cosa NON ho preso
+
+- Calisthenics avanzato: leve, verticali, «dragon flag», trazioni alla sbarra.
+- Esercizi con pesi o macchine (quasi tutto mentafitcoach).
+- **Vuoto addominale** (mentafitcoach): utile, ma è solo «tirare dentro la pancia». Nell'animazione non si vedrebbe nulla. Lo stesso lavoro si fa con «Ginocchia al petto col respiro» e «Schiena incollata a terra».
+- Molti video ripetono esercizi già in libreria (plank, ponte, bird dog, angeli al muro).
+
+## Piano di 52 settimane ridistribuito
+
+- Ogni blocco di 4 settimane ha esercizi **diversi** dagli altri blocchi della stessa fase.
+- Ogni settimana è **completa**: gambe e glutei, parte alta e postura, mobilità, tutto il corpo, addome e schiena, cardio, camminata.
+- **Tutti i 112 esercizi** sono usati almeno una volta. Prima ne restavano fuori 3.
+- Nella stessa settimana nessun esercizio principale si ripete in due giorni. Eccezione: nella fase Potenza lo squat con salto torna 2 volte.
+- Ogni giorno resta di **600 secondi** esatti (controllo automatico superato).
+- Le prime 4 settimane restano uguali ai video.
+
+## Nota onesta
+
+- Marco Sergi spiega bene un punto: la «pancia gonfia» spesso è un addome debole o allungato dalla postura. Questi esercizi aiutano la postura e il tono. **Il grasso della pancia però cala solo con movimento costante e alimentazione.**
+- Le animazioni sono semplificate. «Mento indietro» e «Schiena incollata a terra» sono movimenti piccoli: leggi bene la spiegazione.
