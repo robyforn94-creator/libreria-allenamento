@@ -528,6 +528,87 @@ ex('aig', 'Allungamento in ginocchio all’indietro', 'Allungamento in ginocchio
    'In ginocchio, busto dritto. Spingi il bacino in avanti e porta piano le mani verso i talloni. Solo fin dove è comodo, respira.', 0,
    [(0, AK1), (2.5, AK2), (5.5, AK2), (8, AK1)], mat=True, gj=('rkn', 'lkn', 'rto', 'lto'))
 
+# categoria postura e flessibilità (kivenro.flexibility, 25 dicembre 2026)
+AM1 = P(ra=(168, 10), rf=(-10, -45), la=(0, 8), lf=(8, 8))
+AM2 = P(tl=-4, tu=-16, hd=-10, ra=(172, 10), rf=(-6, -45), la=(0, 8), lf=(8, 8), t=(-4, 3), s=(-4, 3))
+SS1 = P(**SED, t=(90, 22), s=(0, 10), ft=90)
+SS2 = P(tl=62, tu=100, hd=128, t=(90, 22), s=(0, 10), ft=90, a=(6, 18), f=(-4, -40))
+SS3 = P(tl=68, tu=112, hd=145, t=(90, 22), s=(0, 10), ft=90, a=(2, 18), f=(-8, -40))
+CG1 = P(tl=135, tu=135, hd=148, t=(-35, 4), s=(-35, 4), ft=60, a=(45, 8), f=(45, 8))
+CG2 = P(tl=140, tu=145, hd=160, t=(-38, 4), s=(-38, 4), ft=80, a=(42, 8), f=(42, 8))
+FA1 = P(tl=2, tu=4, hd=6, t=(95, 55), s=(-90, -52), ft=90, a=(28, -6), f=(60, -18))
+FA2 = P(tl=28, tu=40, hd=45, t=(95, 58), s=(-90, -55), ft=90, a=(40, -6), f=(70, -18))
+PV1 = P(tl=4, tu=8, hd=8, t=(82, 4), s=(98, 4), ft=175, a=(70, 10), f=(80, 10))
+PV2 = P(tl=52, tu=72, hd=92, t=(76, 4), s=(104, 4), ft=175, a=(84, 10), f=(90, 10))
+PG1 = P(tl=40, tu=60, hd=70, t=(30, 6), s=(-15, 6), a=(10, 8), f=(10, 8))
+PG2 = P(tl=118, tu=138, hd=150, t=(55, 6), s=(-30, 6), a=(-38, 8), f=(-88, 8))
+PI1 = P(tl=12, tu=14, hd=16, rt=(80, 22), rs=(90, -82), rft=160, lt=(-84, 4), ls=(-90, 4), lft=-90, a=(12, 16), f=(12, 16))
+PI2 = P(tl=78, tu=88, hd=96, rt=(80, 22), rs=(90, -82), rft=160, lt=(-84, 4), ls=(-90, 4), lft=-90, a=(92, 10), f=(92, 10))
+TS1 = P(**SUPL, t=(90, 4), s=(90, 4), ft=180)
+TS2 = P(tl=-90, tu=-90, hd=-88, lt=(90, 4), ls=(90, 4), lft=180, rt=(140, -55), rs=(60, -35), rft=120,
+        ra=(0, 88), rf=(0, 88), la=(120, -40), lf=(140, -60))
+AL1 = P(tl=20, tu=24, hd=20, rt=(20, 55), rs=(-5, 15), lt=(0, 48), ls=(0, 48), lft=90, a=(30, -10), f=(40, -10))
+AL2 = P(tl=30, tu=34, hd=28, rt=(35, 62), rs=(-10, 12), lt=(0, 52), ls=(0, 52), lft=90, a=(35, -10), f=(45, -10))
+BI1 = P(ra=(90, -72), rf=(90, -88), la=(40, 8), lf=(110, -75))
+BI2 = P(ra=(92, -80), rf=(92, -92), la=(45, 8), lf=(118, -80))
+ex('amu', 'Apertura al muro', 'Apertura al muro',
+   'Fianco al muro. Mano dietro la testa, gomito alto appoggiato al muro. Spingi piano il petto in fuori e respira. Poi cambia lato.', 0,
+   [(0, AM1), (2, AM2), (6, AM2), (8, AM1)], view=70, anchor='ran', props=(('wall', 'rel', 0.0),))
+ex('sse', 'Schiena giù sulla sedia', 'Schiena giù sulla sedia',
+   'Seduto, piedi larghi. Piegati in avanti, gomiti dentro le ginocchia. Lascia andare testa e spalle, respira lento.', 0,
+   [(0, SS1), (2, SS2), (5, SS3), (8, SS2), (9, SS1)], gj=LG, props=(('chair', 'pel', -0.04, -1),))
+ex('cag', 'Cane a testa in giù', 'Cane a testa in giù',
+   'Da quattro zampe, spingi il bacino in alto. Corpo a V rovesciata, ginocchia un po’ piegate se serve. Talloni verso terra.', 1,
+   [(0, QD), (1.5, CG1), (4, CG2), (6, CG1), (7.5, QD)], lev=('wr', 'to'), mat=True, gj=('rwr', 'lwr', 'rto', 'lto'))
+ex('fab', 'Farfalla da seduto', 'Farfalla da seduto',
+   'Seduto, piante dei piedi unite, ginocchia aperte. Tieni i piedi e piegati piano in avanti con la schiena lunga.', 0,
+   [(0, FA1), (3, FA2), (6, FA2), (8, FA1)], view=55, mat=True, gj=('pel',))
+ex('pav', 'Piegamento in avanti da seduto', 'Piegamento in avanti da seduto',
+   'Seduto, gambe avanti, ginocchia un po’ piegate. Allunga le mani verso i piedi con il petto verso le cosce. Niente molleggi.', 0,
+   [(0, PV1), (3, PV2), (6, PV2), (8, PV1)], mat=True, gj=('pel', 'ran', 'lan'))
+ex('pag', 'Piegamento in avanti in piedi', 'Piegamento in avanti in piedi',
+   'In piedi, ginocchia piegate. Pancia sulle cosce, lascia pendere testa e braccia. Poi distendi piano le gambe, solo un po’.', 0,
+   [(0, ST), (1.5, PG1), (3, PG2), (6, PG2), (7.5, PG1), (9, ST)], anchor='ran', gj=LG)
+ex('pic', 'Piccione', 'Piccione',
+   'Da quattro zampe, porta un ginocchio avanti e la tibia di traverso. Gamba dietro distesa. Scendi piano col busto, poi cambia lato.', 1,
+   [(0, PI1), (2, PI2), (6, PI2), (7, PI1), (8, M(PI1)), (10, M(PI2)), (14, M(PI2)), (16, M(PI1))], mat=True, gj=('rkn', 'lkn', 'lto', 'rto'))
+ex('tsd', 'Torsione da sdraiato', 'Torsione da sdraiato',
+   'Sdraiato. Porta un ginocchio piegato dall’altra parte, braccio opposto aperto a terra. Spalle giù, respira. Poi cambia lato.', 0,
+   [(0, TS1), (2, TS2), (6, TS2), (8, TS1), (10, M(TS2)), (14, M(TS2)), (16, TS1)], view=55, mat=True, gj=TORSO)
+ex('afl', 'Affondo laterale', 'Affondo laterale',
+   'Gambe molto larghe. Piega un ginocchio e scendi di lato, l’altra gamba resta distesa. Piedi a terra. Poi cambia lato.', 1,
+   [(0, AL1), (2, AL2), (5, AL2), (6, AL1), (7, M(AL1)), (9, M(AL2)), (12, M(AL2)), (13, M(AL1))], view=80, gj=LG)
+ex('bic', 'Braccio incrociato al petto', 'Braccio incrociato al petto',
+   'Porta un braccio dritto davanti al petto. Con l’altro braccio tiralo verso di te, spalla bassa. Poi cambia braccio.', 0,
+   [(0, BI1), (2, BI2), (6, BI2), (7, M(BI1)), (9, M(BI2)), (13, M(BI2)), (14, BI1)], view=55)
+
+# postura (Marco Sergi, _markour_, 25 dicembre 2026)
+GM1 = P(a=(-8, 22), f=(85, 10))
+GM2 = P(tu=-5, hd=-3, a=(-24, 26), f=(80, 10))
+PO1 = P(**SED, t=(90, 6), s=(0, 6), ft=90)
+PO2 = P(tl=-4, tu=-9, hd=-2, t=(90, 6), s=(0, 6), ft=90, a=(-12, 34), f=(-10, 55))
+MI1 = P(a=(-14, 4), f=(-20, -28))
+MI2 = P(tu=-7, hd=-4, a=(-40, 4), f=(-46, -28))
+TI1 = P(tl=-28, tu=-30, hd=-12, t=(112, 8), s=(12, 8), ft=90, a=(-28, 12), f=(-28, 12))
+TI2 = P(tl=-90, tu=-88, hd=-55, t=(88, 8), s=(0, 8), ft=90, a=(0, 12), f=(0, 12))
+AG0 = P(tl=90, tu=96, hd=118, t=(0, 6), s=(-90, 6), ft=-90, la=(0, 10), lf=(0, 10), ra=(12, -70), rf=(12, -84))
+AG2 = P(tl=90, tu=88, hd=82, t=(0, 6), s=(-90, 6), ft=-90, la=(0, 10), lf=(0, 10), ra=(172, 45), rf=(174, 45))
+ex('gmu', 'Gomiti spinti al muro', 'Gomiti spinti al muro',
+   'Schiena al muro, gomiti piegati ai fianchi. Spingi i gomiti contro il muro: il petto sale e le scapole si stringono. Tieni 3 secondi e molla.', 0,
+   [(0, GM1), (1.5, GM2), (4.5, GM2), (6, GM1)], anchor='ran', props=(('wall', 'pel', -0.13),))
+ex('pol', 'Pollici indietro', 'Pollici indietro',
+   'Seduto sul bordo della sedia, schiena dritta. Braccia lungo i fianchi: gira i palmi in avanti e porta i pollici indietro. Petto aperto, spalle basse.', 0,
+   [(0, PO1), (1.2, PO2), (2.6, PO2), (3.6, PO1)], view=60, gj=LG, props=(('chair', 'pel', -0.04, -1),))
+ex('mid', 'Mani intrecciate dietro la schiena', 'Mani intrecciate dietro la schiena',
+   'In piedi, intreccia le mani dietro la schiena. Distendi le braccia e allontanale un po’ dal sedere. Petto in fuori, mento dentro. Respira.', 0,
+   [(0, MI1), (2, MI2), (6, MI2), (8, MI1)], view=50)
+ex('tin', 'Tavolo inverso', 'Tavolo inverso',
+   'Seduto, piedi a terra e mani dietro. Spingi e alza il bacino finché il busto è in linea con le cosce, come un tavolo. Torna giù piano.', 0,
+   [(0, TI1), (1.2, TI2), (2.4, TI2), (3.6, TI1)], lev=('wr', 'to'), mat=True, gj=('rwr', 'lwr', 'rto', 'lto', 'ran', 'lan'))
+ex('ago', 'Rotazione a quattro zampe', 'Rotazione a quattro zampe',
+   'A quattro zampe. Passa un braccio sotto il corpo, poi aprilo verso il soffitto guardando la mano. Lento. Poi cambia lato.', 1,
+   [(0, QD), (1, AG0), (2.4, AG2), (3.6, AG0), (4.6, QD), (5.6, M(AG0)), (7, M(AG2)), (8.2, M(AG0)), (9.2, QD)], lev=('wr', 'kn'), mat=True)
+
 DAYS = [
     dict(t='Gambe e glutei', k='c', w=['gm', 'sqh', 'gdx', 'gsx'], m=['sq', 'sqm', 'tal'], c=['qdx', 'qsx', 'f4dx', 'f4sx']),
     dict(t='Parte alta e postura', k='c', w=['cw', 'asc', 'gm', 'psc'], m=['fl', 'at', 'ang'], c=['pedx', 'pesx', 'bam', 'res']),

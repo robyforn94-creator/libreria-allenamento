@@ -155,3 +155,63 @@ Non si può far dimagrire solo la pancia con gli esercizi per l'addome.
 Il grasso cala su tutto il corpo, quando bruci più di quanto mangi.
 Gli esercizi per l'addome rinforzano i muscoli sotto il grasso.
 Per far calare la pancia contano di più: alimentazione, allenamento di tutto il corpo, camminare ogni giorno, dormire bene.
+
+---
+
+# Nuova categoria «Postura e flessibilità» (25-26 dicembre 2026)
+
+Profili nuovi: **kivenro.flexibility** (Kevin, allungamenti), **_markour_** (Marco Sergi, chinesiologo) e **sciaudone.matteo**.
+
+## Quanto ho letto
+
+| Profilo | Video letti | Fino al | Stato |
+|---|---|---|---|
+| kivenro.flexibility | **574 su 574** (tutti) | ottobre 2022 | finito |
+| _markour_ | 396 su ~1.400 (stima) | aprile 2025 | in pausa |
+| sciaudone.matteo | 35 su ~4.900 (stima) | — | in pausa |
+
+- Kivenro: ho letto tutte le descrizioni. Ho guardato da vicino circa 50 video con esercizi utili. Gli altri sono pose da manga, sfide e calisthenics avanzato: non adatti.
+- Markour: letti gli ultimi 396 video. Guardati 20 su postura e pancia, con la voce trascritta.
+- Sciaudone: quasi solo alimentazione e mente. Messo in pausa (vedi sotto).
+
+## Esercizi nuovi (15)
+
+| Esercizio | A cosa serve | Fonte |
+|---|---|---|
+| Apertura al muro | gobba e spalle chiuse | Kivenro |
+| Schiena giù sulla sedia | tensione tra le scapole | Kivenro |
+| Cane a testa in giù | dietro delle gambe, schiena, spalle | Kivenro |
+| Farfalla da seduto | interno coscia, anche | Kivenro |
+| Piegamento in avanti da seduto | dietro delle gambe | Kivenro |
+| Piegamento in avanti in piedi | dietro delle gambe, schiena | Kivenro |
+| Piccione | glutei e anche | Kivenro |
+| Torsione da sdraiato | schiena bassa | Kivenro |
+| Affondo laterale | interno coscia | Kivenro |
+| Braccio incrociato al petto | spalle | Kivenro |
+| Gomiti spinti al muro | rinforza la schiena alta | Marco Sergi |
+| Pollici indietro | apre il petto, spalle basse | Marco Sergi |
+| Mani intrecciate dietro la schiena | apre il petto | Marco Sergi |
+| Tavolo inverso | schiena, glutei, spalle | Marco Sergi |
+| Rotazione a quattro zampe | mobilità della schiena | Marco Sergi |
+
+## Dove li trovi
+
+- **Programma nuovo «Postura e flessibilità»** (10 minuti).
+- Aggiunti anche ai programmi «Parte alta», «Schiena», «Gambe» (defaticamento).
+- Nel piano di 52 settimane: una variante nuova del giorno «Mobilità e postura» in ogni fase, più defaticamenti nuovi. Ogni giorno resta di 600 secondi.
+
+## Consiglio utile (Marco Sergi)
+
+- La gobba non si risolve solo «aprendo il petto». Serve **rinforzare i muscoli della schiena alta**. Per questo ho messo insieme allungamenti e rinforzo.
+- Negli esercizi per la pancia: schiena bassa appoggiata a terra e **butta fuori l'aria a ogni ripetizione**.
+
+## Cosa NON ho preso
+
+- Pose da manga, spaccate, verticali, leve: troppo avanzate.
+- Allungamenti del collo di lato: l'animazione non sa piegare la testa di lato.
+- Esercizi con un compagno o con la sbarra.
+
+## Nota onesta
+
+- Gli allungamenti migliorano postura ed elasticità. **Non bruciano il grasso della pancia.** Per quello servono i giorni più intensi e l'alimentazione.
+- Nelle animazioni l'«Apertura al muro» è semplificata: il muro è disegnato dietro il gomito. Guarda anche il video originale.

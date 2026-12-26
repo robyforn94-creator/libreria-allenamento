@@ -15,13 +15,13 @@ TEMPI = [(40, 20), (45, 15), (50, 10), (30, 30)]   # settimane 1-4 di ogni blocc
 # Per ogni fase e giorno: varianti (il blocco sceglie a rotazione). w=riscaldamento, m=centrale, c=defaticamento.
 R = dict(
     gambe_w=[['gm', 'sqh', 'cel', 'tal'], ['cw', 'sqh', 'gdx', 'gsx'], ['gm', 'sqh', 'cldx', 'clsx'], ['cw', 'sqh', 'edx', 'esx'], ['cw', 'sqh', 'cal', 'gm']],
-    gambe_c=[['qdx', 'qsx', 'f4dx', 'f4sx'], ['pdx', 'psx', 'f4dx', 'f4sx'], ['qdx', 'qsx', 'cel', 'res'], ['qdx', 'qsx', 'bfe', 'aig']],
-    alto_w=[['cw', 'asc', 'gm', 'psc'], ['cw', 'asc', 'ang', 'cob']],
-    alto_c=[['pedx', 'pesx', 'bam', 'res'], ['pedx', 'pesx', 'cob', 'bam']],
+    gambe_c=[['qdx', 'qsx', 'f4dx', 'f4sx'], ['pdx', 'psx', 'f4dx', 'f4sx'], ['qdx', 'qsx', 'cel', 'res'], ['qdx', 'qsx', 'bfe', 'aig'], ['pic', 'fab', 'pav', 'res']],
+    alto_w=[['cw', 'asc', 'gm', 'psc'], ['cw', 'asc', 'ang', 'cob'], ['cw', 'pol', 'ago', 'asc']],
+    alto_c=[['pedx', 'pesx', 'bam', 'res'], ['pedx', 'pesx', 'cob', 'bam'], ['amu', 'mid', 'bic', 'bam']],
     tutto_w=[['cs', 'asc', 'sqh', 'gm'], ['cw', 'jj', 'sqh', 'asc'], ['cw', 'gg', 'sqh', 'asc']],
     tutto_c=[['cw', 'f4dx', 'f4sx', 'res'], ['cw', 'qdx', 'qsx', 'res']],
     addome_w=[['gm', 'bd', 'asc', 'db'], ['gm', 'cob', 'asc', 'at']],
-    addome_c=[['bam', 'gm', 'gp', 'res'], ['cob', 'bam', 'gp', 'res'], ['aig', 'bam', 'bfe', 'res']],
+    addome_c=[['bam', 'gm', 'gp', 'res'], ['cob', 'bam', 'gp', 'res'], ['aig', 'bam', 'bfe', 'res'], ['tsd', 'sse', 'bam', 'res']],
     cardio_w=[['cw', 'cs', 'sk', 'sqh'], ['cw', 'cs', 'jj', 'sqh'], ['cw', 'gg', 'scm', 'sqh'], ['cw', 'bsg', 'cls', 'sqh'], ['cw', 'gbg', 'cs', 'sqh']],
     cardio_c=[['cw', 'pdx', 'psx', 'res'], ['cw', 'qdx', 'qsx', 'res']],
 )
@@ -30,7 +30,8 @@ M = {
         gambe=[['sq', 'aff', 'pon'], ['sq', 'cqz', 'sqm'], ['aff', 'ssd', 'tal']],
         alto=[['fm', 'at', 'psc'], ['fl', 'at', 'ang'], ['fg', 'sup', 'psc']],
         mob=[['gm', 'cel', 'asc', 'ang', 'cob', 'bd', 'ndx', 'nsx', 'bfe', 'res'],
-             ['gm', 'cl', 'asc', 'ang', 'psc', 'at', 'cel', 'gdx', 'gsx', 'res']],
+             ['gm', 'cl', 'asc', 'ang', 'psc', 'at', 'cel', 'gdx', 'gsx', 'res'],
+             ['gm', 'ago', 'amu', 'gmu', 'mid', 'sse', 'cag', 'pav', 'tsd', 'res']],
         tutto=[['sq', 'fm', 'plk'], ['aff', 'fl', 'mc'], ['gg', 'fl', 'sq']],
         addome=[['plk', 'bd', 'db'], ['db', 'sup', 'sfb'], ['gsd', 'cbi', 'ttg']],
         cardio=[None, ['jj', 'gbg', 'mc'], ['scm', 'cls', 'bsg']],         # None = giorno degli scatti
@@ -39,7 +40,8 @@ M = {
         gambe=[['bdx', 'bsx', 'sq'], ['aff', 'pon', 'sqm'], ['bdx', 'bsx', 'cqz'], ['sq', 'aff', 'tal']],
         alto=[['fl', 'sup', 'at'], ['fl', 'plk', 'ang'], ['fl', 'fp', 'sup'], ['fl', 'at', 'plk']],
         mob=[['gm', 'cl', 'asc', 'ang', 'psc', 'at', 'cel', 'hdx', 'hsx', 'res'],
-             ['gm', 'cel', 'cob', 'asc', 'ang', 'db', 'ndx', 'nsx', 'aig', 'res']],
+             ['gm', 'cel', 'cob', 'asc', 'ang', 'db', 'ndx', 'nsx', 'aig', 'res'],
+             ['ago', 'pol', 'gmu', 'tin', 'amu', 'pag', 'pic', 'fab', 'bic', 'res']],
         tutto=[['bur', 'fl', 'sq'], ['gtp', 'fl', 'mc'], ['sq', 'plk', 'bur'], ['pon', 'fl', 'aff']],
         addome=[['plk', 'pldx', 'plsx'], ['hh', 'db', 'sup'], ['ag', 'pldx', 'plsx'], ['gad', 'cbi', 'tru']],
         cardio=[None, ['jj', 'mc', 'sj'], ['cls', 'bsg', 'gg'], ['ga', 'gbg', 'mc']],
@@ -48,7 +50,8 @@ M = {
         gambe=[['sj', 'bdx', 'bsx'], ['sj', 'aff', 'cqz'], ['bdx', 'bsx', 'sj'], ['ssd', 'sj', 'aff'], ['sj', 'bdx', 'bsx']],
         alto=[['fl', 'plk', 'sup'], ['fl', 'mc', 'at'], ['fl', 'sup', 'psc'], ['fl', 'fp', 'plk'], ['fl', 'sup', 'plk']],
         mob=[['gm', 'cel', 'cob', 'asc', 'ang', 'db', 'ndx', 'nsx', 'gp', 'res'],
-             ['gm', 'cl', 'asc', 'ang', 'psc', 'at', 'cel', 'hdx', 'hsx', 'res']],
+             ['gm', 'cl', 'asc', 'ang', 'psc', 'at', 'cel', 'hdx', 'hsx', 'res'],
+             ['gm', 'ago', 'gmu', 'tin', 'cag', 'afl', 'pic', 'tsd', 'mid', 'res']],
         tutto=[['bur', 'mc', 'sj', 'jj'], ['bur', 'fl', 'sq', 'mc'], ['bur', 'mc', 'sj', 'jj'], ['bur', 'fl', 'aff', 'mc'],
                ['bur', 'mc', 'sj', 'jj']],                  # 4 esercizi = circuito senza defaticamento
         addome=[['plk', 'pldx', 'plsx'], ['hh', 'mc', 'sup'], ['sfb', 'hh', 'plk'], ['tru', 'gtp', 'cbi'], ['gad', 'gsd', 'mc']],
