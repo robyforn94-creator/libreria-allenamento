@@ -202,22 +202,49 @@ def clip(e, out, force):
     p.stdin.close(); p.wait()
 
 
+# Personaggi: uno ogni 5 kg (altezza di riferimento 172 cm). Il primo va in clip/, gli altri in corpi/<kg>/.
+CORPI = [90, 85, 80, 75, 70]
+ALT_RIF = 1.72
+
+
+def cartella_corpo(lib, kg):
+    return os.path.join(lib, 'clip') if kg == CORPI[0] else os.path.join(lib, 'corpi', str(kg))
+
+
+def md5(p):
+    return hashlib.md5(open(p, 'rb').read()).hexdigest()
+
+
 def main(lib, only_new=False):
-    os.makedirs(os.path.join(lib, 'clip'), exist_ok=True)
+    V.STILE = 'persona'
+    for kg in CORPI:
+        os.makedirs(cartella_corpo(lib, kg), exist_ok=True)
     old = {}
     pj = os.path.join(lib, 'library.json')
     if os.path.exists(pj):
         old = json.load(open(pj))
     es = []
     pair = {a: b for a, b in COPPIE} | {b: a for a, b in COPPIE}
+    hc = {}
+    for kg in CORPI[::-1]:
+        V.BMI = kg / ALT_RIF ** 2
+        d = cartella_corpo(lib, kg)
+        for k, e in V.EX.items():
+            clip(e, os.path.join(d, k), not only_new)
+        if kg != CORPI[0]:
+            hc[str(kg)] = {k: md5(os.path.join(d, k + '.mp4')) for k in V.EX}
+        rit = dict(k='rit', kf=[(0, V.P(a=(0, 14), f=(6, 14))), (1, V.P(a=(0, 14), f=(6, 14)))], T=1, view=35, anchor='pel',
+                   lev=None, props=(), lift=0.0, gj=None, mat=False, roll=0)
+        os.makedirs(os.path.join(lib, 'ritratti'), exist_ok=True)
+        V.render_loop(rit, size=(360, 480), floor=455, base=300)[0].save(os.path.join(lib, 'ritratti', '%d.png' % kg), optimize=True)
+        print('corpo', kg, 'kg pronto', flush=True)
+    corpi = dict(livelli=CORPI, base=CORPI[0], altezza_rif=int(ALT_RIF * 100), cartella='corpi/{kg}/', hash=hc)
     for k, e in V.EX.items():
         z, t, f, dt = META[k]
-        clip(e, os.path.join(lib, 'clip', k), not only_new)
         es.append(dict(id=k, nome=e['name'], voce=e['tts'], spiegazione=e['cue'], zone=z, tipo=t, fonte=fonte(f),
                        clip='clip/%s.mp4' % k, anteprima='clip/%s.jpg' % k, ciclo=round(e['T'], 2),
                        altro_lato=pair.get(k, ''), aggiunto=dt,
                        hash=hashlib.md5(open(os.path.join(lib, 'clip', k + '.mp4'), 'rb').read()).hexdigest()))
-        print(k, flush=True)
     piano = dict(formato=2, settimane=PI.anno(),
                  fasi=[dict(nome=n, da=(a - 1) * 4 + 1, a=z * 4) for a, z, n in PI.FASI])
     focus = []
@@ -229,9 +256,9 @@ def main(lib, only_new=False):
         focus.append(g)
     ids = sorted(e['id'] for e in es)
     ver = old.get('versione', 0)
-    if [(x['id'], x.get('hash'), x.get('spiegazione')) for x in old.get('esercizi', [])] != [(x['id'], x['hash'], x['spiegazione']) for x in es] or old.get('focus') != focus or old.get('piano') != piano:
+    if [(x['id'], x.get('hash'), x.get('spiegazione')) for x in old.get('esercizi', [])] != [(x['id'], x['hash'], x['spiegazione']) for x in es] or old.get('focus') != focus or old.get('piano') != piano or old.get('corpi') != corpi:
         ver += 1
-    lib_json = dict(versione=ver, aggiornata=datetime.date.today().isoformat(), esercizi=es, piano=piano, focus=focus,
+    lib_json = dict(versione=ver, aggiornata=datetime.date.today().isoformat(), esercizi=es, piano=piano, focus=focus, corpi=corpi,
                     url_base='https://raw.githubusercontent.com/robyforn94-creator/libreria-allenamento/main/')
     if old and ver == old.get('versione'):
         lib_json['aggiornata'] = old.get('aggiornata')

@@ -929,6 +929,9 @@ def draw_fig2(d, J, ct, st, s, ox, floor, e):
         cap(J['pel'] + tv * .06 + fw * .03 * g, bc - tv * .04, .1 * fT, .1 * (1 + .3 * g), PC['shirt'])
     seg('ch', near + 'sh', .07 * fA, .06 * fA, PC['shirt'])
     seg('ch', 'nk', .045 * (1 + .35 * g), .042 * (1 + .35 * g), PC['skin'], .4, 1.25)
+    if any(p[0] == 'towel' for p in e['props']):
+        G[0] = dep('rwr', 'lwr') + 0.01
+        seg('rwr', 'lwr', .028, .028, C['towel'])
     G[0] = pr(J['head'])[1] + 0.003
     items.append((G[0], 10 ** 6, None, None, .108 * K, 0, 'head'))
     hd_ = pr(J['head'])[1]
