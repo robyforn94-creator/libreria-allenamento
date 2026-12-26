@@ -858,6 +858,12 @@ def draw_fig(d, J, ct, st, s, ox, floor, e):
 
 # ---------------- persona disegnata (stile più realistico) ----------------
 STILE = os.environ.get('STILE', 'omino')
+BMI = float(os.environ.get('BMI', '22'))   # indice di massa corporea: peso / altezza²
+
+
+def grasso(bmi):
+    """0 = corpo snello (BMI 22), 1 = robusto (BMI 30), fino a 1,5."""
+    return max(0.0, min(1.5, (bmi - 22) / 8))
 PC = dict(skin=(236, 188, 156), skin2=(206, 156, 124), hair=(58, 42, 34),
           shirt=(0, 137, 123), shirt2=(0, 104, 94), shorts=(38, 50, 78), shorts2=(28, 36, 58),
           shoe=(245, 246, 248), shoe2=(205, 208, 214), sole=(90, 96, 108), eye=(40, 30, 28), lip=(196, 120, 110))
@@ -867,6 +873,10 @@ def draw_fig2(d, J, ct, st, s, ox, floor, e):
     def pr(v):
         return np.array([(ox + (v[0] * ct - v[2] * st) * s) * SS, (floor - v[1] * s) * SS]), v[0] * st + v[2] * ct
     K = s * SS
+    g = grasso(BMI)
+    fL, fA, fT = 1 + 0.30 * g, 1 + 0.28 * g, 1 + 0.32 * g   # gambe, braccia, busto
+    tv = J['ch'] - J['pel']; tv = tv / max(1e-6, np.linalg.norm(tv))
+    fw = np.array([tv[1], -tv[0], 0.0])                       # davanti alla pancia
     items = []
     G = [0.0]   # profondità del gruppo (una parte del corpo si disegna tutta insieme)
     n_ = [0]
@@ -889,30 +899,36 @@ def draw_fig2(d, J, ct, st, s, ox, floor, e):
         sk, sh_, so = (PC['skin'], PC['shirt'], PC['shorts']) if n else (PC['skin2'], PC['shirt2'], PC['shorts2'])
         sw_ = PC['shoe'] if n else PC['shoe2']
         G[0] = dep(sd + 'hip', sd + 'kn', sd + 'an')
-        seg(sd + 'kn', sd + 'an', .052, .062, sk, 0, .3)
-        seg(sd + 'kn', sd + 'an', .062, .036, sk, .3, 1)
-        seg(sd + 'hip', sd + 'kn', .080, .054, sk)
-        seg(sd + 'hip', sd + 'kn', .084, .066, so, 0, .45)
+        seg(sd + 'kn', sd + 'an', .052 * fL, .062 * fL, sk, 0, .3)
+        seg(sd + 'kn', sd + 'an', .062 * fL, .036 * (1 + .15 * g), sk, .3, 1)
+        seg(sd + 'hip', sd + 'kn', .080 * fL, .054 * fL, sk)
+        seg(sd + 'hip', sd + 'kn', .084 * fL, .066 * fL, so, 0, .45)
         an, to = J[sd + 'an'], J[sd + 'to']
         heel = an - (to - an) * 0.22; dn = np.array([0, -0.028, 0])
         cap(heel + dn, to + dn, .022, .02, PC['sole'])
         cap(heel, to, .046, .036, sw_)
         G[0] = dep(sd + 'sh', sd + 'el', sd + 'wr') + (0.002 if n else -0.002)
-        seg(sd + 'el', sd + 'wr', .040, .030, sk)
+        seg(sd + 'el', sd + 'wr', .040 * fA, .030 * (1 + .1 * g), sk)
         w = J[sd + 'wr']; u = w - J[sd + 'el']; hand = w + u / max(1e-6, np.linalg.norm(u)) * 0.05
         cap(w, hand, .034, .03, sk)
-        seg(sd + 'sh', sd + 'el', .053, .040, sk)
-        seg(sd + 'sh', sd + 'el', .066, .056, sh_, 0, .42)
+        seg(sd + 'sh', sd + 'el', .053 * fA, .040 * fA, sk)
+        seg(sd + 'sh', sd + 'el', .066 * fA, .056 * fA, sh_, 0, .42)
     G[0] = dep('pel', 'mid', 'ch')
-    seg('rhip', 'lhip', .095, .095, PC['shorts'])
-    cap(J['pel'] + (J['mid'] - J['pel']) * -0.1, J['mid'], .108, .1, PC['shorts'])
+    seg('rhip', 'lhip', .095 * fT, .095 * fT, PC['shorts'])
+    cap(J['pel'] + (J['mid'] - J['pel']) * -0.1, J['mid'], .108 * fT, .1 * fT, PC['shorts'])
+    if g > 0:   # glutei un po' più pieni
+        cap(J['pel'] - fw * .04 * g, J['pel'] - fw * .04 * g + tv * .05, .1 * fT, .09 * fT, PC['shorts'])
     for sd in ('r', 'l'):
         if sd != near:
-            seg('ch', sd + 'sh', .07, .06, PC['shirt2'])
-    seg('pel', 'mid', .104, .102, PC['shirt'], .35, 1)
-    seg('mid', 'ch', .102, .125, PC['shirt'])
-    seg('ch', near + 'sh', .07, .06, PC['shirt'])
-    seg('ch', 'nk', .045, .042, PC['skin'], .4, 1.25)
+            seg('ch', sd + 'sh', .07 * fA, .06 * fA, PC['shirt2'])
+    seg('pel', 'mid', .104 * fT, .102 * fT, PC['shirt'], .35, 1)
+    seg('mid', 'ch', .102 * fT, .125 * (1 + .2 * g), PC['shirt'])
+    if g > 0:   # pancia: sporge in avanti, più in basso del petto
+        bc = J['pel'] + (J['mid'] - J['pel']) * 0.8 + fw * 0.085 * g
+        cap(bc - tv * .05, bc + tv * .08, .095 * (1 + .3 * g), .085 * (1 + .3 * g), PC['shirt'])
+        cap(J['pel'] + tv * .06 + fw * .03 * g, bc - tv * .04, .1 * fT, .1 * (1 + .3 * g), PC['shirt'])
+    seg('ch', near + 'sh', .07 * fA, .06 * fA, PC['shirt'])
+    seg('ch', 'nk', .045 * (1 + .35 * g), .042 * (1 + .35 * g), PC['skin'], .4, 1.25)
     G[0] = pr(J['head'])[1] + 0.003
     items.append((G[0], 10 ** 6, None, None, .108 * K, 0, 'head'))
     hd_ = pr(J['head'])[1]
@@ -929,6 +945,9 @@ def draw_fig2(d, J, ct, st, s, ox, floor, e):
             d.ellipse([hh[0] - r * 1.04, hh[1] - r * 1.04, hh[0] + r * 1.04, hh[1] + r * 1.04], fill=PC['hair'])
             f = P2(hc + fv * 0.01 - upv * 0.008)
             d.ellipse([f[0] - r * .93, f[1] - r * .93, f[0] + r * .93, f[1] + r * .93], fill=PC['skin'])
+            if g > 0:   # guance e mento più pieni
+                ch_ = P2(hc + fv * 0.035 - upv * 0.055); cr = r * (.5 + .12 * g)
+                d.ellipse([ch_[0] - cr, ch_[1] - cr * .8, ch_[0] + cr, ch_[1] + cr * .8], fill=PC['skin'])
             fr = P2(hc + upv * 0.07 + fv * 0.025)
             d.ellipse([fr[0] - r * .55, fr[1] - r * .3, fr[0] + r * .55, fr[1] + r * .3], fill=PC['hair'])
             zs = 1 if pr(hc + side * 0.1)[1] > pr(hc - side * 0.1)[1] else -1
