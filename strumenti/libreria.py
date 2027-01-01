@@ -233,13 +233,34 @@ def clip(e, out, force):
     p.stdin.close(); p.wait()
 
 
-# Personaggi: uno ogni 5 kg (altezza di riferimento 172 cm). Il primo va in clip/, gli altri in corpi/<kg>/.
-CORPI = [90, 85, 80, 75, 70]
+# Personaggi: uno ogni 5 kg.
+# Uomo: altezza di riferimento 172 cm; il primo va in clip/, gli altri in corpi/<kg>/.
+# Donna: altezza di riferimento 165 cm; tutti in donna/<kg>/ (l'app li scarica quando serve).
+CORPI = [90, 85, 80, 75, 70, 65, 60]
 ALT_RIF = 1.72
+CORPI_D = [70, 65, 60, 55, 50]
+ALT_RIF_D = 1.65
+SPALLE = dict(uomo=(0.17, 0.09), donna=(0.15, 0.1))   # mezza larghezza di spalle e fianchi
 
 
-def cartella_corpo(lib, kg):
+def cartella_corpo(lib, kg, sesso='uomo'):
+    if sesso == 'donna':
+        return os.path.join(lib, 'donna', str(kg))
     return os.path.join(lib, 'clip') if kg == CORPI[0] else os.path.join(lib, 'corpi', str(kg))
+
+
+def imposta(sesso, kg):
+    V.SESSO = sesso
+    V.BMI = kg / (ALT_RIF_D if sesso == 'donna' else ALT_RIF) ** 2
+    V.SHW, V.HPW = SPALLE[sesso]
+
+
+def ritratto(lib, sesso, kg):
+    rit = dict(k='rit', kf=[(0, V.P(a=(0, 14), f=(6, 14))), (1, V.P(a=(0, 14), f=(6, 14)))], T=1, view=35, anchor='pel',
+               lev=None, props=(), lift=0.0, gj=None, mat=False, roll=0)
+    d = os.path.join(lib, 'ritratti', *(['donna'] if sesso == 'donna' else []))
+    os.makedirs(d, exist_ok=True)
+    V.render_loop(rit, size=(360, 480), floor=455, base=300)[0].save(os.path.join(d, '%d.png' % kg), optimize=True)
 
 
 def md5(p):
@@ -251,8 +272,9 @@ RIFAI = set(filter(None, os.environ.get('RIFAI', '').split(',')))
 
 def main(lib, only_new=False):
     V.STILE = 'persona'
-    for kg in CORPI:
-        os.makedirs(cartella_corpo(lib, kg), exist_ok=True)
+    for sx, lv in (('uomo', CORPI), ('donna', CORPI_D)):
+        for kg in lv:
+            os.makedirs(cartella_corpo(lib, kg, sx), exist_ok=True)
     old = {}
     pj = os.path.join(lib, 'library.json')
     if os.path.exists(pj):
@@ -260,19 +282,24 @@ def main(lib, only_new=False):
     es = []
     pair = {a: b for a, b in COPPIE} | {b: a for a, b in COPPIE}
     hc = {}
-    for kg in CORPI[::-1]:
-        V.BMI = kg / ALT_RIF ** 2
-        d = cartella_corpo(lib, kg)
-        for k, e in V.EX.items():
-            clip(e, os.path.join(d, k), not only_new or k in RIFAI)
-        if kg != CORPI[0]:
-            hc[str(kg)] = {k: md5(os.path.join(d, k + '.mp4')) for k in V.EX}
-        rit = dict(k='rit', kf=[(0, V.P(a=(0, 14), f=(6, 14))), (1, V.P(a=(0, 14), f=(6, 14)))], T=1, view=35, anchor='pel',
-                   lev=None, props=(), lift=0.0, gj=None, mat=False, roll=0)
-        os.makedirs(os.path.join(lib, 'ritratti'), exist_ok=True)
-        V.render_loop(rit, size=(360, 480), floor=455, base=300)[0].save(os.path.join(lib, 'ritratti', '%d.png' % kg), optimize=True)
-        print('corpo', kg, 'kg pronto', flush=True)
-    corpi = dict(livelli=CORPI, base=CORPI[0], altezza_rif=int(ALT_RIF * 100), cartella='corpi/{kg}/', hash=hc)
+    hcd = {}
+    for sx, lv in (('donna', CORPI_D), ('uomo', CORPI)):
+        for kg in lv[::-1]:
+            imposta(sx, kg)
+            d = cartella_corpo(lib, kg, sx)
+            for k, e in V.EX.items():
+                clip(e, os.path.join(d, k), not only_new or k in RIFAI)
+            if sx == 'donna':
+                hcd[str(kg)] = {k: md5(os.path.join(d, k + '.mp4')) for k in V.EX}
+            elif kg != CORPI[0]:
+                hc[str(kg)] = {k: md5(os.path.join(d, k + '.mp4')) for k in V.EX}
+            ritratto(lib, sx, kg)
+            print('corpo', sx, kg, 'kg pronto', flush=True)
+    imposta('uomo', CORPI[0])
+    corpi = dict(livelli=CORPI, base=CORPI[0], altezza_rif=int(ALT_RIF * 100), cartella='corpi/{kg}/', hash=hc,
+                 ritratti='ritratti/{kg}.png')
+    corpi_d = dict(livelli=CORPI_D, base=0, altezza_rif=int(ALT_RIF_D * 100), cartella='donna/{kg}/', hash=hcd,
+                   ritratti='ritratti/donna/{kg}.png')
     for k, e in V.EX.items():
         z, t, f, dt = META[k]
         es.append(dict(id=k, nome=e['name'], voce=e['tts'], spiegazione=e['cue'], zone=z, tipo=t, fonte=fonte(f),
@@ -296,9 +323,9 @@ def main(lib, only_new=False):
         focus.append(g)
     ids = sorted(e['id'] for e in es)
     ver = old.get('versione', 0)
-    if [(x['id'], x.get('hash'), x.get('spiegazione')) for x in old.get('esercizi', [])] != [(x['id'], x['hash'], x['spiegazione']) for x in es] or old.get('focus') != focus or old.get('piano') != piano or old.get('corpi') != corpi:
+    if [(x['id'], x.get('hash'), x.get('spiegazione')) for x in old.get('esercizi', [])] != [(x['id'], x['hash'], x['spiegazione']) for x in es] or old.get('focus') != focus or old.get('piano') != piano or old.get('corpi') != corpi or old.get('corpi_donna') != corpi_d:
         ver += 1
-    lib_json = dict(versione=ver, aggiornata=datetime.date.today().isoformat(), esercizi=es, piano=piano, focus=focus, corpi=corpi,
+    lib_json = dict(versione=ver, aggiornata=datetime.date.today().isoformat(), esercizi=es, piano=piano, focus=focus, corpi=corpi, corpi_donna=corpi_d,
                     url_base='https://raw.githubusercontent.com/robyforn94-creator/libreria-allenamento/main/')
     if old and ver == old.get('versione'):
         lib_json['aggiornata'] = old.get('aggiornata')
