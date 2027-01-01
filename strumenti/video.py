@@ -730,6 +730,105 @@ ex('sqp', 'Squat profondo tenendo la sedia', 'Squat profondo tenendo la sedia',
    [(0, SQP1), (3, SQP2), (6, SQP1)], anchor='ran', gj=LG, props=(('chair', 'rwr', 0.03, 0),))
 
 
+# dal profilo kaliworkouten (39 video, letti tutti il 1° gennaio 2027)
+HT1 = P(tl=-58, tu=-64, hd=-50, t=(128, 6), s=(0, 6), ft=90, a=(60, 30), f=(120, 20))
+HT2 = P(tl=-90, tu=-90, hd=-72, t=(90, 6), s=(0, 6), ft=90, a=(60, 30), f=(120, 20))
+ex('hts', 'Ponte con le spalle sul divano', 'Ponte con le spalle sul divano',
+   'Schiena alta appoggiata al bordo del divano, piedi a terra, ginocchia piegate. Stringi i glutei e spingi il bacino in su finché il corpo è dritto dalle spalle alle ginocchia. Tieni 2 secondi e scendi piano.', 0,
+   [(0, HT1), (1.2, HT2), (2.4, HT2), (3.6, HT1)], anchor='ran', gj=LG, props=(('chair', 'ch', -0.1, 0),))
+FD1 = P(tl=90, tu=90, hd=92, t=(-90, 4), s=(-90, 4), ft=0, a=(0, 4), f=(0, -6))
+FD2 = P(tl=90, tu=90, hd=93, t=(-90, 4), s=(-90, 4), ft=0, a=(-55, 8), f=(38, -4))
+ex('fdi', 'Flessioni a diamante', 'Flessioni a diamante',
+   'Come una flessione, ma con le mani vicine sotto il petto, pollici e indici che si toccano. Gomiti indietro, vicino al corpo, non in fuori. Scendi piano. Più facile: mani su un gradino o sulle ginocchia.', 0,
+   [(0, FD1), (1.2, FD2), (1.5, FD2), (2.7, FD1)], lev=('wr', 'to'), anchor='rto', mat=True)
+BR0 = P(tl=98, tu=98, hd=110, t=(10, 6), s=(-55, 6), ft=20, a=(0, 10), f=(0, 10))
+BR1 = P(tl=98, tu=98, hd=110, rt=(4, 6), rs=(-58, 6), rft=20, lt=(32, 6), ls=(-40, 6), lft=20, ra=(18, 10), rf=(18, 10), la=(-8, 10), lf=(-8, 10))
+ex('ors', 'Camminata dell’orso', 'Camminata dell’orso',
+   'Mani e piedi a terra, ginocchia piegate sollevate da terra di un palmo, schiena piatta. Cammina avanti e indietro a piccoli passi: mano e piede opposti insieme. Pancia stretta, bacino basso.', 0,
+   [(0, BR0), (0.6, BR1), (1.2, BR0), (1.8, M(BR1)), (2.4, BR0)], lev=('wr', 'to'), mat=True, gj=('rwr', 'lwr', 'rto', 'lto'))
+VA1 = P(tl=-90, tu=-90, hd=-86, a=(265, 10), f=(265, 10), t=(94, 4), s=(94, 4), ft=175)
+VA2 = P(tl=-42, tu=-34, hd=-22, a=(62, 10), f=(62, 10), t=(150, 4), s=(62, 4), ft=130)
+ex('val', 'Chiudi la valigia', 'Chiudi la valigia',
+   'Sdraiato, braccia tese sopra la testa, gambe tese appena sollevate. Chiuditi: porta insieme il busto in su e le ginocchia al petto, braccia verso i piedi. Riapriti piano senza toccare terra. Più facile: piedi a terra tra una ripetizione e l’altra.', 0,
+   [(0, VA1), (1.1, VA2), (1.4, VA2), (2.6, VA1)], mat=True, gj=('pel',))
+TW0 = P(tl=-90, tu=-90, hd=-88, a=(90, 86), f=(90, 86), t=(176, 4), s=(176, 4), ft=200)
+TW1 = P(tl=-90, tu=-90, hd=-88, a=(90, 86), f=(90, 86), rt=(168, 46), rs=(168, 46), rft=200, lt=(168, -38), ls=(168, -38), lft=200)
+ex('trg', 'Tergicristallo', 'Tergicristallo',
+   'Sdraiato, braccia aperte a terra, gambe in alto verso il soffitto. Porta piano le gambe da un lato e poi dall’altro, come un tergicristallo. Spalle sempre a terra. Più facile: ginocchia piegate.', 0,
+   [(0, TW0), (1.4, TW1), (2.8, TW0), (4.2, M(TW1)), (5.6, TW0)], view=70, mat=True, gj=('pel', 'mid', 'ch'))
+TC1 = P(tl=-90, tu=-88, hd=-80, a=(176, 8), f=(176, 8), t=(178, 4), s=(178, 4), ft=200)
+TC2 = P(tl=-90, tu=-56, hd=-42, a=(162, 8), f=(162, 8), t=(178, 4), s=(178, 4), ft=200)
+ex('tcp', 'Tocca le punte', 'Tocca le punte',
+   'Sdraiato, gambe dritte verso il soffitto, braccia in alto. Butta fuori l’aria con forza e stacca le spalle per toccare le punte dei piedi. Scendi piano. Più facile: ginocchia un po’ piegate.', 0,
+   [(0, TC1), (1, TC2), (1.4, TC2), (2.4, TC1)], mat=True, gj=('pel',))
+ex('cfdx', 'Crunch sul fianco, destra', 'Crunch sul fianco, lato destro',
+   'Sdraiato sul fianco sinistro, braccio di sotto avanti a terra, mano destra dietro la testa. Bacino fermo: porta gomito e ginocchio destro uno verso l’altro e stringi il fianco. Lento.', 0,
+   [(0, CLS1), (1, CLS2), (1.4, CLS2), (2.4, CLS1)], view=-60, roll=-90, mat=True)
+ex('cfsx', 'Crunch sul fianco, sinistra', 'Crunch sul fianco, lato sinistro',
+   'Sdraiato sul fianco destro, braccio di sotto avanti a terra, mano sinistra dietro la testa. Bacino fermo: porta gomito e ginocchio sinistro uno verso l’altro e stringi il fianco. Lento.', 0,
+   [(0, CLS1), (1, M(CLS2)), (1.4, M(CLS2)), (2.4, CLS1)], view=60, roll=90, mat=True)
+SL1 = P(tl=-90, tu=-90, hd=-86, a=(268, 34), f=(268, 34), t=(92, 24), s=(92, 24), ft=175)
+SL2 = P(tl=-48, tu=-38, hd=-26, a=(118, 6), f=(118, 6), t=(138, 5), s=(138, 5), ft=170)
+ex('stl', 'Stella che si chiude', 'Stella che si chiude',
+   'Sdraiato a stella, braccia e gambe aperte. Chiuditi: alza insieme busto e gambe tese e porta le mani verso i piedi, in alto. Torna giù piano. Più facile: ginocchia piegate.', 0,
+   [(0, SL1), (1.1, SL2), (1.4, SL2), (2.6, SL1)], view=35, mat=True, gj=('pel',))
+
+# dal profilo raffcaria.coach (884 post, letti tutti il 1° gennaio 2027)
+CM0 = P(tl=42, tu=44, hd=34, rt=(-6, 4), rs=(-176, 4), rft=-120, lt=(82, 4), ls=(0, 4), lft=90, a=(50, 10), f=(70, 10))
+CM1 = P(tl=0, tu=-2, hd=0, rt=(-16, 4), rs=(-178, 4), rft=-120, lt=(92, 4), ls=(0, 4), lft=90, a=(20, 10), f=(60, 10))
+ex('cmdx', 'Allungamento davanti all’anca al divano, destra', 'Allungamento davanti all’anca, destra',
+   'Ginocchio destro a terra vicino al divano o al muro, collo del piede destro appoggiato in alto dietro di te. Piede sinistro avanti. Parti con le mani a terra, poi alza piano il busto e stringi i glutei. Senti tirare davanti alla coscia destra. Tieni e respira.', 0,
+   [(0, CM0), (3, CM1), (7, CM1), (9, CM0)], mat=True, gj=('rkn', 'lan', 'lto'))
+ex('cmsx', 'Allungamento davanti all’anca al divano, sinistra', 'Allungamento davanti all’anca, sinistra',
+   'Ginocchio sinistro a terra vicino al divano o al muro, collo del piede sinistro appoggiato in alto dietro di te. Piede destro avanti. Parti con le mani a terra, poi alza piano il busto e stringi i glutei. Senti tirare davanti alla coscia sinistra. Tieni e respira.', 0,
+   [(0, M(CM0)), (3, M(CM1)), (7, M(CM1)), (9, M(CM0))], mat=True, gj=('lkn', 'ran', 'rto'))
+RA0 = P(tl=90, tu=90, hd=100, t=(0, 42), s=(-90, 14), ft=-90, a=(0, 10), f=(0, 10))
+RA1 = P(tl=72, tu=78, hd=92, t=(58, 42), s=(-90, 14), ft=-90, a=(38, 10), f=(38, 10))
+ex('rana', 'Rana', 'La rana',
+   'A quattro zampe, ginocchia molto larghe, piedi in fuori. Porta piano il bacino indietro verso i talloni, poi torna avanti. Schiena lunga, senti tirare nell’interno coscia. Lento, col respiro.', 0,
+   [(0, RA0), (2.5, RA1), (4.5, RA1), (7, RA0)], view=80, lev=('wr', 'kn'), anchor='rkn', mat=True)
+AD0 = P(tl=0, tu=0, hd=0, rt=(0, 3), rs=(0, 3), rft=90, lt=(80, -14), ls=(-5, -14), lft=60, ra=(178, 12), rf=(178, 12), la=(30, 14), lf=(70, 14))
+AD1 = P(tl=0, tu=0, hd=0, rt=(0, -26), rs=(0, -26), rft=90, lt=(80, -14), ls=(-5, -14), lft=60, ra=(178, 12), rf=(178, 12), la=(30, 14), lf=(70, 14))
+ex('addx', 'Adduttori sul fianco, destra', 'Adduttori sul fianco, gamba destra',
+   'Sdraiato sul fianco destro, testa sul braccio. Piede sinistro appoggiato a terra davanti al ginocchio destro. Gamba destra tesa: alzala di un palmo, tieni 2 secondi, scendi piano. Lavora l’interno coscia.', 0,
+   [(0, AD0), (1, AD1), (2, AD1), (3, AD0)], view=60, roll=90, mat=True)
+ex('adsx', 'Adduttori sul fianco, sinistra', 'Adduttori sul fianco, gamba sinistra',
+   'Sdraiato sul fianco sinistro, testa sul braccio. Piede destro appoggiato a terra davanti al ginocchio sinistro. Gamba sinistra tesa: alzala di un palmo, tieni 2 secondi, scendi piano. Lavora l’interno coscia.', 0,
+   [(0, M(AD0)), (1, M(AD1)), (2, M(AD1)), (3, M(AD0))], view=-60, roll=-90, mat=True)
+BU1 = P(tl=150, tu=158, hd=170, t=(-10, 4), s=(-4, 4), ft=90, a=(150, 8), f=(150, 8), ra=(12, 8), rf=(12, 8), la=(12, 8), lf=(12, 8))
+ex('bru', 'Il bruco', 'Il bruco',
+   'In piedi, piegati e appoggia le mani a terra (ginocchia piegate se serve). Cammina con le mani in avanti fino alla posizione del plank. Poi torna indietro con le mani e risali in piedi. Pancia stretta.', 0,
+   [(0, BU1), (1.2, CG1), (2.4, PLK), (3.4, PLK), (4.6, CG1), (5.8, BU1)], lev=('wr', 'to'), mat=True, gj=('rwr', 'lwr', 'rto', 'lto'))
+GW0 = P(a=(82, 14), f=(82, 14))
+GW1 = P(a=(82, 14), f=(82, 14), rt=(112, 4), rs=(12, 4), rft=70)
+ex('gwdx', 'Ginocchio su al muro, destra', 'Ginocchio su al muro, destra',
+   'In piedi davanti al muro, mani appoggiate. Alza il ginocchio destro più in alto del bacino e tienilo su 3 secondi, senza piegare la schiena. Scendi piano. Rinforza i muscoli davanti all’anca.', 0,
+   [(0, GW0), (0.8, GW1), (3.8, GW1), (4.6, GW0)], anchor='lan', gj=('lan', 'lto'))
+ex('gwsx', 'Ginocchio su al muro, sinistra', 'Ginocchio su al muro, sinistra',
+   'In piedi davanti al muro, mani appoggiate. Alza il ginocchio sinistro più in alto del bacino e tienilo su 3 secondi, senza piegare la schiena. Scendi piano. Rinforza i muscoli davanti all’anca.', 0,
+   [(0, M(GW0)), (0.8, M(GW1)), (3.8, M(GW1)), (4.6, M(GW0))], anchor='ran', gj=('ran', 'rto'))
+CV0 = P(rt=(88, 4), rs=(0, 4), rft=90, lt=(-5, 4), ls=(-90, 4), lft=-90, a=(48, 10), f=(72, 10))
+CV1 = P(tl=10, tu=12, hd=6, rt=(66, 4), rs=(-32, 4), rft=90, lt=(-14, 4), ls=(-90, 4), lft=-90, a=(55, 10), f=(80, 10))
+ex('cvdx', 'Caviglia in ginocchio, destra', 'Caviglia in ginocchio, destra',
+   'Ginocchio sinistro a terra, piede destro avanti. Porta piano il ginocchio destro in avanti oltre le dita, tallone sempre a terra. Torna indietro. Lento.', 0,
+   [(0, CV0), (2, CV1), (4, CV1), (6, CV0)], mat=True, gj=('lkn', 'lto', 'ran', 'rto'))
+ex('cvsx', 'Caviglia in ginocchio, sinistra', 'Caviglia in ginocchio, sinistra',
+   'Ginocchio destro a terra, piede sinistro avanti. Porta piano il ginocchio sinistro in avanti oltre le dita, tallone sempre a terra. Torna indietro. Lento.', 0,
+   [(0, M(CV0)), (2, M(CV1)), (4, M(CV1)), (6, M(CV0))], mat=True, gj=('rkn', 'rto', 'lan', 'lto'))
+VU0 = P(**KNE, a=(86, 10), f=(86, 10))
+VU1 = P(**KNE, tl=-2, tu=-6, hd=-2, a=(88, 10), f=(88, 10))
+ex('vuo', 'Pancia in dentro', 'Pancia in dentro',
+   'In ginocchio, braccia avanti. Butta fuori tutta l’aria e tira l’ombelico verso la schiena, come per chiudere un bottone stretto. Tieni 10 secondi respirando piano col petto, poi rilascia.', 0,
+   [(0, VU0), (2, VU1), (8, VU1), (10, VU0)], mat=True, gj=('rkn', 'lkn', 'rto', 'lto'))
+AQ0 = P(tl=90, tu=90, hd=100, lt=(0, 6), ls=(-90, 6), lft=-90, rt=(0, 72), rs=(0, 72), rft=0, a=(0, 10), f=(0, 10))
+AQ1 = P(tl=74, tu=80, hd=94, lt=(55, 6), ls=(-90, 6), lft=-90, rt=(30, 66), rs=(30, 66), rft=0, a=(36, 10), f=(36, 10))
+ex('aqdx', 'Interno coscia a quattro zampe, destra', 'Interno coscia a quattro zampe, destra',
+   'A quattro zampe. Allunga la gamba destra tesa di lato, piede a terra. Porta piano il bacino indietro verso il tallone sinistro, schiena lunga. Senti tirare l’interno della coscia destra. Torna avanti. Lento.', 0,
+   [(0, AQ0), (2.5, AQ1), (4.5, AQ1), (7, AQ0)], view=80, lev=('wr', 'kn'), anchor='lkn', mat=True)
+ex('aqsx', 'Interno coscia a quattro zampe, sinistra', 'Interno coscia a quattro zampe, sinistra',
+   'A quattro zampe. Allunga la gamba sinistra tesa di lato, piede a terra. Porta piano il bacino indietro verso il tallone destro, schiena lunga. Senti tirare l’interno della coscia sinistra. Torna avanti. Lento.', 0,
+   [(0, M(AQ0)), (2.5, M(AQ1)), (4.5, M(AQ1)), (7, M(AQ0))], view=-80, lev=('wr', 'kn'), anchor='rkn', mat=True)
+
 # Esercizi di postura e "sblocco": si fanno come lo stretching, lenti, fermandosi in ogni posizione.
 def tenuta(kf, tieni=2.5, lento=1.4):
     out, t = [], 0.0
@@ -743,7 +842,7 @@ def tenuta(kf, tieni=2.5, lento=1.4):
     return out
 
 
-LENTI = ['gm', 'asc', 'ang', 'cel', 'cob', 'ndx', 'nsx', 'pol', 'ago', 'cnc', 'cl', 'mnt', 'gmu', 'rbt', 'smr']
+LENTI = ['cmdx', 'cmsx', 'rana', 'cvdx', 'cvsx', 'aqdx', 'aqsx', 'gm', 'asc', 'ang', 'cel', 'cob', 'ndx', 'nsx', 'pol', 'ago', 'cnc', 'cl', 'mnt', 'gmu', 'rbt', 'smr']
 for _k in LENTI:
     EX[_k]['kf'] = tenuta(EX[_k]['kf']); EX[_k]['T'] = EX[_k]['kf'][-1][0]
     if 'ieni ' not in EX[_k]['cue']:

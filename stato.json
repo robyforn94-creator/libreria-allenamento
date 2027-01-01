@@ -170,15 +170,35 @@
   },
   "kaliworkouten": {
    "controllato": "2027-01-01",
-   "lettura_completa": false,
+   "lettura_completa": true,
    "post_letti": 39,
-   "nota": "Lette tutte le 39 descrizioni. Video da guardare."
+   "post_fino_al": "2026-11-25",
+   "video_usati": [
+    "DhaonVesNl4",
+    "DhZZ10JRDSC",
+    "DhYELsFx-hE",
+    "DhD0F-mxHen",
+    "DgWHvdfRQkO",
+    "Dg0yV2bRalA"
+   ],
+   "nota": "Letti tutti i 39 post, voce trascritta di tutti. Metà è palestra. 8 esercizi nuovi."
   },
   "raffcaria.coach": {
    "controllato": "2027-01-01",
-   "lettura_completa": false,
-   "post_letti": 48,
-   "nota": "Lettura in corso: 884 post in tutto."
+   "lettura_completa": true,
+   "post_letti": 884,
+   "post_fino_al": "2023-11-28",
+   "video_usati": [
+    "DV5ZpnoiDvx",
+    "DOQHI1WiM1R",
+    "DD5FsE7omUc",
+    "C9nQU4eo5kg",
+    "DduByBTomCC",
+    "C87gZ4CIUJj",
+    "DLF36hfIwMh",
+    "DTpNXlFCO3g"
+   ],
+   "nota": "Letti tutti gli 884 post (877 video). Voce quasi sempre solo musica: guardate le immagini di tutti i video e le scritte. Quasi tutto anche, bacino e addome profondo. 8 esercizi nuovi."
   }
  },
  "controllo_scartati": {

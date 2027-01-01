@@ -21,29 +21,30 @@ POSTURA = {
     'gm', 'asc', 'ang', 'cel', 'cob', 'ndx', 'nsx', 'pol', 'ago', 'cnc', 'cl', 'mnt', 'gmu', 'rbt', 'smr', 'res',
     'qdx', 'qsx', 'f4dx', 'f4sx', 'pedx', 'pesx', 'pdx', 'psx', 'bam', 'gp', 'bfe', 'aig', 'amu', 'sse', 'cag', 'fab',
     'pav', 'pag', 'pic', 'tsd', 'afl', 'bic', 'mid', 's90', 'cuc', 'fadx', 'fasx', 'sqp',
+    'cmdx', 'cmsx', 'rana', 'cvdx', 'cvsx', 'aqdx', 'aqsx', 'vuo',
 }
 # Livello: 1 facile, 2 medio, 3 avanzato (solo nelle fasi finali).
-LIVELLO = dict.fromkeys(POSTURA, 1) | dict(pic=2, cag=2, aig=2, s90=2, afl=2)
+LIVELLO = dict.fromkeys(POSTURA, 1) | dict(pic=2, cag=2, aig=2, s90=2, afl=2, cmdx=2, cmsx=2)
 LIVELLO |= dict.fromkeys(
     'cw cs sk sqh tal gdx gsx adx asx edx esx sed fm pon bd db cldx clsx hdx hsx cal gsd at psc cqz idr gg cls bsg gbg '
-    'cam rec sq cru rra pgi tin ttg sup fg ftv eqdx eqsx tfl tsq'.split(), 1)
+    'cam rec sq cru rra pgi tin ttg sup fg ftv eqdx eqsx tfl tsq tcp cfdx cfsx addx adsx gwdx gwsx'.split(), 1)
 LIVELLO |= dict.fromkeys(
-    'ga scm jj sqm gtp ag hh plk pldx plsx fl aff ssd sgdx sgsx p1g gad sfb cbi tru bar cri mc spr pin'.split(), 2)
-LIVELLO |= dict.fromkeys('fp bdx bsx sj bur rno fty'.split(), 3)
+    'ga scm jj sqm gtp ag hh plk pldx plsx fl aff ssd sgdx sgsx p1g gad sfb cbi tru bar cri mc spr pin hts ors val bru'.split(), 2)
+LIVELLO |= dict.fromkeys('fp bdx bsx sj bur rno fty fdi trg stl'.split(), 3)
 MAXLIV = {'Base': 2, 'Costruzione': 2, 'Forza': 3, 'Potenza': 3}
 
 # Per ogni fase e giorno: varianti (il blocco sceglie a rotazione). w=riscaldamento, m=centrale, c=defaticamento.
 R = dict(
     gambe_w=[['gm', 'sqh', 'cel', 'tal'], ['cw', 'sqh', 'gdx', 'gsx'], ['gm', 'sqh', 'cldx', 'clsx'], ['cw', 'sqh', 'edx', 'esx'],
-             ['cw', 'sqh', 'cal', 'gm'], ['cw', 'sqh', 'adx', 'asx'], ['cnc', 'sqh', 'sed', 'tal'], ['cw', 'sqh', 'eqdx', 'eqsx'], ['cw', 'sqh', 'hdx', 'hsx']],
+             ['cw', 'sqh', 'cal', 'gm'], ['cw', 'sqh', 'adx', 'asx'], ['cnc', 'sqh', 'sed', 'tal'], ['cw', 'sqh', 'eqdx', 'eqsx'], ['cw', 'sqh', 'hdx', 'hsx'], ['cw', 'sqh', 'cvdx', 'cvsx']],
     gambe_c=[['qdx', 'qsx', 'f4dx', 'f4sx'], ['pdx', 'psx', 'f4dx', 'f4sx'], ['qdx', 'qsx', 'cel', 'res'], ['qdx', 'qsx', 'bfe', 'aig'],
-             ['pic', 'fab', 'pav', 'res'], ['s90', 'qdx', 'qsx', 'res'], ['fadx', 'fasx', 'qdx', 'qsx']],
+             ['pic', 'fab', 'pav', 'res'], ['s90', 'qdx', 'qsx', 'res'], ['fadx', 'fasx', 'qdx', 'qsx'], ['cmdx', 'cmsx', 'rana', 'res'], ['aqdx', 'aqsx', 'qdx', 'qsx']],
     alto_w=[['cw', 'asc', 'gm', 'psc'], ['cw', 'asc', 'ang', 'cob'], ['cw', 'pol', 'ago', 'asc'], ['cw', 'mnt', 'smr', 'asc']],
     alto_c=[['pedx', 'pesx', 'bam', 'res'], ['pedx', 'pesx', 'cob', 'bam'], ['amu', 'mid', 'bic', 'bam'], ['cuc', 'pedx', 'pesx', 'res']],
     tutto_w=[['cs', 'asc', 'sqh', 'gm'], ['cw', 'jj', 'sqh', 'asc'], ['cw', 'gg', 'sqh', 'asc'], ['cw', 'cnc', 'sqh', 'asc']],
     tutto_c=[['cw', 'f4dx', 'f4sx', 'res'], ['cw', 'qdx', 'qsx', 'res'], ['cw', 'cuc', 's90', 'res']],
-    addome_w=[['gm', 'bd', 'asc', 'db'], ['gm', 'cob', 'asc', 'at'], ['rbt', 'smr', 'gm', 'bd']],
-    addome_c=[['bam', 'gm', 'gp', 'res'], ['cob', 'bam', 'gp', 'res'], ['aig', 'bam', 'bfe', 'res'], ['tsd', 'sse', 'bam', 'res'],
+    addome_w=[['gm', 'bd', 'asc', 'db'], ['gm', 'cob', 'asc', 'at'], ['rbt', 'smr', 'gm', 'bd'], ['gm', 'ttg', 'asc', 'bd']],
+    addome_c=[['bam', 'gm', 'gp', 'res'], ['cob', 'bam', 'gp', 'res'], ['aig', 'bam', 'vuo', 'res'], ['tsd', 'sse', 'bam', 'res'],
               ['rbt', 'gp', 'bam', 'res'], ['cuc', 'tsd', 'bfe', 'res']],
     cardio_w=[['cw', 'cs', 'sk', 'sqh'], ['cw', 'cs', 'jj', 'sqh'], ['cw', 'gg', 'scm', 'sqh'], ['cw', 'bsg', 'cls', 'sqh'], ['cw', 'gbg', 'cs', 'sqh']],
     cardio_c=[['cw', 'pdx', 'psx', 'res'], ['cw', 'qdx', 'qsx', 'res']],
@@ -52,37 +53,37 @@ R = dict(
 # e complete (gambe e glutei, parte alta, addome, cardio, mobilità). Nel blocco restano uguali per migliorare.
 M = {
     'Costruzione': dict(
-        gambe=[['sq', 'pon', 'idr'], ['aff', 'p1g', 'cqz'], ['sgdx', 'sgsx', 'sqm']],
+        gambe=[['sq', 'addx', 'adsx'], ['aff', 'p1g', 'cqz'], ['sgdx', 'sgsx', 'sqm']],
         alto=[['fm', 'at', 'psc'], ['ftv', 'sup', 'tin'], ['fg', 'pin', 'at']],
-        mob=[['gm', 'cel', 'asc', 'ang', 'cob', 'sqp', 'ndx', 'nsx', 'bfe', 'res'],
+        mob=[['gm', 'cel', 'asc', 'ang', 'cob', 'sqp', 'ndx', 'nsx', 'rana', 'res'],
              ['cnc', 'mnt', 'smr', 'ago', 'cuc', 's90', 'pic', 'tsd', 'rbt', 'res'],
-             ['gm', 'ago', 'amu', 'gmu', 'mid', 'sse', 'cag', 'pav', 'fab', 'res']],
-        tutto=[['aff', 'fl', 'plk'], ['sq', 'fm', 'gtp'], ['pon', 'ftv', 'mc']],
-        addome=[['cru', 'pgi', 'db'], ['cri', 'bd', 'plk'], ['bar', 'sfb', 'ttg']],
+             ['gm', 'ago', 'amu', 'gmu', 'mid', 'sse', 'cag', 'aqdx', 'aqsx', 'res']],
+        tutto=[['aff', 'fl', 'plk'], ['sq', 'fm', 'gtp'], ['pon', 'ftv', 'bru']],
+        addome=[['cru', 'pgi', 'db'], ['cri', 'bd', 'plk'], ['tcp', 'cfdx', 'cfsx']],
         cardio=[None, ['jj', 'gbg', 'mc'], ['scm', 'cls', 'bsg']],         # None = giorno degli scatti
     ),
     'Forza': dict(            # gli avanzati (livello 3) solo negli ultimi due blocchi
-        gambe=[['sq', 'ssd', 'cqz'], ['sgdx', 'sgsx', 'p1g'], ['bdx', 'bsx', 'pon'], ['rno', 'aff', 'idr']],
+        gambe=[['sq', 'ssd', 'cqz'], ['gwdx', 'gwsx', 'hts'], ['bdx', 'bsx', 'pon'], ['rno', 'aff', 'idr']],
         alto=[['fl', 'sup', 'at'], ['fl', 'pgi', 'pin'], ['fp', 'sup', 'tin'], ['fty', 'at', 'plk']],
         mob=[['gm', 'cl', 'asc', 'ang', 'pol', 'mnt', 'cel', 'fadx', 'fasx', 'res'],
-             ['cnc', 'ago', 'cuc', 's90', 'pic', 'fab', 'smr', 'mnt', 'rbt', 'res'],
-             ['ago', 'pol', 'gmu', 'smr', 'amu', 'pag', 'pic', 'fab', 'bic', 'res'],
+             ['cnc', 'ago', 'cuc', 's90', 'pic', 'cmdx', 'cmsx', 'mnt', 'rbt', 'res'],
+             ['ago', 'pol', 'gmu', 'smr', 'amu', 'pag', 'pic', 'fab', 'vuo', 'res'],
              ['gm', 'cel', 'cob', 'asc', 'ang', 'sqp', 'ndx', 'nsx', 'aig', 'res']],
-        tutto=[['aff', 'fg', 'mc'], ['gtp', 'sq', 'fg'], ['bur', 'fl', 'sq'], ['bur', 'pin', 'sq']],
-        addome=[['plk', 'pldx', 'plsx'], ['hh', 'cri', 'sup'], ['bar', 'rra', 'db'], ['gad', 'cbi', 'tru']],
+        tutto=[['aff', 'ors', 'mc'], ['gtp', 'sq', 'fg'], ['bur', 'fl', 'sq'], ['bur', 'pin', 'sq']],
+        addome=[['plk', 'pldx', 'plsx'], ['hh', 'cri', 'sup'], ['val', 'rra', 'db'], ['gad', 'cbi', 'bar']],
         cardio=[None, ['jj', 'mc', 'ga'], ['cls', 'bsg', 'gg'], ['ga', 'sj', 'mc']],
     ),
     'Potenza': dict(
-        gambe=[['sj', 'bdx', 'bsx'], ['sj', 'aff', 'cqz'], ['sgdx', 'sgsx', 'sj'], ['rno', 'ssd', 'sj'], ['sj', 'bdx', 'bsx']],
-        alto=[['fl', 'sup', 'psc'], ['fp', 'tin', 'at'], ['fty', 'pgi', 'psc'], ['fl', 'fp', 'plk'], ['fty', 'sup', 'pin']],
+        gambe=[['sj', 'bdx', 'bsx'], ['sj', 'aff', 'cqz'], ['sgdx', 'sgsx', 'sj'], ['rno', 'ssd', 'sj'], ['sj', 'hts', 'p1g']],
+        alto=[['fl', 'sup', 'psc'], ['fp', 'tin', 'at'], ['fty', 'pgi', 'psc'], ['fdi', 'fp', 'plk'], ['fty', 'sup', 'pin']],
         mob=[['gm', 'cel', 'cob', 'asc', 'ang', 'sqp', 'ndx', 'nsx', 'gp', 'res'],
              ['gm', 'cl', 'asc', 'ang', 'pol', 'mnt', 'cel', 'fadx', 'fasx', 'res'],
              ['gm', 'ago', 'gmu', 'smr', 'cag', 'afl', 'pic', 'tsd', 'mid', 'res'],
-             ['cnc', 'mnt', 'smr', 'cuc', 's90', 'pav', 'bfe', 'aig', 'rbt', 'res'],
+             ['cnc', 'mnt', 'smr', 'cuc', 's90', 'cvdx', 'cvsx', 'aig', 'rbt', 'res'],
              ['ago', 'pol', 'amu', 'sse', 'cag', 'pag', 'fab', 's90', 'bic', 'res']],
-        tutto=[['bur', 'mc', 'sq', 'jj'], ['bur', 'fl', 'sgdx', 'sgsx'], ['bur', 'mc', 'sq', 'jj'], ['bur', 'fg', 'aff', 'mc'],
+        tutto=[['bur', 'mc', 'sq', 'jj'], ['bur', 'fl', 'sgdx', 'sgsx'], ['bur', 'mc', 'sq', 'jj'], ['bur', 'ors', 'aff', 'mc'],
                ['bur', 'mc', 'sj', 'jj']],                  # 4 esercizi = circuito senza defaticamento
-        addome=[['plk', 'pldx', 'plsx'], ['hh', 'gsd', 'sup'], ['bar', 'cri', 'db'], ['tru', 'gtp', 'cbi'], ['sfb', 'hh', 'rra']],
+        addome=[['plk', 'pldx', 'plsx'], ['hh', 'gsd', 'sup'], ['stl', 'cri', 'db'], ['tru', 'val', 'cbi'], ['trg', 'sfb', 'rra']],
         cardio=[None, ['bur', 'mc', 'sj', 'jj'], ['ga', 'gbg', 'sj', 'gg'], ['ga', 'cls', 'sj', 'bsg'], None],
     ),
 }

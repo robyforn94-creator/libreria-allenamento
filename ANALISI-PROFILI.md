@@ -315,3 +315,69 @@ Regole del piano:
 
 ## Nota onesta
 - Livelli e categorie li ho decisi io, pensando a una persona di 90 kg che parte da zero. Se un esercizio ti sembra nella categoria sbagliata, dimmelo e lo sposto.
+
+# Profilo _kaliworkouten_ (1° gennaio 2027)
+
+## Quanto ho letto
+- **39 post su 39** (tutto il profilo, dal 25 novembre al 31 dicembre 2026). Tutti video, in inglese.
+- Descrizioni lette tutte; voce trascritta di tutti i 39 video; immagini guardate dei 9 video con esercizi nuovi.
+- Costo: 5 crediti Firecrawl.
+
+## Esercizi nuovi (8 movimenti, 9 voci)
+| Esercizio | Livello | Video |
+|---|---|---|
+| Ponte con le spalle sul divano | medio | DhaonVesNl4 |
+| Flessioni a diamante | avanzato | DhZZ10JRDSC |
+| Camminata dell’orso | medio | DhYELsFx-hE |
+| Chiudi la valigia | medio | DhD0F-mxHen |
+| Tergicristallo | avanzato | DhD0F-mxHen |
+| Tocca le punte | facile | DhD0F-mxHen |
+| Crunch sul fianco (destra e sinistra) | facile | DgWHvdfRQkO |
+| Stella che si chiude | avanzato | Dg0yV2bRalA |
+
+Tutti «fisici». Nessuno di postura.
+
+## Cosa NON ho preso
+- Circa metà del profilo è palestra: bilancieri, manubri, sbarra per trazioni, cavi, elastici (tricipiti, bicipiti, avambracci, spalle, collo, trazioni, appesi alla sbarra).
+- Circuiti con esercizi già presenti (flessioni, squat, crunch, mountain climber, plank, jumping jack, ponte).
+- Camminata del gorilla (salti laterali accovacciato): pesante per le ginocchia a 90 kg.
+- Gambe sopra la bottiglia: troppo simile a «Apri e chiudi le gambe da seduto».
+- Piegamenti laterali in piedi: simili al crunch laterale in piedi; il video stesso dice che coi pesi allargano il punto vita.
+- Bacino in avanti e postura: già coperti da «Bacino avanti in ginocchio» e «Ginocchia al petto».
+
+# Profilo _raffcaria.coach_ (1° gennaio 2027)
+
+## Quanto ho letto
+- **884 post su 884** (tutto il profilo, dal 28 novembre 2023 a dicembre 2026). 877 sono video.
+- Descrizioni lette tutte. Voce trascritta di tutti gli 877 video: quasi sempre c'è solo musica.
+- Per questo ho guardato le immagini di **tutti gli 877 video** (4 fotogrammi ciascuno) e letto le scritte sui video. Poi ho guardato da vicino i 12 movimenti candidati.
+- Costo: circa 70 crediti Firecrawl.
+
+## Di cosa parla
+- Quasi tutto: anche bloccate, muscolo davanti all'anca (ileopsoas), bacino, addome profondo, «pancia da postura».
+- Molti esercizi si ripetono in tantissimi video (es. plank di Copenhagen, allungamento al divano, rana, dead bug).
+- Circa 1 video su 6 è palestra (macchine, bilanciere, manubri, kettlebell, elastici) o parla di sonno, integratori e cibo.
+
+## Esercizi nuovi (8 movimenti, 13 voci)
+| Esercizio | Tipo | Livello | Video |
+|---|---|---|---|
+| Allungamento davanti all’anca al divano (dx/sx) | postura | medio | DV5ZpnoiDvx |
+| Rana | postura | facile | DOQHI1WiM1R |
+| Interno coscia a quattro zampe (dx/sx) | postura | facile | DTpNXlFCO3g |
+| Caviglia in ginocchio (dx/sx) | postura | facile | C87gZ4CIUJj |
+| Pancia in dentro | postura | facile | DLF36hfIwMh |
+| Adduttori sul fianco (dx/sx) | fisico | facile | DD5FsE7omUc |
+| Ginocchio su al muro (dx/sx) | fisico | facile | DduByBTomCC |
+| Il bruco | fisico | medio | C9nQU4eo5kg |
+
+## Cosa NON ho preso
+- Plank di Copenhagen: serve una panca o un divano robusto ed è avanzato. Da valutare più avanti.
+- Esercizi già presenti: dead bug, bird dog, gatto-mucca, ponte, ponte su una gamba, conchiglia, plank laterale, 90-90, piccione, farfalla, cobra, posizione del bambino, gamba tesa da seduto, affondo laterale, equilibrio su un piede.
+- Con attrezzi: stacco con manubri, kettlebell, elastici, macchine, foam roller.
+
+## Totale dopo kaliworkouten e raffcaria.coach
+| | Facili | Medi | Avanzati | Totale |
+|---|---|---|---|---|
+| Fisici | 52 | 29 | 10 | 91 |
+| Postura | 45 | 7 | 0 | 52 |
+| **Tutti** | 97 | 36 | 10 | **143** |
