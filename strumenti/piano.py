@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import video as V
 
 FASI = [(1, 1, 'Base'), (2, 4, 'Costruzione'), (5, 8, 'Forza'), (9, 13, 'Potenza')]
-TEMPI = [(40, 20), (45, 15), (50, 10), (30, 30)]   # settimane 1-4 di ogni blocco dal 2° in poi
+TEMPI = [(40, 20), (45, 15), (50, 10), (30, 20)]   # settimane 1-4 di ogni blocco dal 2° in poi
 
 # Due categorie:
 #  - "fisico": esercizi a ripetizioni, nei giri a tempo con la pausa (fase "work");
@@ -91,13 +91,36 @@ SCATTO_BASE = {1: 20, 2: 25, 3: 30, 4: 30}
 MOB7 = [['gm', 'cel', 'cob', 'bam', 'res'], ['cnc', 'mnt', 'cuc', 'rbt', 'res'], ['gm', 'ago', 's90', 'bfe', 'res']]
 
 
+PREP = 5          # secondi per cambiare posizione e vedere l'esercizio che arriva (gennaio 2027)
+DEF_EXTRA = ['qdx', 'qsx']   # allungamento finale per i circuiti senza defaticamento, se avanza tempo
+
+
 def circuito(t, w, m, c, on, off):
     q = [[k, 30, 'warm'] for k in w]
     for _ in range(2):
         for k in m:
             q += [[k, on, 'work'], ['rest', off, 'rest']]
-    q += [[k, 30, 'cool'] for k in c]
+    # con pause corte (30+20) avanza tempo: va all'allungamento finale, così restano 10 minuti
+    avanza = 2 * len(m) * (60 - on - off)
+    tempo_def = 30 * len(c) + avanza
+    c = c or (DEF_EXTRA if avanza else [])
+    q += [[k, tempo_def // len(c), 'cool'] for k in c]
     return dict(t=t, tratti=q)
+
+
+def con_preparazione(q):
+    """Prima di ogni esercizio senza pausa davanti: 5 secondi per prepararsi (si vede l'esercizio dopo).
+    I 5 secondi si tolgono all'esercizio stesso; per quelli a tempo (lavoro) alla pausa che segue."""
+    q = [list(t) for t in q]; out = []
+    for i, t in enumerate(q):
+        if i > 0 and q[i - 1][0] not in ('rest', 'rec') and t[0] not in ('rest', 'rec'):
+            out.append(['rest', PREP, 'rest'])
+            if t[2] == 'work' and i + 1 < len(q) and q[i + 1][0] in ('rest', 'rec'):
+                q[i + 1][1] -= PREP
+            else:
+                t[1] -= PREP
+        out.append(t)
+    return out
 
 
 def scatti(w, c, x):
@@ -170,6 +193,9 @@ def settimana(n):
 
 def anno():
     S = [settimana(n) for n in range(1, 53)]
+    for s in S:
+        for d in s['giorni']:
+            d['tratti'] = con_preparazione(d['tratti'])
     for s in S:
         for gi, d in enumerate(s['giorni']):
             tot = sum(t[1] for t in d['tratti'])
