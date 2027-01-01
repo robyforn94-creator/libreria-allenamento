@@ -381,3 +381,41 @@ Tutti «fisici». Nessuno di postura.
 | Fisici | 52 | 29 | 10 | 91 |
 | Postura | 45 | 7 | 0 | 52 |
 | **Tutti** | 97 | 36 | 10 | **143** |
+
+# Profilo _francescosforza_pt_ (1° gennaio 2027)
+
+## Quanto ho letto
+- Letti gli **ultimi 108 post su 1316** (dal 12 dicembre 2026 a oggi), come chiesto.
+- 54 sono video: li ho guardati tutti (immagini e voce).
+- Costo: circa 10 crediti Firecrawl. Leggere il resto costerebbe circa 100 crediti (12 post per credito).
+- Il punto dove riprendere è salvato in `stato.json`.
+
+## Di cosa parla
+- Soprattutto gonfiore alle gambe, cellulite, diastasi (pancia «aperta» dopo la gravidanza), yoga e cibo.
+- Molti video sono solo parlati, con musica, o storie di allievi.
+
+## Esercizi nuovi (6 movimenti, 7 voci)
+| Esercizio | Tipo | Livello | Video |
+|---|---|---|---|
+| Gambe al muro | postura | facile | DhnOx7GMhrp |
+| Posizione dell’arco | postura | medio | DhZ3-rVsq_F |
+| Tocchi dei talloni da sdraiato | fisico | facile | Dg8RCs0I9tr |
+| Mano contro il ginocchio | fisico | facile | Dg8RCs0I9tr |
+| Slanci della gamba in avanti (dx/sx) | fisico | facile | DhCrOxhoQuS |
+| Tocco del tallone dietro | fisico | facile | DhCrOxhoQuS |
+
+## Cosa NON ho preso
+- Già presenti: dead bug, ponte, gatto-mucca, cucciolo, cobra, piccione, rana, vuoto addominale, marcia sul posto, alzate sui talloni, squat, affondi laterali, step sulla sedia.
+- Con attrezzi: french press con manubri, palla tra mano e ginocchio (sostituita con la mano: «Mano contro il ginocchio»).
+- Posizione del cammello: in ginocchio con la schiena molto inarcata. Avanzata e rischiosa per la schiena senza un insegnante.
+- Movimenti dei piedi da sdraiato (video DhfBlObsm99): già coperti da «Gambe al muro».
+
+## Nota onesta
+- Nei video si promettono effetti su cellulite e lipedema. Gli esercizi aiutano la circolazione, ma non eliminano la cellulite da soli.
+
+## Totale dopo francescosforza_pt
+| | Facili | Medi | Avanzati | Totale |
+|---|---|---|---|---|
+| Fisici | 57 | 29 | 10 | 96 |
+| Postura | 46 | 8 | 0 | 54 |
+| **Tutti** | 103 | 37 | 10 | **150** |

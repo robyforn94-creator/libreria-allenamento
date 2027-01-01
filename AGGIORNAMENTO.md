@@ -14,6 +14,17 @@ L'app li scarica da sola.
 - Non cancellare esercizi esistenti senza chiederlo a Roberto.
 - Non toccare dati personali. Questo progetto è pubblico.
 
+## Altri profili
+
+In `stato.json` → `altri_profili` ci sono i profili già letti. Se uno ha `lettura_completa: false`,
+e ci sono crediti, continua a leggerlo da `cursore_per_riprendere` (opzione `next_max_id`).
+
+## Aggiornare l'app
+
+Esercizi, animazioni e piano arrivano all'app da soli: non serve un APK nuovo.
+Solo per funzioni nuove dell'app: alza `versionCode` in `app-android/app/build.gradle.kts`,
+metti l'APK in `app/allenamento-10.apk` e aggiorna `app/versione.json`. L'app mostra il pulsante «Aggiorna».
+
 ## Passi
 
 1. **Leggi i post nuovi.**
@@ -33,10 +44,13 @@ L'app li scarica da sola.
    - aggiungi i dati in `strumenti/libreria.py` → `META` (zone, tipo, link al reel, data di oggi) e, se a due lati, in `COPPIE`.
    - se ha senso, aggiungilo a uno o più gruppi di `FOCUS` e alle varianti del piano annuale in `strumenti/piano.py` (dizionari `M` e `R`).
      Non cambiare le settimane già passate senza motivo; aggiungi varianti nuove in fondo alle liste.
+   - **categoria e livello** in `strumenti/piano.py`: se è postura o «sblocco» (lento, si tiene la posizione) mettilo in `POSTURA`
+     e in `LENTI` di `video.py`; poi il livello in `LIVELLO` (1 facile, 2 medio, 3 avanzato). Gli avanzati solo nelle ultime fasi.
      Controlla con `python3 strumenti/piano.py`: deve stampare «ok 52 settimane».
    - controlla il disegno: `python3 strumenti/video.py sheet PROVA.png id1,id2 300 250 110` e guarda l'immagine. Correggi finché è chiaro.
 5. **Cerca 1-2 esercizi simili online** (fonti sanitarie affidabili) e aggiungili allo stesso modo, con la fonte in `WEB`.
 6. **Crea clip e libreria:** `python3 strumenti/libreria.py . solo_nuove` (serve `ffmpeg`, `pillow`, `numpy`).
+   Crea le clip per tutti i 12 personaggi: uomo 90-60 kg (`clip/` e `corpi/<kg>/`) e donna 70-50 kg (`donna/<kg>/`).
    Controlla che `versione` in `library.json` sia aumentata.
 7. **Aggiorna `stato.json`**: codici visti, data `ultimo_controllo`.
 8. **Salva su GitHub**: un solo commit su `main` con messaggio in italiano, es. «Aggiunti 3 esercizi: …», poi push.

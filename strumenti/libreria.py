@@ -170,22 +170,29 @@ META = {
     'vuo': (['addome', 'postura'], 'forza', ('raffcaria.coach', R('DLF36hfIwMh')), '2027-01-01'),
     'aqdx': (['anche', 'mobilità'], 'allungamento', ('raffcaria.coach', R('DTpNXlFCO3g')), '2027-01-01'),
     'aqsx': (['anche', 'mobilità'], 'allungamento', ('raffcaria.coach', R('DTpNXlFCO3g')), '2027-01-01'),
+    'gmw': (['gambe', 'circolazione'], 'allungamento', ('francescosforza_pt', R('DhnOx7GMhrp')), '2027-01-01'),
+    'ttl': (['addome'], 'forza', ('francescosforza_pt', R('Dg8RCs0I9tr')), '2027-01-01'),
+    'mgi': (['addome'], 'forza', ('francescosforza_pt', R('Dg8RCs0I9tr')), '2027-01-01'),
+    'arc': (['schiena', 'mobilità'], 'allungamento', ('francescosforza_pt', R('DhZ3-rVsq_F')), '2027-01-01'),
+    'sldx': (['gambe', 'anche'], 'cardio', ('francescosforza_pt', R('DhCrOxhoQuS')), '2027-01-01'),
+    'slsx': (['gambe', 'anche'], 'cardio', ('francescosforza_pt', R('DhCrOxhoQuS')), '2027-01-01'),
+    'ttd': (['gambe', 'cardio'], 'cardio', ('francescosforza_pt', R('DhCrOxhoQuS')), '2027-01-01'),
 }
 COPPIE = [('gdx', 'gsx'), ('qdx', 'qsx'), ('f4dx', 'f4sx'), ('pedx', 'pesx'), ('pdx', 'psx'), ('bdx', 'bsx'), ('adx', 'asx'),
-          ('edx', 'esx'), ('ndx', 'nsx'), ('hdx', 'hsx'), ('pldx', 'plsx'), ('cldx', 'clsx'), ('sgdx', 'sgsx'), ('eqdx', 'eqsx'), ('fadx', 'fasx'), ('cfdx', 'cfsx'), ('cmdx', 'cmsx'), ('addx', 'adsx'), ('gwdx', 'gwsx'), ('cvdx', 'cvsx'), ('aqdx', 'aqsx')]
+          ('edx', 'esx'), ('ndx', 'nsx'), ('hdx', 'hsx'), ('pldx', 'plsx'), ('cldx', 'clsx'), ('sgdx', 'sgsx'), ('eqdx', 'eqsx'), ('fadx', 'fasx'), ('cfdx', 'cfsx'), ('cmdx', 'cmsx'), ('addx', 'adsx'), ('gwdx', 'gwsx'), ('cvdx', 'cvsx'), ('aqdx', 'aqsx'), ('sldx', 'slsx')]
 
 # Programmi "a tema" da 10 minuti: l'app sceglie a caso dai gruppi (un gruppo dx+sx occupa 2 posti).
 # Tempo: riscaldamento n×30" + giri × principali × (lavoro+pausa = 60") + defaticamento n×30" = 600".
 FOCUS = [
-    dict(id='gambe', nome='Gambe e glutei', risc=[['gm'], ['sqh'], ['cw'], ['tal'], ['cel'], ['sed'], ['cnc'], ['sqp'], ['eqdx', 'eqsx'], ['cvdx', 'cvsx']],
+    dict(id='gambe', nome='Gambe e glutei', risc=[['gm'], ['sqh'], ['cw'], ['tal'], ['cel'], ['sed'], ['cnc'], ['sqp'], ['eqdx', 'eqsx'], ['cvdx', 'cvsx'], ['sldx', 'slsx']],
          princ=[['sq'], ['sj'], ['bdx', 'bsx'], ['aff'], ['sqm'], ['pon'], ['tal'], ['edx', 'esx'], ['ssd'], ['cqz'], ['sgdx', 'sgsx'], ['idr'], ['p1g'], ['rno'], ['eqdx', 'eqsx'], ['hts'], ['addx', 'adsx'], ['gwdx', 'gwsx']],
-         def_=[['qdx', 'qsx'], ['f4dx', 'f4sx'], ['pdx', 'psx'], ['cel'], ['res'], ['bfe'], ['aig'], ['pic'], ['fab'], ['pav'], ['s90'], ['fadx', 'fasx'], ['cmdx', 'cmsx'], ['rana'], ['aqdx', 'aqsx']]),
+         def_=[['qdx', 'qsx'], ['f4dx', 'f4sx'], ['pdx', 'psx'], ['cel'], ['res'], ['bfe'], ['aig'], ['pic'], ['fab'], ['pav'], ['s90'], ['fadx', 'fasx'], ['cmdx', 'cmsx'], ['rana'], ['aqdx', 'aqsx'], ['gmw']]),
     dict(id='alto', nome='Parte alta e postura', risc=[['cw'], ['asc'], ['gm'], ['psc'], ['ang']],
          princ=[['fl'], ['fm'], ['fg'], ['fp'], ['at'], ['psc'], ['plk'], ['sup'], ['tin'], ['pgi'], ['pin'], ['fty'], ['ftv'], ['fdi']], def_=[['pedx', 'pesx'], ['bam'], ['res'], ['asc'], ['amu'], ['mid'], ['bic'], ['cuc'], ['gmu'], ['mnt']]),
-    dict(id='addome', nome='Addome', risc=[['gm'], ['bd'], ['asc'], ['db'], ['rbt'], ['smr']],
-         princ=[['ag'], ['hh'], ['plk'], ['pldx', 'plsx'], ['db'], ['mc'], ['sup'], ['gsd'], ['gad'], ['cbi'], ['tru'], ['ttg'], ['gtp'], ['sfb'], ['gbg'], ['bar'], ['cri'], ['cru'], ['rra'], ['pgi'], ['val'], ['trg'], ['tcp'], ['cfdx', 'cfsx'], ['stl']], def_=[['bam'], ['gp'], ['cob'], ['res'], ['bfe'], ['aig'], ['rbt'], ['vuo']]),
+    dict(id='addome', nome='Addome', risc=[['gm'], ['bd'], ['asc'], ['db'], ['rbt'], ['smr'], ['ttl']],
+         princ=[['ag'], ['hh'], ['plk'], ['pldx', 'plsx'], ['db'], ['mc'], ['sup'], ['gsd'], ['gad'], ['cbi'], ['tru'], ['ttg'], ['gtp'], ['sfb'], ['gbg'], ['bar'], ['cri'], ['cru'], ['rra'], ['pgi'], ['val'], ['trg'], ['tcp'], ['cfdx', 'cfsx'], ['stl'], ['ttl'], ['mgi']], def_=[['bam'], ['gp'], ['cob'], ['res'], ['bfe'], ['aig'], ['rbt'], ['vuo']]),
     dict(id='cardio', nome='Cardio', risc=[['cw'], ['cs'], ['sk'], ['jj'], ['sqh']],
-         princ=[['jj'], ['mc'], ['sj'], ['bur'], ['ga'], ['sk'], ['ssd'], ['gbg'], ['ors'], ['bru']], def_=[['cw'], ['pdx', 'psx'], ['qdx', 'qsx'], ['res']]),
+         princ=[['jj'], ['mc'], ['sj'], ['bur'], ['ga'], ['sk'], ['ssd'], ['gbg'], ['ors'], ['bru'], ['ttd']], def_=[['cw'], ['pdx', 'psx'], ['qdx', 'qsx'], ['res']]),
     dict(id='ginocchia', nome='Ginocchia forti (dolce)', risc=[['cw'], ['adx', 'asx'], ['sqh'], ['cvdx', 'cvsx']],
          princ=[['gdx', 'gsx'], ['edx', 'esx'], ['adx', 'asx'], ['sqm'], ['sed'], ['tal'], ['cldx', 'clsx'], ['gwdx', 'gwsx'], ['addx', 'adsx']],
          def_=[['qdx', 'qsx'], ['pdx', 'psx'], ['res']]),
@@ -198,7 +205,7 @@ FOCUS = [
     dict(id='tutto', nome='Tutto il corpo', risc=[['cs'], ['gm'], ['asc'], ['sqh']],
          princ=[['bur'], ['fl'], ['sq'], ['mc'], ['aff'], ['plk'], ['pon'], ['gtp'], ['sgdx', 'sgsx'], ['bar'], ['ors'], ['hts'], ['bru']], def_=[['cw'], ['f4dx', 'f4sx'], ['bam'], ['res'], ['cuc']]),
     dict(id='bruciagrassi', nome='Brucia grassi in piedi', risc=[['cw'], ['cs'], ['sqh'], ['cal'], ['bsg']],
-         princ=[['gg'], ['scm'], ['ga'], ['jj'], ['sq'], ['aff'], ['cal'], ['cls'], ['bsg'], ['ssd'], ['gbg']], def_=[['cw'], ['qdx', 'qsx'], ['pdx', 'psx'], ['res']],
+         princ=[['gg'], ['scm'], ['ga'], ['jj'], ['sq'], ['aff'], ['cal'], ['cls'], ['bsg'], ['ssd'], ['gbg'], ['sldx', 'slsx'], ['ttd']], def_=[['cw'], ['qdx', 'qsx'], ['pdx', 'psx'], ['res']],
          nota='Tutto in piedi, ritmo svelto e continuo: tiene alto il battito. Il grasso cala su tutto il corpo, non solo dove alleni.'),
     dict(id='circuito', nome='Circuito di Capitan Forma', risc=[['cw'], ['cs'], ['sqh'], ['asc']],
          princ=[['bur'], ['mc'], ['sj'], ['jj']], def_=[], n_princ=4, fisso=True,

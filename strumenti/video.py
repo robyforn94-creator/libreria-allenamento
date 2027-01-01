@@ -829,6 +829,43 @@ ex('aqsx', 'Interno coscia a quattro zampe, sinistra', 'Interno coscia a quattro
    'A quattro zampe. Allunga la gamba sinistra tesa di lato, piede a terra. Porta piano il bacino indietro verso il tallone destro, schiena lunga. Senti tirare l’interno della coscia sinistra. Torna avanti. Lento.', 0,
    [(0, M(AQ0)), (2.5, M(AQ1)), (4.5, M(AQ1)), (7, M(AQ0))], view=-80, lev=('wr', 'kn'), anchor='rkn', mat=True)
 
+# francescosforza_pt (ultimi 108 post, 1 gennaio 2027)
+GMW0 = P(**{**SUPL, 'a': (60, 40), 'f': (70, 40)}, t=(178, 5), s=(178, 5), ft=190)
+GMW1 = P(**{**SUPL, 'a': (60, 40), 'f': (70, 40)}, t=(178, 5), s=(178, 5), ft=228)
+GMW2 = P(**{**SUPL, 'a': (60, 40), 'f': (70, 40)}, t=(178, 30), s=(178, 30), ft=195)
+ex('gmw', 'Gambe al muro', 'Gambe al muro',
+   'Sdraiato con il sedere vicino al muro, gambe tese appoggiate in alto. Porta le punte verso di te e poi lasciale andare. Poi apri le gambe a V e richiudile piano. Respira lento.', 7,
+   [(0, GMW0), (1.2, GMW1), (2.4, GMW0), (3.6, GMW1), (4.8, GMW0), (6.4, GMW2), (8.0, GMW0)], mat=True, gj=TORSO,
+   props=(('wall', 'rkn', 0.1),))
+TTL0 = P(**SUPL, t=(178, 4), s=(92, 4), ft=180)
+TTL1 = P(**SUPL, rt=(130, 4), rs=(44, 4), rft=130, lt=(178, 4), ls=(92, 4), lft=180)
+ex('ttl', 'Tocchi dei talloni da sdraiato', 'Tocchi dei talloni da sdraiato',
+   'Sdraiato, ginocchia piegate in alto, schiena bassa appoggiata. Scendi piano con un piede e tocca terra col tallone, poi torna su. Cambia gamba. La pancia resta stretta.', 7,
+   [(0, TTL0), (0.9, TTL1), (1.8, TTL0), (2.7, M(TTL1)), (3.6, TTL0)], mat=True, gj=TORSO)
+MGI0 = P(tl=-90, tu=-90, hd=-80, a=(80, 10), f=(86, 10), t=(178, 6), s=(92, 6), ft=180)
+MGI1 = P(tl=-90, tu=-84, hd=-68, ra=(136, -27), rf=(136, -27), la=(80, 10), lf=(86, 10), t=(200, 8), s=(112, 8), ft=200)
+ex('mgi', 'Mano contro il ginocchio', 'Mano contro il ginocchio',
+   'Sdraiato, ginocchia piegate in alto. Appoggia la mano destra sul ginocchio sinistro: la mano spinge, il ginocchio spinge contro. Nessuno dei due si muove. Tieni 3 secondi respirando, poi cambia lato.', 7,
+   [(0, MGI0), (1.0, MGI1), (4.0, MGI1), (5.0, MGI0), (6.0, M(MGI1)), (9.0, M(MGI1)), (10.0, MGI0)], mat=True, gj=('pel', 'mid'))
+ARC0 = P(tl=90, tu=90, hd=100, t=(-90, 6), s=(-90, 6), ft=-90, a=(-92, 10), f=(-92, 10))
+ARC1 = P(tl=84, tu=70, hd=76, t=(-96, 8), s=(168, 6), ft=150, a=(-100, 12), f=(-112, 12))
+ARC2 = P(tl=60, tu=30, hd=40, t=(-120, 8), s=(150, 6), ft=120, a=(-112, 10), f=(-112, 10))
+ex('arc', 'Posizione dell’arco', 'Posizione dell’arco',
+   'A pancia in giù. Piega le ginocchia e prendi le caviglie con le mani. Spingi i piedi contro le mani: petto e cosce si alzano. Tieni respirando, poi scendi piano. Se non arrivi alle caviglie, fermati prima.', 7,
+   [(0, ARC0), (1.5, ARC1), (3.0, ARC2), (5.0, ARC2), (6.5, ARC1), (8.0, ARC0)], mat=True, view=15)
+SL0 = P(rt=(-28, 4), rs=(-28, 4), rft=60, ra=(20, 12), rf=(30, 12), la=(-30, 12), lf=(-20, 12))
+SL1 = P(rt=(72, 4), rs=(72, 4), rft=160, ra=(-30, 12), rf=(-20, 12), la=(150, 12), lf=(160, 12))
+ex('sldx', 'Slanci della gamba in avanti, destra', 'Slanci della gamba in avanti, destra',
+   'In piedi, se serve tieniti a un muro. Slancia la gamba destra tesa in avanti e poi indietro, come un pendolo, senza inarcare la schiena. Il braccio opposto va in avanti.', 7,
+   [(0, SL0), (0.7, SL1), (1.4, SL0)], view=15, gj=('lto', 'lan'))
+ex('slsx', 'Slanci della gamba in avanti, sinistra', 'Slanci della gamba in avanti, sinistra',
+   'In piedi, se serve tieniti a un muro. Slancia la gamba sinistra tesa in avanti e poi indietro, come un pendolo, senza inarcare la schiena. Il braccio opposto va in avanti.', 7,
+   [(0, M(SL0)), (0.7, M(SL1)), (1.4, M(SL0))], view=-15, gj=('rto', 'ran'))
+TTD1 = P(tu=-4, rt=(-6, 4), rs=(-150, 4), rft=-60, ra=(-16, 14), rf=(-12, 18), la=(20, 14), lf=(40, 14))
+ex('ttd', 'Tocco del tallone dietro', 'Tocco del tallone dietro',
+   'In piedi. Piega un ginocchio e porta il tallone verso il sedere: toccalo con la mano dello stesso lato. Torna giù e cambia. Ritmo svelto, come una corsetta sul posto.', 7,
+   [(0, ST), (0.45, TTD1), (0.9, ST), (1.35, M(TTD1)), (1.8, ST)], view=20, gj=LG)
+
 # Esercizi di postura e "sblocco": si fanno come lo stretching, lenti, fermandosi in ogni posizione.
 def tenuta(kf, tieni=2.5, lento=1.4):
     out, t = [], 0.0
@@ -842,7 +879,7 @@ def tenuta(kf, tieni=2.5, lento=1.4):
     return out
 
 
-LENTI = ['cmdx', 'cmsx', 'rana', 'cvdx', 'cvsx', 'aqdx', 'aqsx', 'gm', 'asc', 'ang', 'cel', 'cob', 'ndx', 'nsx', 'pol', 'ago', 'cnc', 'cl', 'mnt', 'gmu', 'rbt', 'smr']
+LENTI = ['gmw', 'arc', 'cmdx', 'cmsx', 'rana', 'cvdx', 'cvsx', 'aqdx', 'aqsx', 'gm', 'asc', 'ang', 'cel', 'cob', 'ndx', 'nsx', 'pol', 'ago', 'cnc', 'cl', 'mnt', 'gmu', 'rbt', 'smr']
 for _k in LENTI:
     EX[_k]['kf'] = tenuta(EX[_k]['kf']); EX[_k]['T'] = EX[_k]['kf'][-1][0]
     if 'ieni ' not in EX[_k]['cue']:
