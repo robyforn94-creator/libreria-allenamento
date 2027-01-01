@@ -686,6 +686,69 @@ ex('cnc', 'Apri il cancello', 'Apri il cancello',
    'In piedi. Alza un ginocchio davanti, poi aprilo di lato e riportalo giù, come aprire un cancello. Lento. Poi l’altra gamba. Tieniti a un muro se serve.', 0,
    [(0, CN0), (0.9, CN1), (1.8, CN2), (2.6, CN0), (3.5, M(CN1)), (4.4, M(CN2)), (5.2, CN0)], view=50)
 
+# dal profilo spingere_forte (18 video, letti tutti il 1° gennaio 2027)
+PIN1 = P(tl=-35, tu=-38, hd=-20, t=(90, 4), s=(90, 4), ft=175, a=(-25, 12), f=(-25, 12))
+PIN2 = P(tl=-72, tu=-74, hd=-50, t=(72, 4), s=(72, 4), ft=150, a=(-8, 12), f=(-8, 12))
+ex('pin', 'Plank al contrario', 'Plank al contrario',
+   'Seduto, gambe tese, mani a terra dietro, sotto le spalle. Spingi sui talloni e alza il bacino: corpo dritto dalle spalle ai piedi, sguardo in alto. Tieni 20 secondi. Troppo duro? Piega le ginocchia.', 0,
+   [(0, PIN1), (1.2, PIN2), (4.2, PIN2), (5.4, PIN1)], lev=('wr', 'an'), mat=True, gj=('rwr', 'lwr', 'ran', 'lan'))
+RN1 = P(**KNE, a=(85, 10), f=(85, 10))
+RN2 = P(tl=-38, tu=-38, hd=-30, t=(38, 6), s=(-90, 6), ft=-90, a=(100, 10), f=(100, 10))
+ex('rno', 'Discesa in ginocchio all’indietro', 'Discesa in ginocchio all’indietro',
+   'In ginocchio su un tappetino morbido, busto dritto, braccia avanti. Vai indietro piano, in 3 secondi, col corpo dritto dalle ginocchia alla testa: le cosce frenano. Poi torna su. Più facile: scendi solo un po’. Se fa male al ginocchio, fermati.', 0,
+   [(0, RN1), (3, RN2), (3.5, RN2), (5, RN1)], anchor='rkn', mat=True, gj=('rkn', 'lkn', 'rto', 'lto'))
+TY1 = P(tl=118, tu=122, hd=130, t=(-42, 4), s=(-42, 4), ft=45, a=(62, 10), f=(62, 10))
+TY2 = P(tl=96, tu=100, hd=98, t=(-86, 4), s=(-88, 4), ft=0, a=(-55, 30), f=(30, 22))
+ex('fty', 'Flessioni alla Tyson', 'Flessioni alla Tyson',
+   'In posizione di flessione, talloni contro il muro. Porta il bacino indietro a braccia tese, poi scivola avanti col petto vicino a terra e spingi su. Bacino in linea con le spalle, non deve cadere. Più facile: ginocchia a terra.', 0,
+   [(0, PLK), (1.2, TY1), (1.6, TY1), (2.8, TY2), (3.1, TY2), (4.2, PLK)], lev=('wr', 'to'), anchor='rto', mat=True)
+TV1 = P(tl=58, tu=58, hd=60, t=(-58, 4), s=(-58, 4), ft=40, a=(32, 12), f=(32, 12))
+TV2 = P(tl=62, tu=62, hd=64, t=(-62, 4), s=(-62, 4), ft=40, a=(-10, 40), f=(60, 20))
+ex('ftv', 'Flessioni al tavolo', 'Flessioni al tavolo',
+   'Mani sul bordo di un tavolo stabile, corpo dritto e inclinato. Gomiti vicini al corpo, a freccia: porta il petto verso il tavolo e spingi via. Più basso è l’appoggio, più è dura.', 0,
+   [(0, TV1), (1.2, TV2), (1.5, TV2), (2.7, TV1)], anchor='rto', gj=LG, props=(('chair', 'rwr', 0.0, 0),))
+EQ1 = P(lt=(70, 4), ls=(-10, 4), lft=80, a=(22, 14), f=(22, 14))
+EQ2 = P(tl=2, lt=(72, 6), ls=(-8, 6), lft=80, a=(26, 18), f=(26, 18))
+ex('eqdx', 'Equilibrio su un piede, destra', 'Equilibrio sul piede destro',
+   'In piedi sul piede destro, vicino a un appoggio. Alza l’altro ginocchio e guarda un punto fermo. Se la caviglia trema va bene: sta imparando. Prima tieni una mano appoggiata, poi un dito, poi niente.', 0,
+   [(0, SG0), (1, EQ1), (3, EQ2), (5, EQ1), (6, SG0)], anchor='ran')
+ex('eqsx', 'Equilibrio su un piede, sinistra', 'Equilibrio sul piede sinistro',
+   'In piedi sul piede sinistro, vicino a un appoggio. Alza l’altro ginocchio e guarda un punto fermo. Se la caviglia trema va bene: sta imparando. Prima tieni una mano appoggiata, poi un dito, poi niente.', 0,
+   [(0, SG0), (1, M(EQ1)), (3, M(EQ2)), (5, M(EQ1)), (6, SG0)], view=-25, anchor='lan')
+FAH0 = P(rt=(-10, 4), rs=(-90, 4), rft=-90, lt=(85, 4), ls=(0, 4), lft=90, a=(20, 10), f=(60, 10))
+FAH1 = P(tl=-4, tu=-6, hd=-2, rt=(-32, 4), rs=(-90, 4), rft=-90, lt=(95, 4), ls=(-20, 4), lft=90, a=(20, 10), f=(60, 10))
+ex('fadx', 'Bacino avanti in ginocchio, destra', 'Bacino avanti in ginocchio, destra',
+   'Ginocchio destro a terra, piede sinistro avanti. Stringi i glutei e spingi piano il bacino in avanti: senti tirare davanti all’anca destra. Busto dritto. Tieni 30 secondi e respira.', 0,
+   [(0, FAH0), (2.5, FAH1), (6.5, FAH1), (8, FAH0)], mat=True, gj=('rkn', 'rto', 'lan', 'lto'))
+ex('fasx', 'Bacino avanti in ginocchio, sinistra', 'Bacino avanti in ginocchio, sinistra',
+   'Ginocchio sinistro a terra, piede destro avanti. Stringi i glutei e spingi piano il bacino in avanti: senti tirare davanti all’anca sinistra. Busto dritto. Tieni 30 secondi e respira.', 0,
+   [(0, M(FAH0)), (2.5, M(FAH1)), (6.5, M(FAH1)), (8, M(FAH0))], view=-25, mat=True, gj=('lkn', 'lto', 'ran', 'rto'))
+SQP1 = P(tl=28, tu=30, hd=18, t=(118, 10), s=(-38, 10), ft=90, a=(78, 10), f=(78, 10))
+SQP2 = P(tl=24, tu=26, hd=14, t=(120, 10), s=(-38, 10), ft=90, a=(80, 10), f=(80, 10))
+ex('sqp', 'Squat profondo tenendo la sedia', 'Squat profondo tenendo la sedia',
+   'Tieniti a una sedia stabile e scendi in squat più in basso che puoi, talloni a terra. Resta giù col petto alto e respira. 30 secondi.', 0,
+   [(0, SQP1), (3, SQP2), (6, SQP1)], anchor='ran', gj=LG, props=(('chair', 'rwr', 0.03, 0),))
+
+
+# Esercizi di postura e "sblocco": si fanno come lo stretching, lenti, fermandosi in ogni posizione.
+def tenuta(kf, tieni=2.5, lento=1.4):
+    out, t = [], 0.0
+    for i, (ti, p) in enumerate(kf):
+        if i:
+            t += (ti - kf[i - 1][0]) * lento
+        out.append((round(t, 2), p))
+        gia = (i + 1 < len(kf) and kf[i + 1][1] == p) or (i and kf[i - 1][1] == p)
+        if i + 1 < len(kf) and not gia:
+            t += tieni; out.append((round(t, 2), p))
+    return out
+
+
+LENTI = ['gm', 'asc', 'ang', 'cel', 'cob', 'ndx', 'nsx', 'pol', 'ago', 'cnc', 'cl', 'mnt', 'gmu', 'rbt', 'smr']
+for _k in LENTI:
+    EX[_k]['kf'] = tenuta(EX[_k]['kf']); EX[_k]['T'] = EX[_k]['kf'][-1][0]
+    if 'ieni ' not in EX[_k]['cue']:
+        EX[_k]['cue'] += ' Lento: fermati qualche secondo in ogni posizione e respira.'
+
 DAYS = [
     dict(t='Gambe e glutei', k='c', w=['gm', 'sqh', 'gdx', 'gsx'], m=['sq', 'sqm', 'tal'], c=['qdx', 'qsx', 'f4dx', 'f4sx']),
     dict(t='Parte alta e postura', k='c', w=['cw', 'asc', 'gm', 'psc'], m=['fl', 'at', 'ang'], c=['pedx', 'pesx', 'bam', 'res']),

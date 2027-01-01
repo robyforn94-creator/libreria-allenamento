@@ -12,12 +12,32 @@ import video as V
 FASI = [(1, 1, 'Base'), (2, 4, 'Costruzione'), (5, 8, 'Forza'), (9, 13, 'Potenza')]
 TEMPI = [(40, 20), (45, 15), (50, 10), (30, 30)]   # settimane 1-4 di ogni blocco dal 2° in poi
 
+# Due categorie:
+#  - "fisico": esercizi a ripetizioni, nei giri a tempo con la pausa (fase "work");
+#  - "postura": postura, "sblocco" e allungamenti. Si fanno come lo stretching: lenti, tenendo la posizione
+#    e respirando. Vanno solo nel riscaldamento, nel defaticamento e nei giorni di mobilità (fase "tieni"),
+#    mai nei giri a tempo.
+POSTURA = {
+    'gm', 'asc', 'ang', 'cel', 'cob', 'ndx', 'nsx', 'pol', 'ago', 'cnc', 'cl', 'mnt', 'gmu', 'rbt', 'smr', 'res',
+    'qdx', 'qsx', 'f4dx', 'f4sx', 'pedx', 'pesx', 'pdx', 'psx', 'bam', 'gp', 'bfe', 'aig', 'amu', 'sse', 'cag', 'fab',
+    'pav', 'pag', 'pic', 'tsd', 'afl', 'bic', 'mid', 's90', 'cuc', 'fadx', 'fasx', 'sqp',
+}
+# Livello: 1 facile, 2 medio, 3 avanzato (solo nelle fasi finali).
+LIVELLO = dict.fromkeys(POSTURA, 1) | dict(pic=2, cag=2, aig=2, s90=2, afl=2)
+LIVELLO |= dict.fromkeys(
+    'cw cs sk sqh tal gdx gsx adx asx edx esx sed fm pon bd db cldx clsx hdx hsx cal gsd at psc cqz idr gg cls bsg gbg '
+    'cam rec sq cru rra pgi tin ttg sup fg ftv eqdx eqsx tfl tsq'.split(), 1)
+LIVELLO |= dict.fromkeys(
+    'ga scm jj sqm gtp ag hh plk pldx plsx fl aff ssd sgdx sgsx p1g gad sfb cbi tru bar cri mc spr pin'.split(), 2)
+LIVELLO |= dict.fromkeys('fp bdx bsx sj bur rno fty'.split(), 3)
+MAXLIV = {'Base': 2, 'Costruzione': 2, 'Forza': 3, 'Potenza': 3}
+
 # Per ogni fase e giorno: varianti (il blocco sceglie a rotazione). w=riscaldamento, m=centrale, c=defaticamento.
 R = dict(
     gambe_w=[['gm', 'sqh', 'cel', 'tal'], ['cw', 'sqh', 'gdx', 'gsx'], ['gm', 'sqh', 'cldx', 'clsx'], ['cw', 'sqh', 'edx', 'esx'],
-             ['cw', 'sqh', 'cal', 'gm'], ['cw', 'sqh', 'adx', 'asx'], ['cnc', 'sqh', 'sed', 'tal']],
+             ['cw', 'sqh', 'cal', 'gm'], ['cw', 'sqh', 'adx', 'asx'], ['cnc', 'sqh', 'sed', 'tal'], ['cw', 'sqh', 'eqdx', 'eqsx'], ['cw', 'sqh', 'hdx', 'hsx']],
     gambe_c=[['qdx', 'qsx', 'f4dx', 'f4sx'], ['pdx', 'psx', 'f4dx', 'f4sx'], ['qdx', 'qsx', 'cel', 'res'], ['qdx', 'qsx', 'bfe', 'aig'],
-             ['pic', 'fab', 'pav', 'res'], ['s90', 'qdx', 'qsx', 'res']],
+             ['pic', 'fab', 'pav', 'res'], ['s90', 'qdx', 'qsx', 'res'], ['fadx', 'fasx', 'qdx', 'qsx']],
     alto_w=[['cw', 'asc', 'gm', 'psc'], ['cw', 'asc', 'ang', 'cob'], ['cw', 'pol', 'ago', 'asc'], ['cw', 'mnt', 'smr', 'asc']],
     alto_c=[['pedx', 'pesx', 'bam', 'res'], ['pedx', 'pesx', 'cob', 'bam'], ['amu', 'mid', 'bic', 'bam'], ['cuc', 'pedx', 'pesx', 'res']],
     tutto_w=[['cs', 'asc', 'sqh', 'gm'], ['cw', 'jj', 'sqh', 'asc'], ['cw', 'gg', 'sqh', 'asc'], ['cw', 'cnc', 'sqh', 'asc']],
@@ -33,31 +53,31 @@ R = dict(
 M = {
     'Costruzione': dict(
         gambe=[['sq', 'pon', 'idr'], ['aff', 'p1g', 'cqz'], ['sgdx', 'sgsx', 'sqm']],
-        alto=[['fm', 'at', 'psc'], ['fg', 'sup', 'mnt'], ['fl', 'ang', 'tin']],
-        mob=[['gm', 'cel', 'asc', 'ang', 'cob', 'bd', 'ndx', 'nsx', 'bfe', 'res'],
+        alto=[['fm', 'at', 'psc'], ['ftv', 'sup', 'tin'], ['fg', 'pin', 'at']],
+        mob=[['gm', 'cel', 'asc', 'ang', 'cob', 'sqp', 'ndx', 'nsx', 'bfe', 'res'],
              ['cnc', 'mnt', 'smr', 'ago', 'cuc', 's90', 'pic', 'tsd', 'rbt', 'res'],
              ['gm', 'ago', 'amu', 'gmu', 'mid', 'sse', 'cag', 'pav', 'fab', 'res']],
-        tutto=[['aff', 'fl', 'plk'], ['sq', 'fm', 'gtp'], ['pon', 'fg', 'mc']],
-        addome=[['cru', 'rbt', 'db'], ['cri', 'bd', 'plk'], ['bar', 'sfb', 'ttg']],
+        tutto=[['aff', 'fl', 'plk'], ['sq', 'fm', 'gtp'], ['pon', 'ftv', 'mc']],
+        addome=[['cru', 'pgi', 'db'], ['cri', 'bd', 'plk'], ['bar', 'sfb', 'ttg']],
         cardio=[None, ['jj', 'gbg', 'mc'], ['scm', 'cls', 'bsg']],         # None = giorno degli scatti
     ),
-    'Forza': dict(
-        gambe=[['bdx', 'bsx', 'sq'], ['sgdx', 'sgsx', 'pon'], ['aff', 'p1g', 'idr'], ['bdx', 'bsx', 'cqz']],
-        alto=[['fl', 'sup', 'at'], ['fl', 'pgi', 'ang'], ['fp', 'sup', 'mnt'], ['fl', 'at', 'plk']],
-        mob=[['gm', 'cl', 'asc', 'ang', 'psc', 'at', 'cel', 'hdx', 'hsx', 'res'],
+    'Forza': dict(            # gli avanzati (livello 3) solo negli ultimi due blocchi
+        gambe=[['sq', 'ssd', 'cqz'], ['sgdx', 'sgsx', 'p1g'], ['bdx', 'bsx', 'pon'], ['rno', 'aff', 'idr']],
+        alto=[['fl', 'sup', 'at'], ['fl', 'pgi', 'pin'], ['fp', 'sup', 'tin'], ['fty', 'at', 'plk']],
+        mob=[['gm', 'cl', 'asc', 'ang', 'pol', 'mnt', 'cel', 'fadx', 'fasx', 'res'],
              ['cnc', 'ago', 'cuc', 's90', 'pic', 'fab', 'smr', 'mnt', 'rbt', 'res'],
-             ['ago', 'pol', 'gmu', 'tin', 'amu', 'pag', 'pic', 'fab', 'bic', 'res'],
-             ['gm', 'cel', 'cob', 'asc', 'ang', 'db', 'ndx', 'nsx', 'aig', 'res']],
-        tutto=[['bur', 'fp', 'aff'], ['gtp', 'fp', 'sq'], ['sq', 'plk', 'bur'], ['aff', 'fp', 'bar']],
+             ['ago', 'pol', 'gmu', 'smr', 'amu', 'pag', 'pic', 'fab', 'bic', 'res'],
+             ['gm', 'cel', 'cob', 'asc', 'ang', 'sqp', 'ndx', 'nsx', 'aig', 'res']],
+        tutto=[['aff', 'fg', 'mc'], ['gtp', 'sq', 'fg'], ['bur', 'fl', 'sq'], ['bur', 'pin', 'sq']],
         addome=[['plk', 'pldx', 'plsx'], ['hh', 'cri', 'sup'], ['bar', 'rra', 'db'], ['gad', 'cbi', 'tru']],
-        cardio=[None, ['jj', 'mc', 'sj'], ['cls', 'bsg', 'gg'], ['ga', 'gbg', 'mc']],
+        cardio=[None, ['jj', 'mc', 'ga'], ['cls', 'bsg', 'gg'], ['ga', 'sj', 'mc']],
     ),
     'Potenza': dict(
-        gambe=[['sj', 'bdx', 'bsx'], ['sj', 'aff', 'cqz'], ['sgdx', 'sgsx', 'sj'], ['ssd', 'sj', 'p1g'], ['sj', 'aff', 'idr']],
-        alto=[['fl', 'sup', 'psc'], ['fp', 'tin', 'at'], ['fl', 'pgi', 'psc'], ['fl', 'fp', 'plk'], ['fp', 'sup', 'mnt']],
-        mob=[['gm', 'cel', 'cob', 'asc', 'ang', 'db', 'ndx', 'nsx', 'gp', 'res'],
-             ['gm', 'cl', 'asc', 'ang', 'psc', 'at', 'cel', 'hdx', 'hsx', 'res'],
-             ['gm', 'ago', 'gmu', 'tin', 'cag', 'afl', 'pic', 'tsd', 'mid', 'res'],
+        gambe=[['sj', 'bdx', 'bsx'], ['sj', 'aff', 'cqz'], ['sgdx', 'sgsx', 'sj'], ['rno', 'ssd', 'sj'], ['sj', 'bdx', 'bsx']],
+        alto=[['fl', 'sup', 'psc'], ['fp', 'tin', 'at'], ['fty', 'pgi', 'psc'], ['fl', 'fp', 'plk'], ['fty', 'sup', 'pin']],
+        mob=[['gm', 'cel', 'cob', 'asc', 'ang', 'sqp', 'ndx', 'nsx', 'gp', 'res'],
+             ['gm', 'cl', 'asc', 'ang', 'pol', 'mnt', 'cel', 'fadx', 'fasx', 'res'],
+             ['gm', 'ago', 'gmu', 'smr', 'cag', 'afl', 'pic', 'tsd', 'mid', 'res'],
              ['cnc', 'mnt', 'smr', 'cuc', 's90', 'pav', 'bfe', 'aig', 'rbt', 'res'],
              ['ago', 'pol', 'amu', 'sse', 'cag', 'pag', 'fab', 's90', 'bic', 'res']],
         tutto=[['bur', 'mc', 'sq', 'jj'], ['bur', 'fl', 'sgdx', 'sgsx'], ['bur', 'mc', 'sq', 'jj'], ['bur', 'fg', 'aff', 'mc'],
@@ -91,14 +111,21 @@ def test():
     return dict(t='Test e camminata', tratti=[['tfl', 60, 'work'], ['rest', 30, 'rest'], ['tsq', 60, 'work'], ['cam', 450, 'flow']])
 
 
+# Blocco 1: come i video, ma senza esercizi di postura nei giri a tempo (gennaio 2027).
+B1 = {1: dict(m=['fl', 'at', 'sup']),
+      3: dict(m=['aff', 'fg', 'mc']),
+      2: dict(l=['gm', 'cl', 'asc', 'ang', 'cob', 'cel', 'mnt', 'qdx', 'qsx', 'res'])}
+
+
 def blocco1(sett):
-    """Prime 4 settimane: uguali ai video e alla pagina web."""
+    """Prime 4 settimane: come i video e la pagina web (vedi B1)."""
     on, off = V.WK[sett]; out = []
     for i, d in enumerate(V.DAYS):
+        d = {**d, **B1.get(i, {})}
         if d['k'] == 'c':
             out.append(circuito(d['t'], d['w'], d['m'], d['c'], on, off))
         elif d['k'] == 'f':
-            out.append(dict(t=d['t'], tratti=[[k, 60, 'flow'] for k in d['l']]))
+            out.append(dict(t=d['t'], tratti=[[k, 60, 'tieni'] for k in d['l']]))
         elif d['k'] == 's':
             out.append(scatti(d['w'], d['c'], SCATTO_BASE[sett]))
         else:
@@ -123,7 +150,7 @@ def settimana(n):
     g = []
     gm = pick(P['gambe']); g.append(circuito('Gambe e glutei', alt('gambe_w'), gm, alt('gambe_c'), on, off))
     g.append(circuito('Parte alta e postura', alt('alto_w'), pick(P['alto']), alt('alto_c'), on, off))
-    g.append(dict(t='Mobilità e postura', tratti=[[k_, 60, 'flow'] for k_ in pick(P['mob'])]))
+    g.append(dict(t='Mobilità e postura', tratti=[[k_, 60, 'tieni'] for k_ in pick(P['mob'])]))
     tm = pick(P['tutto'])
     g.append(circuito('Tutto il corpo' if len(tm) == 3 else 'Circuito tutto il corpo', alt('tutto_w'), tm,
                       alt('tutto_c') if len(tm) == 3 else [], on, off))
@@ -136,7 +163,7 @@ def settimana(n):
     if scarico:
         g.append(test())
     else:
-        g.append(dict(t='Camminata e mobilità', tratti=[['cam', 300, 'flow']] + [[k_, 60, 'flow'] for k_ in MOB7[b % len(MOB7)]]))
+        g.append(dict(t='Camminata e mobilità', tratti=[['cam', 300, 'flow']] + [[k_, 60, 'tieni'] for k_ in MOB7[b % len(MOB7)]]))
     return dict(n=n, blocco=b, fase=f, lavoro=on, pausa=off, scatto=x, scarico=scarico, giorni=g)
 
 
@@ -148,6 +175,12 @@ def anno():
             assert tot == 600, (s['n'], gi + 1, tot)
             for t in d['tratti']:
                 assert t[0] == 'rest' or t[0] in V.EX, t[0]
+                if t[2] == 'work':
+                    assert t[0] not in POSTURA, ('postura nei giri a tempo', s['n'], t[0])
+                    assert LIVELLO[t[0]] <= MAXLIV[s['fase']], ('troppo difficile', s['n'], t[0])
+                if t[2] in ('tieni', 'cool') and t[0] != 'cw':
+                    assert t[0] in POSTURA, ('non è postura', s['n'], t[0])
+    assert set(LIVELLO) == set(V.EX), set(V.EX) ^ set(LIVELLO)
     return S
 
 

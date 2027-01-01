@@ -139,18 +139,27 @@ META = {
     'pgi': (['addome', 'spalle'], 'forza', ('Marco Sergi', R('DOQpwK1DC8k')), '2026-12-26'),
     'cuc': (['spalle', 'schiena', 'postura'], 'allungamento', ('Marco Sergi', R('DN5etCajCC0')), '2026-12-26'),
     'cnc': (['anche', 'mobilità'], 'mobilità', ('Marco Sergi', R('C3Kyl_jolz8')), '2026-12-26'),
+    'pin': (['glutei', 'schiena', 'spalle'], 'forza', ('spingere_forte', R('DhnO_XQoqim')), '2027-01-01'),
+    'rno': (['gambe', 'ginocchia'], 'forza', ('spingere_forte', R('DhiPgS-o_oa')), '2027-01-01'),
+    'fty': (['petto', 'spalle', 'braccia'], 'forza', ('spingere_forte', R('DhivYsZo9JZ')), '2027-01-01'),
+    'ftv': (['petto', 'braccia'], 'forza', ('spingere_forte', R('DhaDX73IJh_')), '2027-01-01'),
+    'eqdx': (['gambe', 'polpacci'], 'equilibrio', ('spingere_forte', R('DhccybGodix')), '2027-01-01'),
+    'eqsx': (['gambe', 'polpacci'], 'equilibrio', ('spingere_forte', R('DhccybGodix')), '2027-01-01'),
+    'fadx': (['anche', 'postura'], 'allungamento', ('spingere_forte', R('DhnJHI9oKM3')), '2027-01-01'),
+    'fasx': (['anche', 'postura'], 'allungamento', ('spingere_forte', R('DhnJHI9oKM3')), '2027-01-01'),
+    'sqp': (['gambe', 'anche', 'mobilità'], 'mobilità', ('spingere_forte', R('DhZU5kOotTb')), '2027-01-01'),
 }
 COPPIE = [('gdx', 'gsx'), ('qdx', 'qsx'), ('f4dx', 'f4sx'), ('pedx', 'pesx'), ('pdx', 'psx'), ('bdx', 'bsx'), ('adx', 'asx'),
-          ('edx', 'esx'), ('ndx', 'nsx'), ('hdx', 'hsx'), ('pldx', 'plsx'), ('cldx', 'clsx'), ('sgdx', 'sgsx')]
+          ('edx', 'esx'), ('ndx', 'nsx'), ('hdx', 'hsx'), ('pldx', 'plsx'), ('cldx', 'clsx'), ('sgdx', 'sgsx'), ('eqdx', 'eqsx'), ('fadx', 'fasx')]
 
 # Programmi "a tema" da 10 minuti: l'app sceglie a caso dai gruppi (un gruppo dx+sx occupa 2 posti).
 # Tempo: riscaldamento n×30" + giri × principali × (lavoro+pausa = 60") + defaticamento n×30" = 600".
 FOCUS = [
-    dict(id='gambe', nome='Gambe e glutei', risc=[['gm'], ['sqh'], ['cw'], ['tal'], ['cel'], ['sed'], ['cnc']],
-         princ=[['sq'], ['sj'], ['bdx', 'bsx'], ['aff'], ['sqm'], ['pon'], ['tal'], ['edx', 'esx'], ['ssd'], ['cqz'], ['sgdx', 'sgsx'], ['idr'], ['p1g']],
-         def_=[['qdx', 'qsx'], ['f4dx', 'f4sx'], ['pdx', 'psx'], ['cel'], ['res'], ['bfe'], ['aig'], ['pic'], ['fab'], ['pav'], ['s90']]),
+    dict(id='gambe', nome='Gambe e glutei', risc=[['gm'], ['sqh'], ['cw'], ['tal'], ['cel'], ['sed'], ['cnc'], ['sqp'], ['eqdx', 'eqsx']],
+         princ=[['sq'], ['sj'], ['bdx', 'bsx'], ['aff'], ['sqm'], ['pon'], ['tal'], ['edx', 'esx'], ['ssd'], ['cqz'], ['sgdx', 'sgsx'], ['idr'], ['p1g'], ['rno'], ['eqdx', 'eqsx']],
+         def_=[['qdx', 'qsx'], ['f4dx', 'f4sx'], ['pdx', 'psx'], ['cel'], ['res'], ['bfe'], ['aig'], ['pic'], ['fab'], ['pav'], ['s90'], ['fadx', 'fasx']]),
     dict(id='alto', nome='Parte alta e postura', risc=[['cw'], ['asc'], ['gm'], ['psc'], ['ang']],
-         princ=[['fl'], ['fm'], ['fg'], ['fp'], ['at'], ['psc'], ['plk'], ['sup'], ['tin'], ['gmu'], ['pgi'], ['mnt']], def_=[['pedx', 'pesx'], ['bam'], ['res'], ['asc'], ['amu'], ['mid'], ['bic'], ['cuc']]),
+         princ=[['fl'], ['fm'], ['fg'], ['fp'], ['at'], ['psc'], ['plk'], ['sup'], ['tin'], ['pgi'], ['pin'], ['fty'], ['ftv']], def_=[['pedx', 'pesx'], ['bam'], ['res'], ['asc'], ['amu'], ['mid'], ['bic'], ['cuc'], ['gmu'], ['mnt']]),
     dict(id='addome', nome='Addome', risc=[['gm'], ['bd'], ['asc'], ['db'], ['rbt'], ['smr']],
          princ=[['ag'], ['hh'], ['plk'], ['pldx', 'plsx'], ['db'], ['mc'], ['sup'], ['gsd'], ['gad'], ['cbi'], ['tru'], ['ttg'], ['gtp'], ['sfb'], ['gbg'], ['bar'], ['cri'], ['cru'], ['rra'], ['pgi']], def_=[['bam'], ['gp'], ['cob'], ['res'], ['bfe'], ['aig'], ['rbt']]),
     dict(id='cardio', nome='Cardio', risc=[['cw'], ['cs'], ['sk'], ['jj'], ['sqh']],
@@ -158,12 +167,12 @@ FOCUS = [
     dict(id='ginocchia', nome='Ginocchia forti (dolce)', risc=[['cw'], ['adx', 'asx'], ['sqh']],
          princ=[['gdx', 'gsx'], ['edx', 'esx'], ['adx', 'asx'], ['sqm'], ['sed'], ['tal'], ['cldx', 'clsx']],
          def_=[['qdx', 'qsx'], ['pdx', 'psx'], ['res']]),
-    dict(id='schiena', nome='Schiena e postura', risc=[['gm'], ['cel'], ['asc'], ['cob']],
-         princ=[['bd'], ['sup'], ['pon'], ['hdx', 'hsx'], ['at'], ['ang'], ['cqz'], ['gmu'], ['tin'], ['p1g'], ['mnt'], ['smr']], def_=[['ndx', 'nsx'], ['bam'], ['gp'], ['res'], ['bfe'], ['sse'], ['tsd'], ['ago'], ['cuc'], ['rbt']]),
+    dict(id='schiena', nome='Schiena e postura', risc=[['gm'], ['cel'], ['asc'], ['cob'], ['ang'], ['mnt'], ['smr']],
+         princ=[['bd'], ['sup'], ['pon'], ['hdx', 'hsx'], ['at'], ['cqz'], ['tin'], ['p1g'], ['pin']], def_=[['fadx', 'fasx'], ['gmu'], ['ndx', 'nsx'], ['bam'], ['gp'], ['res'], ['bfe'], ['sse'], ['tsd'], ['ago'], ['cuc'], ['rbt']]),
     dict(id='postura', nome='Postura e flessibilità', risc=[['gm'], ['asc'], ['ago'], ['pol'], ['cel'], ['cw'], ['cnc'], ['mnt']],
-         princ=[['amu'], ['gmu'], ['mid'], ['tin'], ['sse'], ['cag'], ['pav'], ['pag'], ['pic'], ['tsd'], ['fab'], ['afl'], ['bic'], ['ang'], ['at'], ['s90'], ['cuc'], ['smr']],
-         def_=[['bam'], ['gp'], ['bfe'], ['res'], ['f4dx', 'f4sx'], ['pedx', 'pesx'], ['rbt']],
-         nota='Allungamenti lenti e rinforzo della schiena alta: tieni la posizione e respira, senza molleggiare e mai fino al dolore. Migliora postura ed elasticità; per il grasso della pancia alternalo ai giorni più intensi.'),
+         princ=[['amu'], ['gmu'], ['mid'], ['sse'], ['cag'], ['pav'], ['pag'], ['pic'], ['tsd'], ['fab'], ['afl'], ['bic'], ['ang'], ['s90'], ['cuc'], ['smr'], ['sqp'], ['fadx', 'fasx']],
+         def_=[['bam'], ['gp'], ['bfe'], ['res'], ['f4dx', 'f4sx'], ['pedx', 'pesx'], ['rbt']], tenuta=True,
+         nota='Tutto come lo stretching: ogni esercizio 1 minuto, lento, tieni la posizione e respira, senza molleggiare e mai fino al dolore. Migliora postura ed elasticità; per il grasso della pancia alternalo ai giorni più intensi.'),
     dict(id='tutto', nome='Tutto il corpo', risc=[['cs'], ['gm'], ['asc'], ['sqh']],
          princ=[['bur'], ['fl'], ['sq'], ['mc'], ['aff'], ['plk'], ['pon'], ['gtp'], ['sgdx', 'sgsx'], ['bar']], def_=[['cw'], ['f4dx', 'f4sx'], ['bam'], ['res'], ['cuc']]),
     dict(id='bruciagrassi', nome='Brucia grassi in piedi', risc=[['cw'], ['cs'], ['sqh'], ['cal'], ['bsg']],
@@ -215,6 +224,9 @@ def md5(p):
     return hashlib.md5(open(p, 'rb').read()).hexdigest()
 
 
+RIFAI = set(filter(None, os.environ.get('RIFAI', '').split(',')))
+
+
 def main(lib, only_new=False):
     V.STILE = 'persona'
     for kg in CORPI:
@@ -230,7 +242,7 @@ def main(lib, only_new=False):
         V.BMI = kg / ALT_RIF ** 2
         d = cartella_corpo(lib, kg)
         for k, e in V.EX.items():
-            clip(e, os.path.join(d, k), not only_new)
+            clip(e, os.path.join(d, k), not only_new or k in RIFAI)
         if kg != CORPI[0]:
             hc[str(kg)] = {k: md5(os.path.join(d, k + '.mp4')) for k in V.EX}
         rit = dict(k='rit', kf=[(0, V.P(a=(0, 14), f=(6, 14))), (1, V.P(a=(0, 14), f=(6, 14)))], T=1, view=35, anchor='pel',
@@ -242,15 +254,21 @@ def main(lib, only_new=False):
     for k, e in V.EX.items():
         z, t, f, dt = META[k]
         es.append(dict(id=k, nome=e['name'], voce=e['tts'], spiegazione=e['cue'], zone=z, tipo=t, fonte=fonte(f),
+                       categoria='postura' if k in PI.POSTURA else 'fisico', livello=PI.LIVELLO[k],
                        clip='clip/%s.mp4' % k, anteprima='clip/%s.jpg' % k, ciclo=round(e['T'], 2),
                        altro_lato=pair.get(k, ''), aggiunto=dt,
                        hash=hashlib.md5(open(os.path.join(lib, 'clip', k + '.mp4'), 'rb').read()).hexdigest()))
     piano = dict(formato=2, settimane=PI.anno(),
                  fasi=[dict(nome=n, da=(a - 1) * 4 + 1, a=z * 4) for a, z, n in PI.FASI])
+    for f in FOCUS:
+        for g in f['princ']:
+            for k in g:
+                assert f.get('tenuta') or k not in PI.POSTURA, (f['id'], k)
     focus = []
     for f in FOCUS:
         g = dict(id=f['id'], nome=f['nome'], riscaldamento=f['risc'], principali=f['princ'], defaticamento=f['def_'],
-                 n_principali=f.get('n_princ', 3), giri=2, fisso=f.get('fisso', False), nota=f.get('nota', ''))
+                 n_principali=f.get('n_princ', 3), giri=2, fisso=f.get('fisso', False), nota=f.get('nota', ''),
+                 tenuta=f.get('tenuta', False))
         n_r = 4; n_d = (600 - n_r * 30 - g['giri'] * g['n_principali'] * 60) // 30
         g['n_riscaldamento'], g['n_defaticamento'] = n_r, n_d
         focus.append(g)

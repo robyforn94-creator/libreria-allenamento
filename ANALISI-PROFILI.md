@@ -270,3 +270,48 @@ Profili nuovi: **kivenro.flexibility** (Kevin, allungamenti), **_markour_** (Mar
 
 - Marco Sergi spiega bene un punto: la «pancia gonfia» spesso è un addome debole o allungato dalla postura. Questi esercizi aiutano la postura e il tono. **Il grasso della pancia però cala solo con movimento costante e alimentazione.**
 - Le animazioni sono semplificate. «Mento indietro» e «Schiena incollata a terra» sono movimenti piccoli: leggi bene la spiegazione.
+
+# Profilo _spingere_forte_ (1° gennaio 2027)
+
+## Quanto ho letto
+- **18 post su 18** (tutto il profilo, aperto il 26 dicembre 2026). Tutti video di circa 35 secondi.
+- Per ogni video: voce trascritta e 1 immagine al secondo, guardate davvero.
+- Costo: 4 crediti Firecrawl.
+
+## Esercizi nuovi (7 movimenti, 9 voci)
+| Esercizio | Livello | Categoria | Video |
+|---|---|---|---|
+| Plank al contrario | medio | fisico | DhnO_XQoqim |
+| Discesa in ginocchio all’indietro | avanzato | fisico | DhiPgS-o_oa |
+| Flessioni alla Tyson | avanzato | fisico | DhivYsZo9JZ |
+| Flessioni al tavolo | facile | fisico | DhaDX73IJh_ |
+| Equilibrio su un piede (destra e sinistra) | facile | fisico | DhccybGodix |
+| Bacino avanti in ginocchio (destra e sinistra) | facile | postura | DhnJHI9oKM3 |
+| Squat profondo tenendo la sedia | facile | postura | DhZU5kOotTb |
+
+## Cosa NON ho preso
+- Squat col bicchiere, sfida squat di gennaio, 100 squat al giorno: è lo squat, già presente.
+- Flessioni fatte bene, ponte coi piedi vicini, plank col bacino giusto: consigli su esercizi già presenti (li ho usati per le spiegazioni).
+- Postura al muro, braccia al muro, petto su da prono: già presenti (mento indietro, angeli al muro, spinta in su).
+- «5 minuti in ufficio»: seduto piano, flessioni al muro lente, punte: già presenti.
+- Video di consigli senza esercizi nuovi: addominali e pancia, ripartire dopo una pausa.
+
+# Categorie e livelli (1° gennaio 2027)
+Ogni esercizio ora ha:
+- **categoria**: «fisico» (a ripetizioni, nei giri a tempo con pausa) oppure «postura» (postura, sblocco e allungamenti).
+- **livello**: facile, medio, avanzato.
+
+Regole del piano:
+- Gli esercizi di **postura** si fanno come lo stretching: lenti, tenendo la posizione e respirando. Stanno solo nel riscaldamento, nel defaticamento e nei giorni di mobilità (fase «Tieni e respira»). Mai nei giri a tempo.
+- 14 esercizi di postura (15 voci) che prima erano animati come ripetizioni ora sono lenti, con una pausa in ogni posizione: gatto-mucca, rotazioni con l’asciugamano, angeli al muro, camminata dell’elefante, spinta in su, scorrimento del nervo, pollici indietro, rotazione a quattro zampe, apri il cancello, flessioni del collo, mento indietro, gomiti al muro, schiena a terra, schiena al muro.
+- Gli **avanzati** (flessioni a piramide, squat bulgaro, squat con salto, burpee, discesa in ginocchio, flessioni alla Tyson) arrivano solo dagli ultimi blocchi della fase Forza (settimana 25) e nella fase Potenza.
+- Fasi Base e Costruzione: solo facili e medi.
+- Il programma a tema «Postura e flessibilità» è tutto a tenuta: 1 minuto per esercizio, senza giri a tempo.
+
+| | Facile | Medio | Avanzato |
+|---|---|---|---|
+| Fisico | 45 | 25 | 7 |
+| Postura | 39 | 5 | 0 |
+
+## Nota onesta
+- Livelli e categorie li ho decisi io, pensando a una persona di 90 kg che parte da zero. Se un esercizio ti sembra nella categoria sbagliata, dimmelo e lo sposto.
