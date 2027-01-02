@@ -866,6 +866,34 @@ ex('ttd', 'Tocco del tallone dietro', 'Tocco del tallone dietro',
    'In piedi. Piega un ginocchio e porta il tallone verso il sedere: toccalo con la mano dello stesso lato. Torna giù e cambia. Ritmo svelto, come una corsetta sul posto.', 7,
    [(0, ST), (0.45, TTD1), (0.9, ST), (1.35, M(TTD1)), (1.8, ST)], view=20, gj=LG)
 
+# postura della schiena, da schede di fisioterapia NHS (2 gennaio 2027)
+SF0 = P(tl=90, tu=88, hd=94, **PRF, a=(70, 14), f=(92, 10))
+SF1 = P(tl=90, tu=62, hd=70, **PRF, a=(4, 14), f=(90, 10))
+ex('sfi', 'Sfinge', 'Sfinge',
+   'A pancia in giù. Appoggiati sugli avambracci, gomiti sotto le spalle. Alza piano il petto, il bacino resta a terra. Spalle basse, collo lungo. Tieni e respira.', 8,
+   [(0, SF0), (2, SF1), (6, SF1), (8, SF0)], mat=True, gj=('pel', 'rkn', 'lkn', 'rto', 'lto'))
+AY0 = P(tl=90, tu=90, hd=100, **PRF, a=(92, 45), f=(92, 45))
+AY1 = P(tl=90, tu=86, hd=92, **PRF, a=(112, 45), f=(114, 45))
+ex('ay', 'Alzate a Y', 'Alzate a ipsilon',
+   'A pancia in giù, braccia in alto aperte a Y, pollici verso l’alto. Stringi le scapole verso il basso e alza le braccia di poco. Tieni 3 secondi e scendi piano.', 8,
+   [(0, AY0), (1, AY1), (3, AY1), (4, AY0)], view=70, mat=True, gj=('pel', 'mid'))
+ES0 = P(**SED, t=(90, 22), s=(0, 10), ft=90, ra=(150, 50), rf=(300, 50), la=(150, 50), lf=(300, 50))
+ES1 = P(tl=-6, tu=-34, hd=-30, t=(90, 22), s=(0, 10), ft=90, ra=(176, 50), rf=(300, 50), la=(176, 50), lf=(300, 50))
+ex('esd', 'Schiena indietro sulla sedia', 'Schiena indietro sulla sedia',
+   'Seduto su una sedia con lo schienale, piedi a terra. Mani dietro la nuca. Piegati piano all’indietro sopra lo schienale: si muove la parte alta della schiena, non il collo. Torna dritto.', 8,
+   [(0, ES0), (2, ES1), (4, ES1), (6, ES0)], view=20, gj=LG, props=(('chair', 'pel', -0.04, -1),))
+SC0 = P(**SED, t=(90, 22), s=(0, 10), ft=90)
+SC1 = P(tl=-14, tu=18, hd=30, t=(90, 22), s=(0, 10), ft=90, a=(20, 10), f=(70, 10))
+SC2 = P(tl=4, tu=-6, hd=-2, t=(90, 22), s=(0, 10), ft=90, a=(24, 10), f=(70, 10))
+ex('scd', 'Seduto curvo e dritto', 'Seduto curvo e dritto',
+   'Seduto su uno sgabello o sul bordo della sedia. Lasciati andare curvo, con la schiena tonda. Poi siediti alto, petto in fuori e schiena un po’ inarcata. Lento, col respiro.', 8,
+   [(0, SC0), (2, SC1), (4, SC1), (6, SC2), (8, SC2), (10, SC0)], view=20, gj=LG, props=(('chair', 'pel', -0.04),))
+AT0 = P(tl=-90, tu=-96, hd=-86, t=(138, 4), s=(32, 4), ft=90, a=(170, 14), f=(176, 14))
+AT1 = P(tl=-90, tu=-98, hd=-88, t=(138, 4), s=(32, 4), ft=90, a=(262, 14), f=(268, 14))
+ex('ats', 'Apertura sull’asciugamano', 'Apertura sull’asciugamano',
+   'Arrotola un asciugamano e mettilo sotto le scapole. Sdraiati, ginocchia piegate. Porta piano le braccia sopra la testa verso il pavimento, respira, poi riportale su. Lento.', 8,
+   [(0, AT0), (2.5, AT1), (5, AT1), (7.5, AT0)], mat=True, gj=TORSO, props=(('roll', 'ch'),))
+
 # Esercizi di postura e "sblocco": si fanno come lo stretching, lenti, fermandosi in ogni posizione.
 def tenuta(kf, tieni=2.5, lento=1.4):
     out, t = [], 0.0
@@ -879,7 +907,7 @@ def tenuta(kf, tieni=2.5, lento=1.4):
     return out
 
 
-LENTI = ['gmw', 'arc', 'cmdx', 'cmsx', 'rana', 'cvdx', 'cvsx', 'aqdx', 'aqsx', 'gm', 'asc', 'ang', 'cel', 'cob', 'ndx', 'nsx', 'pol', 'ago', 'cnc', 'cl', 'mnt', 'gmu', 'rbt', 'smr']
+LENTI = ['gmw', 'arc', 'sfi', 'esd', 'scd', 'ats', 'cmdx', 'cmsx', 'rana', 'cvdx', 'cvsx', 'aqdx', 'aqsx', 'gm', 'asc', 'ang', 'cel', 'cob', 'ndx', 'nsx', 'pol', 'ago', 'cnc', 'cl', 'mnt', 'gmu', 'rbt', 'smr']
 for _k in LENTI:
     EX[_k]['kf'] = tenuta(EX[_k]['kf']); EX[_k]['T'] = EX[_k]['kf'][-1][0]
     if 'ieni ' not in EX[_k]['cue']:

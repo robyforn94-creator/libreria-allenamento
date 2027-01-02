@@ -419,3 +419,34 @@ Tutti «fisici». Nessuno di postura.
 | Fisici | 57 | 29 | 10 | 96 |
 | Postura | 46 | 8 | 0 | 54 |
 | **Tutti** | 103 | 37 | 10 | **150** |
+
+# Esercizi per la postura della schiena (2 gennaio 2027)
+
+Richiesta di Roberto: altri esercizi per la postura, soprattutto della schiena.
+Fonti: schede di fisioterapia degli ospedali pubblici inglesi (NHS), non profili Instagram.
+
+## Esercizi nuovi (5)
+| Esercizio | Tipo | Livello | Fonte |
+|---|---|---|---|
+| Sfinge | postura | facile | [NHS Cambridge](https://www.cuh.nhs.uk/patient-information/back-mobility-exercises) |
+| Seduto curvo e dritto | postura | facile | [NHS Cambridge](https://www.cuh.nhs.uk/patient-information/back-mobility-exercises) |
+| Schiena indietro sulla sedia | postura | facile | [NHS TIMS](https://www.tims.nhs.uk/wp-content/uploads/2024/08/TIMS-Managing-Thoracic-Back-Pain-July-2024.pdf) |
+| Apertura sull’asciugamano | postura | facile | [NHS CHCP](https://www.chcpmsk.org.uk/uploads/resource/document/123/New_onset_of_upper_back_pain_-_MODERATE.pdf) |
+| Alzate a Y | fisico | facile | [NHS Wigan](https://www.wwl.nhs.uk/media/.leaflets/657835a18e50d7.90662950.pdf) |
+
+## Dove li trovi
+- Piano di 52 settimane: riscaldamento e defaticamento della parte alta, giorni di mobilità, camminata e mobilità; alzate a Y nella parte alta.
+- Programmi a tema: «Schiena e postura», «Parte alta e postura», «Postura e flessibilità».
+
+## Cosa NON ho preso
+- Alzate a W: nel disegno non si distinguono dalle alzate a Y.
+- Rotazione del busto da seduto e «libro aperto» sul fianco: il disegno non sa ruotare il busto.
+- Piegamento laterale da seduto: il disegno non sa piegare il busto di lato.
+- Già presenti: gatto-mucca, cobra, posizione del bambino, ginocchia al petto, mento indietro, rotazione a quattro zampe, angeli al muro, alzate a T, superman, bird dog.
+
+## Totale
+| | Facili | Medi | Avanzati | Totale |
+|---|---|---|---|---|
+| Fisici | 58 | 29 | 10 | 97 |
+| Postura | 50 | 8 | 0 | 58 |
+| **Tutti** | 108 | 37 | 10 | **155** |

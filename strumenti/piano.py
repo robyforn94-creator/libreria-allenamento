@@ -21,13 +21,13 @@ POSTURA = {
     'gm', 'asc', 'ang', 'cel', 'cob', 'ndx', 'nsx', 'pol', 'ago', 'cnc', 'cl', 'mnt', 'gmu', 'rbt', 'smr', 'res',
     'qdx', 'qsx', 'f4dx', 'f4sx', 'pedx', 'pesx', 'pdx', 'psx', 'bam', 'gp', 'bfe', 'aig', 'amu', 'sse', 'cag', 'fab',
     'pav', 'pag', 'pic', 'tsd', 'afl', 'bic', 'mid', 's90', 'cuc', 'fadx', 'fasx', 'sqp',
-    'cmdx', 'cmsx', 'rana', 'cvdx', 'cvsx', 'aqdx', 'aqsx', 'vuo', 'gmw', 'arc',
+    'cmdx', 'cmsx', 'rana', 'cvdx', 'cvsx', 'aqdx', 'aqsx', 'vuo', 'gmw', 'arc', 'sfi', 'esd', 'scd', 'ats',
 }
 # Livello: 1 facile, 2 medio, 3 avanzato (solo nelle fasi finali).
 LIVELLO = dict.fromkeys(POSTURA, 1) | dict(pic=2, cag=2, aig=2, s90=2, afl=2, cmdx=2, cmsx=2, arc=2)
 LIVELLO |= dict.fromkeys(
     'cw cs sk sqh tal gdx gsx adx asx edx esx sed fm pon bd db cldx clsx hdx hsx cal gsd at psc cqz idr gg cls bsg gbg '
-    'cam rec sq cru rra pgi tin ttg sup fg ftv eqdx eqsx tfl tsq tcp cfdx cfsx addx adsx gwdx gwsx ttl mgi sldx slsx ttd'.split(), 1)
+    'cam rec sq cru rra pgi tin ttg sup fg ftv eqdx eqsx tfl tsq tcp cfdx cfsx addx adsx gwdx gwsx ttl mgi sldx slsx ttd ay'.split(), 1)
 LIVELLO |= dict.fromkeys(
     'ga scm jj sqm gtp ag hh plk pldx plsx fl aff ssd sgdx sgsx p1g gad sfb cbi tru bar cri mc spr pin hts ors val bru'.split(), 2)
 LIVELLO |= dict.fromkeys('fp bdx bsx sj bur rno fty fdi trg stl'.split(), 3)
@@ -39,8 +39,8 @@ R = dict(
              ['cw', 'sqh', 'cal', 'gm'], ['cw', 'sqh', 'adx', 'asx'], ['cnc', 'sqh', 'sed', 'tal'], ['cw', 'sqh', 'eqdx', 'eqsx'], ['cw', 'sqh', 'hdx', 'hsx'], ['cw', 'sqh', 'cvdx', 'cvsx'], ['cw', 'sqh', 'sldx', 'slsx']],
     gambe_c=[['qdx', 'qsx', 'f4dx', 'f4sx'], ['pdx', 'psx', 'f4dx', 'f4sx'], ['qdx', 'qsx', 'cel', 'res'], ['qdx', 'qsx', 'bfe', 'aig'],
              ['pic', 'fab', 'pav', 'res'], ['s90', 'qdx', 'qsx', 'res'], ['fadx', 'fasx', 'qdx', 'qsx'], ['cmdx', 'cmsx', 'rana', 'res'], ['aqdx', 'aqsx', 'qdx', 'qsx'], ['gmw', 'pdx', 'psx', 'res']],
-    alto_w=[['cw', 'asc', 'gm', 'psc'], ['cw', 'asc', 'ang', 'cob'], ['cw', 'pol', 'ago', 'asc'], ['cw', 'mnt', 'smr', 'asc']],
-    alto_c=[['pedx', 'pesx', 'bam', 'res'], ['pedx', 'pesx', 'cob', 'bam'], ['amu', 'mid', 'bic', 'bam'], ['cuc', 'pedx', 'pesx', 'res']],
+    alto_w=[['cw', 'asc', 'gm', 'psc'], ['cw', 'asc', 'ang', 'cob'], ['cw', 'pol', 'ago', 'asc'], ['cw', 'mnt', 'smr', 'asc'], ['cw', 'scd', 'esd', 'asc']],
+    alto_c=[['pedx', 'pesx', 'bam', 'res'], ['pedx', 'pesx', 'cob', 'bam'], ['amu', 'mid', 'bic', 'bam'], ['cuc', 'pedx', 'pesx', 'res'], ['sfi', 'ats', 'bam', 'res']],
     tutto_w=[['cs', 'asc', 'sqh', 'gm'], ['cw', 'jj', 'sqh', 'asc'], ['cw', 'gg', 'sqh', 'asc'], ['cw', 'cnc', 'sqh', 'asc']],
     tutto_c=[['cw', 'f4dx', 'f4sx', 'res'], ['cw', 'qdx', 'qsx', 'res'], ['cw', 'cuc', 's90', 'res']],
     addome_w=[['gm', 'bd', 'asc', 'db'], ['gm', 'cob', 'asc', 'at'], ['rbt', 'smr', 'gm', 'bd'], ['gm', 'ttg', 'asc', 'bd'], ['rbt', 'ttl', 'gm', 'bd']],
@@ -54,9 +54,9 @@ R = dict(
 M = {
     'Costruzione': dict(
         gambe=[['sq', 'addx', 'adsx'], ['aff', 'p1g', 'cqz'], ['sgdx', 'sgsx', 'sqm']],
-        alto=[['fm', 'at', 'psc'], ['ftv', 'sup', 'tin'], ['fg', 'pin', 'at']],
+        alto=[['fm', 'at', 'psc'], ['ftv', 'sup', 'tin'], ['fg', 'pin', 'ay']],
         mob=[['gm', 'cel', 'asc', 'ang', 'cob', 'sqp', 'ndx', 'nsx', 'rana', 'res'],
-             ['cnc', 'mnt', 'smr', 'ago', 'cuc', 's90', 'pic', 'tsd', 'rbt', 'res'],
+             ['cnc', 'mnt', 'smr', 'ago', 'cuc', 'sfi', 'pic', 'tsd', 'ats', 'res'],
              ['gm', 'ago', 'amu', 'gmu', 'mid', 'sse', 'cag', 'aqdx', 'aqsx', 'res']],
         tutto=[['aff', 'fl', 'plk'], ['sq', 'fm', 'gtp'], ['pon', 'ftv', 'bru']],
         addome=[['cru', 'pgi', 'db'], ['mgi', 'bd', 'plk'], ['tcp', 'cfdx', 'cfsx']],
@@ -64,7 +64,7 @@ M = {
     ),
     'Forza': dict(            # gli avanzati (livello 3) solo negli ultimi due blocchi
         gambe=[['sq', 'ssd', 'cqz'], ['gwdx', 'gwsx', 'hts'], ['bdx', 'bsx', 'pon'], ['rno', 'aff', 'idr']],
-        alto=[['fl', 'sup', 'at'], ['fl', 'pgi', 'pin'], ['fp', 'sup', 'tin'], ['fty', 'at', 'plk']],
+        alto=[['fl', 'sup', 'at'], ['fl', 'ay', 'pin'], ['fp', 'sup', 'tin'], ['fty', 'at', 'plk']],
         mob=[['gm', 'cl', 'asc', 'ang', 'pol', 'mnt', 'cel', 'fadx', 'fasx', 'res'],
              ['cnc', 'ago', 'cuc', 's90', 'pic', 'cmdx', 'cmsx', 'mnt', 'rbt', 'res'],
              ['ago', 'pol', 'gmu', 'smr', 'amu', 'pag', 'pic', 'fab', 'vuo', 'res'],
@@ -88,7 +88,7 @@ M = {
     ),
 }
 SCATTO_BASE = {1: 20, 2: 25, 3: 30, 4: 30}
-MOB7 = [['gm', 'cel', 'cob', 'bam', 'res'], ['cnc', 'mnt', 'cuc', 'rbt', 'res'], ['gm', 'ago', 's90', 'bfe', 'res']]
+MOB7 = [['gm', 'cel', 'cob', 'bam', 'res'], ['cnc', 'mnt', 'cuc', 'rbt', 'res'], ['gm', 'ago', 's90', 'bfe', 'res'], ['scd', 'esd', 'sfi', 'ats', 'res']]
 
 
 PREP = 5          # secondi per cambiare posizione e vedere l'esercizio che arriva (gennaio 2027)
