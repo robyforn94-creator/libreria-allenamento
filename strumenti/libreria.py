@@ -179,6 +179,13 @@ META = {
     'esd': (['schiena', 'postura'], 'allungamento', 'nhs_tims', '2027-01-02'),
     'scd': (['schiena', 'postura'], 'allungamento', 'nhs_cuh', '2027-01-02'),
     'ats': (['schiena', 'petto', 'postura'], 'allungamento', 'chcp', '2027-01-02'),
+    # andrea_perico_wellnesscoach89 (ultimi 108 post, 2 gennaio 2027): schiena e petto chiuso
+    'fsd': (['petto', 'anche', 'schiena', 'postura'], 'allungamento', ('andrea_perico_wellnesscoach89', R('DXo9gBfkQkd')), '2027-01-02'),
+    'lbdx': (['schiena', 'petto', 'postura'], 'allungamento', ('andrea_perico_wellnesscoach89', R('DVwAUwxDCNy')), '2027-01-02'),
+    'lbsx': (['schiena', 'petto', 'postura'], 'allungamento', ('andrea_perico_wellnesscoach89', R('DVwAUwxDCNy')), '2027-01-02'),
+    'apd': (['petto', 'spalle', 'postura'], 'allungamento', ('andrea_perico_wellnesscoach89', R('DWCC47QDLos')), '2027-01-02'),
+    'ovdx': (['collo', 'spalle', 'postura'], 'allungamento', ('andrea_perico_wellnesscoach89', R('DezKv_oxQat')), '2027-01-02'),
+    'ovsx': (['collo', 'spalle', 'postura'], 'allungamento', ('andrea_perico_wellnesscoach89', R('DezKv_oxQat')), '2027-01-02'),
     'gmw': (['gambe', 'circolazione'], 'allungamento', ('francescosforza_pt', R('DhnOx7GMhrp')), '2027-01-01'),
     'ttl': (['addome'], 'forza', ('francescosforza_pt', R('Dg8RCs0I9tr')), '2027-01-01'),
     'mgi': (['addome'], 'forza', ('francescosforza_pt', R('Dg8RCs0I9tr')), '2027-01-01'),
@@ -188,7 +195,7 @@ META = {
     'ttd': (['gambe', 'cardio'], 'cardio', ('francescosforza_pt', R('DhCrOxhoQuS')), '2027-01-01'),
 }
 COPPIE = [('gdx', 'gsx'), ('qdx', 'qsx'), ('f4dx', 'f4sx'), ('pedx', 'pesx'), ('pdx', 'psx'), ('bdx', 'bsx'), ('adx', 'asx'),
-          ('edx', 'esx'), ('ndx', 'nsx'), ('hdx', 'hsx'), ('pldx', 'plsx'), ('cldx', 'clsx'), ('sgdx', 'sgsx'), ('eqdx', 'eqsx'), ('fadx', 'fasx'), ('cfdx', 'cfsx'), ('cmdx', 'cmsx'), ('addx', 'adsx'), ('gwdx', 'gwsx'), ('cvdx', 'cvsx'), ('aqdx', 'aqsx'), ('sldx', 'slsx')]
+          ('edx', 'esx'), ('ndx', 'nsx'), ('hdx', 'hsx'), ('pldx', 'plsx'), ('cldx', 'clsx'), ('sgdx', 'sgsx'), ('eqdx', 'eqsx'), ('fadx', 'fasx'), ('cfdx', 'cfsx'), ('cmdx', 'cmsx'), ('addx', 'adsx'), ('gwdx', 'gwsx'), ('cvdx', 'cvsx'), ('aqdx', 'aqsx'), ('sldx', 'slsx'), ('lbdx', 'lbsx'), ('ovdx', 'ovsx')]
 
 # Programmi "a tema" da 10 minuti: l'app sceglie a caso dai gruppi (un gruppo dx+sx occupa 2 posti).
 # Tempo: riscaldamento n×30" + giri × principali × (lavoro+pausa = 60") + defaticamento n×30" = 600".
@@ -197,7 +204,7 @@ FOCUS = [
          princ=[['sq'], ['sj'], ['bdx', 'bsx'], ['aff'], ['sqm'], ['pon'], ['tal'], ['edx', 'esx'], ['ssd'], ['cqz'], ['sgdx', 'sgsx'], ['idr'], ['p1g'], ['rno'], ['eqdx', 'eqsx'], ['hts'], ['addx', 'adsx'], ['gwdx', 'gwsx']],
          def_=[['qdx', 'qsx'], ['f4dx', 'f4sx'], ['pdx', 'psx'], ['cel'], ['res'], ['bfe'], ['aig'], ['pic'], ['fab'], ['pav'], ['s90'], ['fadx', 'fasx'], ['cmdx', 'cmsx'], ['rana'], ['aqdx', 'aqsx'], ['gmw']]),
     dict(id='alto', nome='Parte alta e postura', risc=[['cw'], ['asc'], ['gm'], ['psc'], ['ang'], ['scd'], ['esd']],
-         princ=[['fl'], ['fm'], ['fg'], ['fp'], ['at'], ['psc'], ['plk'], ['sup'], ['tin'], ['pgi'], ['pin'], ['fty'], ['ftv'], ['fdi'], ['ay']], def_=[['sfi'], ['ats'], ['pedx', 'pesx'], ['bam'], ['res'], ['asc'], ['amu'], ['mid'], ['bic'], ['cuc'], ['gmu'], ['mnt']]),
+         princ=[['fl'], ['fm'], ['fg'], ['fp'], ['at'], ['psc'], ['plk'], ['sup'], ['tin'], ['pgi'], ['pin'], ['fty'], ['ftv'], ['fdi'], ['ay']], def_=[['sfi'], ['ats'], ['pedx', 'pesx'], ['bam'], ['res'], ['asc'], ['amu'], ['mid'], ['bic'], ['cuc'], ['gmu'], ['mnt'], ['apd'], ['lbdx', 'lbsx'], ['fsd'], ['ovdx', 'ovsx']]),
     dict(id='addome', nome='Addome', risc=[['gm'], ['bd'], ['asc'], ['db'], ['rbt'], ['smr'], ['ttl']],
          princ=[['ag'], ['hh'], ['plk'], ['pldx', 'plsx'], ['db'], ['mc'], ['sup'], ['gsd'], ['gad'], ['cbi'], ['tru'], ['ttg'], ['gtp'], ['sfb'], ['gbg'], ['bar'], ['cri'], ['cru'], ['rra'], ['pgi'], ['val'], ['trg'], ['tcp'], ['cfdx', 'cfsx'], ['stl'], ['ttl'], ['mgi']], def_=[['bam'], ['gp'], ['cob'], ['res'], ['bfe'], ['aig'], ['rbt'], ['vuo']]),
     dict(id='cardio', nome='Cardio', risc=[['cw'], ['cs'], ['sk'], ['jj'], ['sqh']],
@@ -205,10 +212,10 @@ FOCUS = [
     dict(id='ginocchia', nome='Ginocchia forti (dolce)', risc=[['cw'], ['adx', 'asx'], ['sqh'], ['cvdx', 'cvsx']],
          princ=[['gdx', 'gsx'], ['edx', 'esx'], ['adx', 'asx'], ['sqm'], ['sed'], ['tal'], ['cldx', 'clsx'], ['gwdx', 'gwsx'], ['addx', 'adsx']],
          def_=[['qdx', 'qsx'], ['pdx', 'psx'], ['res']]),
-    dict(id='schiena', nome='Schiena e postura', risc=[['gm'], ['cel'], ['asc'], ['cob'], ['ang'], ['mnt'], ['smr'], ['scd'], ['esd'], ['sfi']],
-         princ=[['bd'], ['sup'], ['pon'], ['hdx', 'hsx'], ['at'], ['cqz'], ['tin'], ['p1g'], ['pin'], ['ay']], def_=[['ats'], ['sfi'], ['fadx', 'fasx'], ['gmu'], ['ndx', 'nsx'], ['bam'], ['gp'], ['res'], ['bfe'], ['sse'], ['tsd'], ['ago'], ['cuc'], ['rbt'], ['cmdx', 'cmsx'], ['rana']]),
-    dict(id='postura', nome='Postura e flessibilità', risc=[['gm'], ['asc'], ['ago'], ['pol'], ['cel'], ['cw'], ['cnc'], ['mnt']],
-         princ=[['amu'], ['gmu'], ['mid'], ['sse'], ['sfi'], ['esd'], ['scd'], ['ats'], ['cag'], ['pav'], ['pag'], ['pic'], ['tsd'], ['fab'], ['afl'], ['bic'], ['ang'], ['s90'], ['cuc'], ['smr'], ['sqp'], ['fadx', 'fasx'], ['cmdx', 'cmsx'], ['rana'], ['aqdx', 'aqsx'], ['cvdx', 'cvsx'], ['vuo']],
+    dict(id='schiena', nome='Schiena e postura', risc=[['gm'], ['cel'], ['asc'], ['cob'], ['ang'], ['mnt'], ['smr'], ['scd'], ['esd'], ['sfi'], ['apd'], ['ovdx', 'ovsx']],
+         princ=[['bd'], ['sup'], ['pon'], ['hdx', 'hsx'], ['at'], ['cqz'], ['tin'], ['p1g'], ['pin'], ['ay']], def_=[['ats'], ['sfi'], ['fadx', 'fasx'], ['gmu'], ['ndx', 'nsx'], ['bam'], ['gp'], ['res'], ['bfe'], ['sse'], ['tsd'], ['ago'], ['cuc'], ['rbt'], ['cmdx', 'cmsx'], ['rana'], ['lbdx', 'lbsx'], ['fsd']]),
+    dict(id='postura', nome='Postura e flessibilità', risc=[['gm'], ['asc'], ['ago'], ['pol'], ['cel'], ['cw'], ['cnc'], ['mnt'], ['ovdx', 'ovsx']],
+         princ=[['amu'], ['gmu'], ['mid'], ['sse'], ['sfi'], ['esd'], ['scd'], ['ats'], ['cag'], ['pav'], ['pag'], ['pic'], ['tsd'], ['fab'], ['afl'], ['bic'], ['ang'], ['s90'], ['cuc'], ['smr'], ['sqp'], ['fadx', 'fasx'], ['cmdx', 'cmsx'], ['rana'], ['aqdx', 'aqsx'], ['cvdx', 'cvsx'], ['vuo'], ['apd'], ['lbdx', 'lbsx'], ['fsd']],
          def_=[['bam'], ['gp'], ['bfe'], ['res'], ['f4dx', 'f4sx'], ['pedx', 'pesx'], ['rbt']], tenuta=True,
          nota='Tutto come lo stretching: ogni esercizio 1 minuto, lento, tieni la posizione e respira, senza molleggiare e mai fino al dolore. Migliora postura ed elasticità; per il grasso della pancia alternalo ai giorni più intensi.'),
     dict(id='tutto', nome='Tutto il corpo', risc=[['cs'], ['gm'], ['asc'], ['sqh']],

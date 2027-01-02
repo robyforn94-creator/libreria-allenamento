@@ -450,3 +450,48 @@ Fonti: schede di fisioterapia degli ospedali pubblici inglesi (NHS), non profili
 | Fisici | 58 | 29 | 10 | 97 |
 | Postura | 50 | 8 | 0 | 58 |
 | **Tutti** | 108 | 37 | 10 | **155** |
+
+# Video posturali: schiena e petto chiuso (2 gennaio 2027)
+
+Richiesta di Roberto: altri video posturali, perché ha sempre male alla schiena e si sente il petto chiuso.
+Ha scelto di leggere solo gli ultimi 100 post di ogni profilo.
+
+## Cosa ho letto
+| Profilo | Post letti | Post totali | Video guardati (immagini + voce) | Periodo |
+|---|---|---|---|---|
+| andrea_perico_wellnesscoach89 | 108 | 494 | 93 (3 scartati: matrimoni e pubblicità) | gen 2026 – dic 2026 |
+| dott.davide_vasto | 108 | 210 | 11 su 65 (degli altri ho letto solo il testo: massaggi, palestra, pesi, recupero dopo interventi) | dic 2021 – 2026 |
+| fisioterapista_katerina | 60 | 60 (tutto) | 10 su 43 (degli altri ho letto solo il testo: stampelle, protesi, caviglia, ginocchio, laser) | mar 2024 – 2026 |
+
+Crediti Firecrawl spesi: circa 27 (4 profili controllati + 23 pagine da 12 post).
+
+## Esercizi nuovi (4 movimenti, 6 voci)
+| Esercizio | Tipo | Livello | Fonte |
+|---|---|---|---|
+| Farfalla da sdraiato | postura | facile | [andrea_perico](https://www.instagram.com/reel/DXo9gBfkQkd/) |
+| Libro che si apre (destra e sinistra) | postura | facile | [andrea_perico](https://www.instagram.com/reel/DVwAUwxDCNy/) |
+| Apertura del petto in piedi | postura | facile | [andrea_perico](https://www.instagram.com/reel/DWCC47QDLos/) |
+| Orecchio verso la spalla (destra e sinistra) | postura | facile | [andrea_perico](https://www.instagram.com/reel/DezKv_oxQat/) |
+
+## Dove li trovi
+- Piano di 52 settimane: riscaldamento e defaticamento della parte alta, defaticamento dell'addome, giorni di camminata e mobilità.
+- Programmi a tema: «Parte alta e postura», «Schiena e postura», «Postura e flessibilità».
+
+## Cosa NON ho preso
+- Già presenti: gatto-mucca, bambino, bambino felice, figura 4, ginocchia al petto, sfinge e cobra, rotazione a quattro zampe («filo nell'asola»), angeli al muro, mento indietro, gambe al muro, squat profondo, tergicristallo, allungamento davanti all'anca, ponte, bird dog.
+- Con attrezzi: bastone, elastico, fitball, rullo, spalliera, manubri.
+- Posizione del cammello e rotazioni alla parete: troppo difficili da disegnare bene.
+- Esercizi per la sciatica (scorrimento del nervo): già presenti.
+- dott.davide_vasto: quasi solo palestra, massaggi e recupero dopo interventi. Nessun movimento nuovo a corpo libero.
+- fisioterapista_katerina: soprattutto stampelle, protesi, caviglia e ginocchio. Nessun movimento nuovo per la schiena.
+
+## Nota onesta
+- Libro che si apre: nel disegno si muove il braccio, ma il busto non ruota. La spiegazione scritta e la voce dicono come fare.
+- Per «Orecchio verso la spalla» ho aggiunto al disegno la possibilità di piegare la testa di lato.
+
+## Totale
+| | Facili | Medi | Avanzati | Totale |
+|---|---|---|---|---|
+| Fisici | 58 | 29 | 10 | 97 |
+| Postura | 56 | 8 | 0 | 64 |
+| **Tutti** | 114 | 37 | 10 | **161** |

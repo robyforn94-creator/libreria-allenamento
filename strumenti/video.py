@@ -75,10 +75,11 @@ def fk(p):
     pel = np.zeros(3); J['pel'] = pel
     mid = pel + up(p['tl']) * L['tl']; J['mid'] = mid
     ch = mid + up(p['tu']) * L['tu']; J['ch'] = ch
-    J['nk'] = ch + up(p['hd']) * L['neck']
-    hc = ch + up(p['hd']) * (L['neck'] + L['head']); J['head'] = hc
+    hz = math.radians(p.get('hz', 0))  # testa inclinata di lato (orecchio verso la spalla): + verso destra
+    hu = up(p['hd']) * math.cos(hz) + np.array([0, 0, math.sin(hz)])
+    J['nk'] = ch + hu * L['neck']
+    hc = ch + hu * (L['neck'] + L['head']); J['head'] = hc
     nrm = up(p['hd'] + 90)
-    hu = up(p['hd'])
     for sd, z in (('R', 1), ('L', -1)):
         J['eye' + sd] = hc + nrm * 0.092 + hu * 0.02 + np.array([0, 0, z * 0.045])
     for s, sd in (('r', 1), ('l', -1)):
@@ -894,6 +895,35 @@ ex('ats', 'Apertura sull’asciugamano', 'Apertura sull’asciugamano',
    'Arrotola un asciugamano e mettilo sotto le scapole. Sdraiati, ginocchia piegate. Porta piano le braccia sopra la testa verso il pavimento, respira, poi riportale su. Lento.', 8,
    [(0, AT0), (2.5, AT1), (5, AT1), (7.5, AT0)], mat=True, gj=TORSO, props=(('roll', 'ch'),))
 
+# andrea_perico_wellnesscoach89 (ultimi 108 post, 2 gennaio 2027): schiena e petto chiuso
+FS0 = P(**SUPL, t=(116, 43), s=(-32, -64), ft=90)
+FS1 = P(tl=-90, tu=-92, hd=-88, t=(112, 48), s=(-32, -64), ft=90, a=(-60, 78), f=(-92, 14))
+ex('fsd', 'Farfalla da sdraiato', 'Farfalla da sdraiato',
+   'Sdraiato a pancia in su. Unisci le piante dei piedi e lascia cadere le ginocchia in fuori, senza spingere. Porta le braccia in alto a candeliere, gomiti piegati a terra. Resta fermo e respira profondo con la pancia.', 9,
+   [(0, FS0), (2.5, FS1), (8, FS1), (10.5, FS0)], view=45, mat=True, gj=TORSO)
+LB0 = P(t=(90, 2), s=(0, 2), ft=90, a=(90, 0), f=(90, 0))
+LB1 = P(t=(90, 2), s=(0, 2), ft=90, ra=(90, 0), rf=(90, 0), la=(90, 95), lf=(90, 95))
+LB2 = P(t=(90, 2), s=(0, 2), ft=90, hd=-6, ra=(90, 0), rf=(90, 0), la=(90, 212), lf=(90, 212))
+ex('lbdx', 'Libro che si apre, sul fianco destro', 'Libro che si apre, sul fianco destro',
+   'Sdraiato sul fianco destro, ginocchia piegate davanti e unite, braccia tese in avanti una sopra l’altra. Apri piano il braccio sinistro come la pagina di un libro: sale verso il soffitto e va indietro verso terra. Guarda la mano, le ginocchia restano unite. Respira e torna.', 9,
+   [(0, LB0), (1.5, LB1), (3, LB2), (5, LB2), (6.5, LB1), (8, LB0)], view=28, roll=90, mat=True)
+ex('lbsx', 'Libro che si apre, sul fianco sinistro', 'Libro che si apre, sul fianco sinistro',
+   'Sdraiato sul fianco sinistro, ginocchia piegate davanti e unite, braccia tese in avanti una sopra l’altra. Apri piano il braccio destro come la pagina di un libro: sale verso il soffitto e va indietro verso terra. Guarda la mano, le ginocchia restano unite. Respira e torna.', 9,
+   [(0, M(LB0)), (1.5, M(LB1)), (3, M(LB2)), (5, M(LB2)), (6.5, M(LB1)), (8, M(LB0))], view=-28, roll=-90, mat=True)
+AP0 = P(a=(-14, 4), f=(-20, -28))
+AP1 = P(tl=-3, tu=-16, hd=-26, a=(-40, 4), f=(-46, -28), t=(4, 3), s=(4, 3))
+ex('apd', 'Apertura del petto in piedi', 'Apertura del petto in piedi',
+   'In piedi, intreccia le dita dietro la schiena, braccia tese. Allontana le mani dal sedere e stringi le scapole. Apri il petto e porta lo sguardo in alto, piegandoti indietro di poco, senza forzare. Tieni per 10 respiri e torna dritto.', 9,
+   [(0, AP0), (2.5, AP1), (8, AP1), (10.5, AP0)], view=18)
+OV0 = P(hz=0, a=(-14, 4), f=(-20, -28))
+OV1 = P(hz=34, a=(-16, 4), f=(-22, -28))
+ex('ovdx', 'Orecchio verso la spalla, destra', 'Orecchio verso la spalla destra',
+   'In piedi o seduto, mani unite dietro la schiena: spingi le spalle in basso. Piega piano la testa verso destra, orecchio verso la spalla, senza alzare la spalla. Sguardo dritto. Tieni e respira, senti tirare il lato sinistro del collo.', 9,
+   [(0, OV0), (2, OV1), (8, OV1), (10, OV0)], view=90)
+ex('ovsx', 'Orecchio verso la spalla, sinistra', 'Orecchio verso la spalla sinistra',
+   'In piedi o seduto, mani unite dietro la schiena: spingi le spalle in basso. Piega piano la testa verso sinistra, orecchio verso la spalla, senza alzare la spalla. Sguardo dritto. Tieni e respira, senti tirare il lato destro del collo.', 9,
+   [(0, OV0), (2, dict(OV1, hz=-34)), (8, dict(OV1, hz=-34)), (10, OV0)], view=90)
+
 # Esercizi di postura e "sblocco": si fanno come lo stretching, lenti, fermandosi in ogni posizione.
 def tenuta(kf, tieni=2.5, lento=1.4):
     out, t = [], 0.0
@@ -907,7 +937,7 @@ def tenuta(kf, tieni=2.5, lento=1.4):
     return out
 
 
-LENTI = ['gmw', 'arc', 'sfi', 'esd', 'scd', 'ats', 'cmdx', 'cmsx', 'rana', 'cvdx', 'cvsx', 'aqdx', 'aqsx', 'gm', 'asc', 'ang', 'cel', 'cob', 'ndx', 'nsx', 'pol', 'ago', 'cnc', 'cl', 'mnt', 'gmu', 'rbt', 'smr']
+LENTI = ['lbdx', 'lbsx', 'gmw', 'arc', 'sfi', 'esd', 'scd', 'ats', 'cmdx', 'cmsx', 'rana', 'cvdx', 'cvsx', 'aqdx', 'aqsx', 'gm', 'asc', 'ang', 'cel', 'cob', 'ndx', 'nsx', 'pol', 'ago', 'cnc', 'cl', 'mnt', 'gmu', 'rbt', 'smr']
 for _k in LENTI:
     EX[_k]['kf'] = tenuta(EX[_k]['kf']); EX[_k]['T'] = EX[_k]['kf'][-1][0]
     if 'ieni ' not in EX[_k]['cue']:

@@ -21,7 +21,7 @@ POSTURA = {
     'gm', 'asc', 'ang', 'cel', 'cob', 'ndx', 'nsx', 'pol', 'ago', 'cnc', 'cl', 'mnt', 'gmu', 'rbt', 'smr', 'res',
     'qdx', 'qsx', 'f4dx', 'f4sx', 'pedx', 'pesx', 'pdx', 'psx', 'bam', 'gp', 'bfe', 'aig', 'amu', 'sse', 'cag', 'fab',
     'pav', 'pag', 'pic', 'tsd', 'afl', 'bic', 'mid', 's90', 'cuc', 'fadx', 'fasx', 'sqp',
-    'cmdx', 'cmsx', 'rana', 'cvdx', 'cvsx', 'aqdx', 'aqsx', 'vuo', 'gmw', 'arc', 'sfi', 'esd', 'scd', 'ats',
+    'cmdx', 'cmsx', 'rana', 'cvdx', 'cvsx', 'aqdx', 'aqsx', 'vuo', 'gmw', 'arc', 'sfi', 'esd', 'scd', 'ats', 'fsd', 'lbdx', 'lbsx', 'apd', 'ovdx', 'ovsx',
 }
 # Livello: 1 facile, 2 medio, 3 avanzato (solo nelle fasi finali).
 LIVELLO = dict.fromkeys(POSTURA, 1) | dict(pic=2, cag=2, aig=2, s90=2, afl=2, cmdx=2, cmsx=2, arc=2)
@@ -39,13 +39,13 @@ R = dict(
              ['cw', 'sqh', 'cal', 'gm'], ['cw', 'sqh', 'adx', 'asx'], ['cnc', 'sqh', 'sed', 'tal'], ['cw', 'sqh', 'eqdx', 'eqsx'], ['cw', 'sqh', 'hdx', 'hsx'], ['cw', 'sqh', 'cvdx', 'cvsx'], ['cw', 'sqh', 'sldx', 'slsx']],
     gambe_c=[['qdx', 'qsx', 'f4dx', 'f4sx'], ['pdx', 'psx', 'f4dx', 'f4sx'], ['qdx', 'qsx', 'cel', 'res'], ['qdx', 'qsx', 'bfe', 'aig'],
              ['pic', 'fab', 'pav', 'res'], ['s90', 'qdx', 'qsx', 'res'], ['fadx', 'fasx', 'qdx', 'qsx'], ['cmdx', 'cmsx', 'rana', 'res'], ['aqdx', 'aqsx', 'qdx', 'qsx'], ['gmw', 'pdx', 'psx', 'res']],
-    alto_w=[['cw', 'asc', 'gm', 'psc'], ['cw', 'asc', 'ang', 'cob'], ['cw', 'pol', 'ago', 'asc'], ['cw', 'mnt', 'smr', 'asc'], ['cw', 'scd', 'esd', 'asc']],
-    alto_c=[['pedx', 'pesx', 'bam', 'res'], ['pedx', 'pesx', 'cob', 'bam'], ['amu', 'mid', 'bic', 'bam'], ['cuc', 'pedx', 'pesx', 'res'], ['sfi', 'ats', 'bam', 'res']],
+    alto_w=[['cw', 'asc', 'gm', 'psc'], ['cw', 'asc', 'ang', 'cob'], ['cw', 'pol', 'ago', 'asc'], ['cw', 'mnt', 'smr', 'asc'], ['cw', 'scd', 'esd', 'asc'], ['cw', 'ovdx', 'ovsx', 'apd']],
+    alto_c=[['pedx', 'pesx', 'bam', 'res'], ['pedx', 'pesx', 'cob', 'bam'], ['amu', 'mid', 'bic', 'bam'], ['cuc', 'pedx', 'pesx', 'res'], ['sfi', 'ats', 'bam', 'res'], ['lbdx', 'lbsx', 'fsd', 'res']],
     tutto_w=[['cs', 'asc', 'sqh', 'gm'], ['cw', 'jj', 'sqh', 'asc'], ['cw', 'gg', 'sqh', 'asc'], ['cw', 'cnc', 'sqh', 'asc']],
     tutto_c=[['cw', 'f4dx', 'f4sx', 'res'], ['cw', 'qdx', 'qsx', 'res'], ['cw', 'cuc', 's90', 'res']],
     addome_w=[['gm', 'bd', 'asc', 'db'], ['gm', 'cob', 'asc', 'at'], ['rbt', 'smr', 'gm', 'bd'], ['gm', 'ttg', 'asc', 'bd'], ['rbt', 'ttl', 'gm', 'bd']],
     addome_c=[['bam', 'gm', 'gp', 'res'], ['cob', 'bam', 'gp', 'res'], ['aig', 'bam', 'vuo', 'res'], ['tsd', 'sse', 'bam', 'res'],
-              ['rbt', 'gp', 'bam', 'res'], ['cuc', 'tsd', 'bfe', 'res']],
+              ['rbt', 'gp', 'bam', 'res'], ['cuc', 'tsd', 'bfe', 'res'], ['fsd', 'gp', 'bam', 'res']],
     cardio_w=[['cw', 'cs', 'sk', 'sqh'], ['cw', 'cs', 'jj', 'sqh'], ['cw', 'gg', 'scm', 'sqh'], ['cw', 'bsg', 'cls', 'sqh'], ['cw', 'gbg', 'cs', 'sqh'], ['cw', 'ttd', 'cs', 'sqh']],
     cardio_c=[['cw', 'pdx', 'psx', 'res'], ['cw', 'qdx', 'qsx', 'res'], ['cw', 'gmw', 'pdx', 'psx']],
 )
@@ -88,7 +88,7 @@ M = {
     ),
 }
 SCATTO_BASE = {1: 20, 2: 25, 3: 30, 4: 30}
-MOB7 = [['gm', 'cel', 'cob', 'bam', 'res'], ['cnc', 'mnt', 'cuc', 'rbt', 'res'], ['gm', 'ago', 's90', 'bfe', 'res'], ['scd', 'esd', 'sfi', 'ats', 'res']]
+MOB7 = [['gm', 'cel', 'cob', 'bam', 'res'], ['cnc', 'mnt', 'cuc', 'rbt', 'res'], ['gm', 'ago', 's90', 'bfe', 'res'], ['scd', 'esd', 'sfi', 'ats', 'res'], ['apd', 'lbdx', 'lbsx', 'fsd', 'res'], ['ovdx', 'ovsx', 'apd', 'ats', 'res']]
 
 
 PREP = 5          # secondi per cambiare posizione e vedere l'esercizio che arriva (gennaio 2027)
