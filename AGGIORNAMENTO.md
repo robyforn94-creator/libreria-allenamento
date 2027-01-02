@@ -49,6 +49,7 @@ metti l'APK in `app/allenamento-10.apk` e aggiorna `app/versione.json`. L'app mo
      Controlla con `python3 strumenti/piano.py`: deve stampare «ok 52 settimane».
    - controlla il disegno: `python3 strumenti/video.py sheet PROVA.png id1,id2 300 250 110` e guarda l'immagine. Correggi finché è chiaro.
 5. **Cerca 1-2 esercizi simili online** (fonti sanitarie affidabili) e aggiungili allo stesso modo, con la fonte in `WEB`.
+   Per cercare e leggere siti e documenti usa prima Parallel Search (gratis). Firecrawl serve solo per Instagram (punto dei post e dei video).
 6. **Crea clip e libreria:** `python3 strumenti/libreria.py . solo_nuove` (serve `ffmpeg`, `pillow`, `numpy`).
    Crea le clip per tutti i 12 personaggi: uomo 90-60 kg (`clip/` e `corpi/<kg>/`) e donna 70-50 kg (`donna/<kg>/`).
    Controlla che `versione` in `library.json` sia aumentata.
